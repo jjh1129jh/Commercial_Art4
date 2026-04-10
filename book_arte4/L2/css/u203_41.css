@@ -1,0 +1,99 @@
+﻿@charset "UTF-8";
+
+#content2 .toggle-box.inline{
+    display: inline-block;
+    width: auto;
+    height: auto;
+    border-radius: 30px;
+    background-color: #f7f0e1;
+}
+#content2 .toggle-box.inline,
+#content2 .toggle-box.inline .screen,
+#content2 .toggle-box.inline .answer.ans{
+    padding: 5px 15px;
+    margin: 0px;
+    line-height: 100%;
+    vertical-align: baseline;
+}
+
+#content2 .toggle-box{
+    pointer-events: none;
+}
+
+#content2 .goal-wrap{
+     margin-top:360px;
+}
+
+#content2 .checkAns {
+    position: absolute;
+    width: 214px;
+    height: 121px;
+    top: 880px;
+    right: 120px;
+}
+
+#content2 .art-image {
+    position: absolute;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: url(../img_std/u202_41_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+#content .check-wrap {
+    position: relative;
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+#content3 .art-image.a{
+    width: 500px;
+    height: 500px;
+    border: 2px solid #cececf;
+    background: url(../img_std/u202_41_2.jpg) center no-repeat;
+    background-size: contain;
+}
+
+#content3 .art-image.b{
+    width: 500px;
+    height: 500px;
+    border: 2px solid #cececf;
+    background: url(../img_std/u202_41_3.jpg) center no-repeat;
+    background-size: contain;
+}
+
+#content3 .art-image.c{
+    width: 500px;
+    height: 500px;
+    border: 2px solid #cececf;
+    background: url(../img_std/u202_41_4.jpg) center no-repeat;
+    background-size: contain;
+}
+
+#content3 .check-wrap {
+    padding-left: 0;
+}
+.check-wrap {
+    position: relative;
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.sub-txt.bull-q span {
+    position: absolute;
+    font-family: 'bingB';
+    font-size: 100px;
+    top: 0px;
+    margin-left: -110px;
+    line-height: 100%;
+    color: #377eef;
+}

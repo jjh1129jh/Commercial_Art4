@@ -1,0 +1,44 @@
+﻿@charset "UTF-8";
+
+.flex-row {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.exbox-wrap{
+    height:380px;
+    text-align: center;
+    letter-spacing: -2px;
+    padding: 100px 40px 40px 40px;
+}
+
+.exbox-wrap.e1{
+    width:1660px;
+    border: none;
+}
+.exbox-wrap.e2{
+    width:530px;
+}
+.exbox-wrap.e3{
+    width:530px;
+}
+.exbox-wrap.e4 {
+    width: 530px;
+    padding: 54px 40px 40px 40px;
+}
+
+#content2 .art-image {
+    position: absolute;
+    top: 0px;
+    right: 50px;
+    width: 350px;
+    height: 410px;
+    background: url(../img_std/u105_11_01.png) center center no-repeat;
+    background-size: 100%;
+}
+
+.screen.custom{
+    top: -30px;
+}

@@ -1,0 +1,15 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(3) .image { position: relative; width: 100%; height: 452px; background: url(../img/OX-4-2-6-01.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(5) .image { position: relative; width: 100%; height: 413px; background: url(../img/OX-4-2-6-02.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(7) .image { position: relative; width: 100%; height: 368px; background: url(../img/OX-4-2-6-03.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(8) .image { position: relative; width: 510px; height: 402px; background: url(../img/OX-4-2-6-04.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(8) .text { width: calc(100% - 40px - 510px); }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(9) .image { position: relative; width: 100%; height: 297px; background: url(../img/OX-4-2-6-05.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(10) .image { position: relative; width: 521px; height: 601px; background: url(../img/OX-4-2-6-06.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(10) .text { width: calc(100% - 40px - 521px); }

@@ -1,0 +1,94 @@
+<section id="swiper-sample" class="content-wrap">
+
+    <a href="https://swiperjs.com/demos/" target="_blank">https://swiperjs.com/demos/ 데모 참고</a>
+
+    <div id="swiper1" class="swiper"
+        data-swiper="speed: 600;navigation: {'nextEl': '#swiper1 .swiper-button-next', 'prevEl': '#swiper1 .swiper-button-prev'};pagination: {'el': '#swiper1 .swiper-pagination'};">
+        <div class="swiper-content">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="flex-center">1</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="flex-center">2</div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="flex-center">3</div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+</section>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+        var swiper;
+
+        return {
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+                swiper = $("#swiper1").data("swiper");
+                swiper.on("slideChange", function () {
+                    console.log("스와이퍼 체인지 : " + swiper.activeIndex); // 스와이퍼 체인지 ( 0 부터 시작 )
+                });
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    #swiper-sample {
+        width: 100%;
+        height: 100%;
+    }
+
+    #swiper1 {
+        position: absolute;
+        left: 80px;
+        top: 50px;
+        width: 400px;
+        height: 250px;
+        border: solid 1px
+    }
+
+    .swiper-button-next {
+        right: -50px;
+    }
+
+    .swiper-button-prev {
+        left: -50px;
+    }
+
+    .swiper-slide>div {
+        height: 100%;
+        font-size: 35px;
+    }
+
+    .swiper-pagination {
+        width: 100%;
+    }
+
+    .swiper-pagination-bullet {
+        margin: 0 5px;
+    }
+
+</style>

@@ -1,0 +1,124 @@
+<section id="path-sample" class="content-wrap">
+
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" x="0px" y="0px" width="1000px" height="600px" viewBox="0 0 1000 600">
+        <path stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" fill="none" d="
+        M 89.05 156.05
+        Q 152.57109375 88.80546875 273.05 88.9 382.13515625 88.9814453125 416.65 165.95 451.1671875 242.923828125 343 299.05 303.527734375 324.397265625 330.8 387.8 398.2265625 480.719140625 564 328.05 852.3548828125 54.2279296875 855 475"/>
+    </svg>
+
+    <div class="box"></div>
+
+    <div class="buttons">
+        <label id="label1">자동회전 <input type="checkbox"></label>
+        <label id="label2">시작 <input type="number" value="0"></label>
+        <label id="label3">끝 <input type="number" value="1"></label>
+        <div id="btn1" class="button" data-button>에니메이션 시작</div>
+    </div>
+
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+
+        
+        
+        return {
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+                var $this = this;
+
+                this.progress = 0.001;
+
+                var path = MorphSVGPlugin.pathDataToBezier($("path"));
+                console.log("path",path);
+                var tween = TweenMax.to($(".box"), 1, {bezier: {values: path, type:"cubic", autoRotate:false}, ease:Linear.easeNone});
+                tween.progress(this.progress).pause();
+
+                $("#btn1").on(click, function ( e ) {
+                    $this.progress = parseFloat($("#label2 input[type='number']").val());                   
+                    TweenMax.to($this, 3, {progress: parseFloat($("#label3 input[type='number']").val()), ease:Linear.easeNone, onUpdate: function () {
+                        tween.progress($this.progress);
+                    }});
+                });
+
+                $("input[type='checkbox']").on("change", function ( e ) {
+                    var autoRotate = $(this).is(":checked");
+                    TweenMax.set($(".box"), {rotation:0});
+                    tween.kill();
+                    tween = TweenMax.to($(".box"), 1, {bezier: {values: path, type:"cubic", autoRotate: autoRotate}, ease:Linear.easeNone});
+                    tween.progress($this.progress).pause();
+                });
+                
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                $(".button").off(click);
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    
+    #path-sample {
+        width:100%;
+        height:100%;
+    }
+    svg{
+        position: absolute;
+        left:0;
+        top:0;
+    }
+
+    .box {
+        position: absolute;
+        left:0;
+        top:0;
+    }
+    .box:after {
+        position: absolute;
+        left:0;
+        top:0;
+        content: '';
+        width: 50px;
+        height: 50px;
+        border: solid 2px #000;
+        margin-left: -26px;
+        margin-top: -26px;
+        background-color: #0000FF;
+    }
+    #btn1 {
+        position: absolute;
+        left:40px;
+        top:50px;
+    }
+
+    #label1 {
+        position: absolute;
+        left:40px;
+        top:20px;
+    }
+    #label2 {
+        position: absolute;
+        left:160px;
+        top:20px;
+    }
+    #label3 {
+        position: absolute;
+        left:400px;
+        top:20px;
+    }
+    
+    
+    
+    
+</style>

@@ -1,0 +1,40 @@
+<xmp>
+[html]
+<div class="button qBox qBox1 btn-over" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">8</div>
+</div>
+
+[qBox에 분수가 들어갈 경우]
+<div class="qBox qBox__fraction-wrap qBox1 button btn-over" data-button="toggle:true;">
+	<div class="qMark">?</div>
+	<div class="qAns">
+		<div class="fraction">
+			<div class="numBox top">1</div>
+			<div class="line"></div>
+			<div class="numBox bottom">3</div>
+		</div>
+	</div>
+</div>
+
+[물음표만 있는 투명 qBox가 필요할 경우: qBox__naked 클래스를 추가]
+<div class="qBox qBox__naked qBox1 button btn-over" data-button="toggle:true;">
+	<div class="qMark">?</div>
+	<div class="qAns">8</div>
+</div>
+
+[css] ( 필요에 따라 qBox의 사이즈와 위치 등을 수정해 사용합니다. 이하는 예시입니다. )
+.qBox { position: absolute; }
+.qBox.active .qAns { font-size: 70px; }
+#content2 .qBox1 .qMark, #content2 .qBox2 .qMark, #content2 .qBox3 .qMark,
+#content2 .qBox1.active .qAns, #content2 .qBox2.active .qAns, #content2 .qBox3.active .qAns {
+    line-height: 70px;
+    font-size: 60px;
+}
+#content2 .qBox1 { width: 70px; height: 70px; left: 1255px; top: 274px;}
+
+[js:]모든 qBox 클릭 후 이미지 활성 mat61 604_101참조
+setqBoxSelect(
+    [{ select:$('.qBox'), imgs: [$('.area1'),$('.area2')],t:1000 }]
+);
+</xmp>

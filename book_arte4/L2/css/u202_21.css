@@ -1,0 +1,36 @@
+﻿@charset "UTF-8";
+
+.goal-wrap .goal-title {
+    position: absolute;
+    top: -56px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'bingB';
+    font-size: 60px;
+    font-weight: 800;
+    color: #fff;
+    border-radius: 60px;
+    padding: 10px 80px 10px 80px;
+    background: none;
+    background-color: var(--color-key);
+}
+
+.goal-wrap {
+    margin-top:100px;
+}
+
+.goal-wrap .bull-txt-wrap::before {
+	background:#aaa
+}
+
+#content1 .sub-txt::after {
+    position: absolute;
+    top: -80px;
+    left: 1430px;
+    content: '활동지 77쪽';
+    background-color: #c5e0b4;
+    font-size: 30px;
+    line-height: 130%;
+    padding: 8px 30px;
+    border-radius: 30px;
+}

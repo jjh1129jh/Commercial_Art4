@@ -1,0 +1,61 @@
+<xmp>
+샘플
+</xmp>
+<style>
+#sguide_sample li{position: relative;display:inline-block;margin-right:10px;margin-bottom:10px}
+#sguide_sample li img{width:400px;outline:1px solid gray}
+#sguide_sample li >span{cursor: pointer;position: absolute;top:-6px;font-size:20px;font-weight:600;text-shadow: 2px 2px 4px gray;color:blue}
+</style>
+<ul id="sguide_sample">
+	<!--mat31 1단원 -->
+	<li><span>?bcode=mat31&std=101_11</span><img src="img/mat31_101_11.png"/></li>
+	<li><span>?bcode=mat31&std=101_21</span><img src="img/mat31_101_21.png"/></li>
+	<li><span>?bcode=mat31&std=101_31</span><img src="img/mat31_101_31.png"/></li>
+	<li><span>?bcode=mat31&std=101_41</span><img src="img/mat31_101_41.png"/></li>
+	<li><span>?bcode=mat31&std=101_51</span><img src="img/mat31_101_51.png"/></li>
+	<li><span>?bcode=mat31&std=101_61</span><img src="img/mat31_101_61.png"/></li>
+	<li><span>?bcode=mat31&std=102_11</span><img src="img/mat31_102_11.png"/></li>
+	<li><span>?bcode=mat31&std=102_21</span><img src="img/mat31_102_21.png"/></li>
+	<li><span>?bcode=mat31&std=102_31_1</span><img src="img/mat31_102_31_1.png"/></li>
+	<li><span>?bcode=mat31&std=102_31_2</span><img src="img/mat31_102_31_2.png"/></li>
+	<li><span>?bcode=mat31&std=102_31_3</span><img src="img/mat31_102_31_3.png"/></li>
+	<li><span>?bcode=mat31&std=102_31_4</span><img src="img/mat31_102_31_4.png"/></li>
+	<li><span>?bcode=mat31&std=102_41_1</span><img src="img/mat31_102_41_1.png"/></li>
+	<li><span>?bcode=mat31&std=102_41_5</span><img src="img/mat31_102_41_5.png"/></li>
+	<li><span>?bcode=mat31&std=102_51</span><img src="img/mat31_102_51.png"/></li>
+	<li><span>?bcode=mat31&std=102_61</span><img src="img/mat31_102_61.png"/></li>
+	<li><span>?bcode=mat31&std=102_71</span><img src="img/mat31_102_71.png"/></li>
+	<li><span>?bcode=mat31&std=103_31_1</span><img src="img/mat31_103_31_1.png"/></li>
+	<li><span>?bcode=mat31&std=103_31_2</span><img src="img/mat31_103_31_2.png"/></li>
+	<li><span>?bcode=mat31&std=103_31_3</span><img src="img/mat31_103_31_3.png"/></li>
+	<li><span>?bcode=mat31&std=103_31_5</span><img src="img/mat31_103_31_5.png"/></li>
+	<li><span>?bcode=mat31&std=103_51</span><img src="img/mat31_103_51.png"/></li>
+	<li><span>?bcode=mat31&std=103_61</span><img src="img/mat31_103_61.png"/></li>
+	<li><span>?bcode=mat31&std=103_71</span><img src="img/mat31_103_71.png"/></li>
+	<li><span>?bcode=mat31&std=103_81</span><img src="img/mat31_103_81.png"/></li>
+	<li><span>?bcode=mat31&std=104_41_1</span><img src="img/mat31_104_41_1.png"/></li>
+	<li><span>?bcode=mat31&std=105_31_3</span><img src="img/mat31_105_31_3.png"/></li>
+	<li><span>?bcode=mat31&std=105_61</span><img src="img/mat31_105_61.png"/></li>
+	<li><span>?bcode=mat31&std=106_31_2</span><img src="img/mat31_106_31_2.png"/></li>
+	<li><span>?bcode=mat31&std=108_31_3</span><img src="img/mat31_108_31_3.png"/></li>	
+	<li><span>?bcode=mat31&std=111_21</span><img src="img/mat31_111_21.png"/></li>
+	<li><span>?bcode=mat31&std=111_51</span><img src="img/mat31_111_51.png"/></li>
+	<li><span>?bcode=mat31&std=111_71_1</span><img src="img/mat31_111_71_1.png"/></li>
+	<li><span>?bcode=mat31&std=111_81</span><img src="img/mat31_111_81.png"/></li>
+	<li><span>?bcode=mat31&std=111_91_1</span><img src="img/mat31_111_91_1.png"/></li>
+	<li><span>?bcode=mat31&std=111_101</span><img src="img/mat31_111_101.png"/></li>
+	<li><span>?bcode=mat31&std=111_111</span><img src="img/mat31_111_111.png"/></li>
+
+</ul>
+<script type="text/javascript" src="../js/jquery_3.3.1.min.js"></script>
+<script>
+    $("#sguide_sample li >span").on("click",function(){
+        var url = document.location.host;                
+		var bcode=$(this).text();
+        if (document.location.pathname.indexOf('viewer') != -1) {
+			window.open("http://"+url+"/viewer/"+bcode,'_blank');
+		}else{
+			window.open("http://"+url+bcode,'_blank');
+		}
+    })
+</script>

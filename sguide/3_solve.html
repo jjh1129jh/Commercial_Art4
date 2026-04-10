@@ -1,0 +1,39 @@
+<xmp>
+[html]
+<div class="button btnSolve btnSolve1 btn-over" title="풀이" data-button="">
+    <span>풀이</span>
+</div>
+<div class="popSolve popSolve1">
+    <div class="solveBox">
+        <div class="solveContent">
+            <div class="solveTxt">
+                { 풀이 내용 }
+                <img src="" alt="" /> {팝업 내 이미지가 존재하는 경우}
+                <p></p> {텍스트들을 태그로 한번 감싸서 위치 조정에 용이하게 하기 위함}
+				<ul>{블릿 사용시} 
+					<li></li>
+				</ul>
+            </div>
+        </div>
+        <div class="button popClose" data-button=""></div>
+    </div>
+</div>
+
+/*풀이팝업 스크롤바 생성*/
+<div class="popSolve popSolve1">
+	<div class="solveBox">
+		<div id="scrollbar1" class="scrollbar" data-scrollbar="autoScrollSize:false" class="solveContent">
+			<div class="solveTxt scrollbar-con">
+				<div>
+					{ 풀이 내용 }
+				</div>
+			</div>
+		</div>
+		<div class="button popClose" data-button=""></div>
+	</div>
+</div>
+
+
+[css]
+.btnSolve1 { left: 100px; top: 800px; }
+</xmp>

@@ -1,0 +1,255 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font-family: "pret", serif;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+body,select,input,textarea {
+    color: #222;
+    font-family: "pret", serif;
+    font-size: 18px;
+    line-height: normal;
+    font-weight: 400;
+}
+
+/*
+폰트 정리
+    font-family: "RobotoMedium";
+    font-family: "bmjua";
+    font-family: 'nq';
+    font-family: 'YetHangul';
+*/
+span.old-font{
+    font-family: "YetHangul";
+}
+
+/*학습창 탑메뉴*/
+
+#page_std>header{
+    position: relative;
+    width: 100%;
+    height: 95px;
+    margin: 0 auto;
+    padding: 0;
+    z-index: 555;
+    align-content: center;
+    background: transparent;
+}
+#page_std>header>h4{
+    margin-left: 15px;
+}
+#page_std>header>h4>span:nth-child(1){
+    background-color: #f05a94;
+    padding-left: 100px;
+    font-weight: normal;
+}
+#page_std>header>h4>span:nth-child(2){
+    background-color: #ffda4e;
+    color:#222;
+    margin-right: 86px;
+    padding-left: 65px;
+    font-weight: normal;
+}
+
+#page_std>header>div>div.go>button dl::before {
+    background: url(../img/study/header_page_textbook.png) no-repeat center !important;
+    background-size: contain !important;
+}
+#page_std > header > div > div.go > button dl{
+    height: 44px;
+}
+#page_std>header>div>div.go>button dd{
+    color:#222
+}
+#page_std>header>div>div.go{
+    position: absolute;
+    right: 90px;
+}
+#page_std>header>div>div.go>button dl::after{
+    background: url(../img/study/header_button_xmark.png) no-repeat;
+    background-size: contain !important; 
+    background-position: 5px 0px !important;
+    right: 0px;
+}
+
+#page_std>header>div>div.go>button dl{
+    border: 2px solid #222;
+    border-radius: 30px;
+    padding: 0 13px 0px 9px;
+}
+#page_std>header>div>div.go>button dl::before, #page_std>header>div>div.go>button dd{
+    pointer-events: none;
+}
+
+#page_std .background {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 5000px;
+    height: 100%;
+    background: #dbdbdb;
+    margin-left: -2500px;
+}
+/**다른과목과 강제맞춤*/
+#page_std>section{
+    width: 1920px; 
+    height: 1080px; 
+    top: 0px; 
+    padding: 0;
+    background:#FFF ;
+    /*하단영역체크*/     
+    transform: scale(0.92);
+    margin-top:-43px;
+    margin-left: 0px;    
+    /*
+    transform: scale(0.87);
+    margin-top:-70px;
+    margin-left: 0px;
+    */
+}
+#page_std>section .con_body.content-wrap{    
+    transform: scale(0.94);
+    top: -32px
+}
+#page_std>header>button{
+    display: block;
+    position: absolute;
+    top: 49px;
+    left: 103px;
+    background: url(../img/study/menu-01.png);
+    background-size: 85%;
+    background-position: center;
+    width: 45px;
+    height: 45px;
+    border: 3px solid #FFF;
+    border-radius: 25px;
+}
+#page_std>header>div>div.go>button.go_epno{
+    position: absolute;
+    right: 70px;
+}
+#page_std>header>div>div.go>button dl::after{
+    position: absolute;
+    right: -80px;
+    margin-top: 2px;
+}
+#page_std>header>div>div.go>button dl{
+
+}
+
+#page_std>footer .page_navi .prev_total,#page_std>footer .page_navi .next_total{
+    margin-top: -40px;
+}
+body #page_std>footer>ul{
+    background: none;
+}
+#page_std>footer>ul>li.page_no {
+    right: 190px;
+    top: 12px;
+    font-weight: bold;
+}
+#page_std>footer>ul>li.page_no span{
+    font-size: 24px;
+}
+#page_std>footer>ul>li.page_no .go_page{
+    display: none;
+}
+#page_std>footer>ul>li.std_title>button{
+    font-family: 'omp';
+    margin-right:10px;
+    margin-top: 4px;
+    padding: 5px 12px;
+}
+#page_std>footer>ul>li.std_title>button.on{
+    background-color: #f05a94;
+}
+#page_std>footer>ul{
+    margin-left: 20px;
+}
+
+#page_std>footer{
+    display: block;
+    height: 60px;
+}
+body #page_std>footer>ul{
+    width: 1768px;
+    background-color: #ffda4e;
+    display: flex;
+    margin-left: 76px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    height: 60px;
+}
+
+
+#page_std>footer>ul>li{
+    margin-top: 0px;
+}
+#page_std>footer>ul>li.page_no{
+    right:180px;
+    top: 10px;
+}
+#page_std>footer>ul>li.page_no input{
+    text-align: center;
+    font-size: 22px;
+    width: 50px !important;
+    background: #FFF;
+    border-radius: 5px;
+    padding: 2px 10px;
+    font-weight: 600;
+    border:2px solid #494949;
+}
+#page_std>footer>ul>li.page_no span{
+    font-size: 20px;
+}
+#page_std>footer>ul>li.page_no button{
+    color: #3fafd9;
+    font-size: 24px;
+    padding-top: 7px;
+}
+#page_std>footer>ul>li.std_title>button{    
+    border-radius: 15px;
+    height: 40px;
+    padding: 0px 18px 0px;
+    line-height: 0px;
+    background: #FFF;
+    margin-left: 2px;
+}
+#page_std>footer>ul>li.std_title>button.on{
+    border: 2px solid #f05a94;
+    height: 40px;
+}
+#page_std>footer>ul>li.std_title>button:last-child{
+    border-right: none;
+}
+
+#toolbar.std {
+    top: 523px;
+    left: 1766px;
+}
+#popup>div.std_menu>section>ol>li>button{
+    width: auto;
+    min-width: 330px;
+}
+
+
+
+input[type="submit"], input[type="reset"], input[type="button"], button{
+    
+}

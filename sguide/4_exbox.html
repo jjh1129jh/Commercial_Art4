@@ -1,0 +1,76 @@
+<xmp>
+1. 예시 (또는 이유) 박스
+
+[html]
+<div class="button exPurpleBox exBox1" title="예시" data-button="toggle: true;">
+    <!-- exIcon 클래스와 함께 exIcon1, exIcon2, exIcon3, exIcon__rs을 병기함으로써 예시1, 예시2, 예시3, 이유 아이콘으로 쓸 수 있습니다.  -->
+    <div class="exHead">
+        <div class="exIcon" title="예시버튼"></div>
+    </div>
+    <div class="exContent"> <!-- 가운데 정렬이 필요할 경우 centered 클래스를 병기해 사용할 수 있습니다. -->
+        <div class="exAnswer">{ 내용 }</div>
+    </div>
+</div>
+
+[css] ( 필요한 경우 위치와 사이즈 등을 수정해 사용합니다. 이하는 예시입니다. )
+.exBox1 {
+    width: 735px;
+    height: 382px;
+    position: absolute;
+    left: calc(50% - (1480px / 2));
+    top: 482px;
+}
+
+
+2. 예시 (또는 이유) 팝업
+
+[html]
+<div class="button btn-ex btn-ex1 btn-over" title="예시" data-button="displayTarget:'.popEx1';toggle: true;">
+    <span>예시</span> <!-- 이유 팝업이어야 할 경우 문구를 수정해 사용합니다. -->
+</div>
+<div class="popEx popEx1">
+    <div class="popExBox">
+        <div class="popExContent">
+            <div class="popExTxt">
+                { 내용 }
+            </div>
+        </div>
+        <div class="button popClose" data-button="displayTarget:'.popEx1';hideTarget:'.popEx1';"></div>
+    </div>
+</div>
+
+[css] ( 필요한 경우 버튼 위치를 수정해 사용합니다. 이하는 예시입니다. )
+.btn-ex {
+    position: absolute;
+    left: 145px;
+    top: 482px;
+}
+    
+3. 예시 (또는 이유) 팝업: 스크롤
+
+[html] 가장 많이 쓰이는 곳이 각 단원 마지막 차시의 '활동 방법'이지만 간혹 예시 팝업 및 풀이 팝업의 내용이 넘칠 시 스크롤로 대체하는 경우가 있습니다.
+<div class="button btn-play-role btn-over" title="활동 방법" data-button="displayTarget:'.popRole';">
+    <span>활동 방법</span>
+</div>
+<div class="popRole">
+    <div class="popRoleBox">
+        <div id="scrollbar2" class="scrollbar" data-scrollbar="autoScrollSize:false">                    
+            <div class="scrollbar-con">
+                <ul class="popRoleTxt">
+                    <li><span>1</span> 1부터 9까지의 수를 각 칸에 자유롭게 써넣습니다.</li>
+                    <li><span>2</span> 한 명씩 돌아가면서 1부터 9까지의 수 중 한 가지 수를 말하고, 그 수에 ○표를 합니다.</li>
+                    <li><span>3</span> 가로, 세로, 대각선 모양으로 ○ 표시한 줄을 두 줄 먼저 만든 사람이 빙고라고 말합니다.</li>
+                    <li><span>4</span> 빙고라고 말한 사람은 두 줄 중 한 줄에 있는 세 개의 수로 가장 큰 세 자리 수와 가장 작은 세 자리 수를 만듭니다.</li>
+                    <li><span>5</span> 만든 가장 큰 세 자리 수와 가장 작은 세 자리 수를 더하고 뺍니다.</li>
+                    <li><span>6</span> 빙고라고 말한 사람이 먼저 계산하고, 바르게 계산했는지 짝이 확인해 봅니다.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="button popClose" data-button="displayTarget:'.popRole';hideTarget:'.popRole';"></div>
+    </div>
+</div>
+
+[css]
+.con_contents .btn-play-role{bottom:78px;right:163px;}
+
+</xmp>

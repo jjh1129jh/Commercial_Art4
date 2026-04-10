@@ -1,0 +1,205 @@
+<section id="video-sample" class="content-wrap">
+
+
+    <div id="video1"
+        class="video-control"
+        data-video-control="src: './media/video1.mp4';poster: './images/video_cover.jpg';title: '$title1';autoplay: true; loop: true; muted: true;beforeStop:'#video2';section: '$section1';sectionPause:false;">
+        <div class="poster"></div>
+        <!-- <div class="start-btn" button></div> -->
+    </div>
+
+    <div id="section-btn" class="button" data-button>다음 이동</div>
+
+    <div class="buttons">
+        <button id="play-btn" class="button" data-button>재생</button>
+        <button id="pause-btn" class="button" data-button>일시 정지</button>
+        <button id="stop-btn" class="button" data-button>정지</button>
+    </div>
+
+
+    <div id="video2"
+        class="video-control"
+        data-video-control="src: './media/video1.mp4';poster: './images/video_cover.jpg';title: '$title2';player: true;caption: '$caption1';beforeStop:'#video1'">
+
+        <div class="poster"></div>
+
+        <div class="start-btn" data-button></div>
+
+        <div class="caption">
+            <div class="caption-text"></div>
+        </div>
+
+        <div class="video-player">
+            <div class="player-wrap">
+                <div class="play-btn" data-button></div>
+                <div class="pause-btn" data-button></div>
+                <div class="stop-btn" data-button></div>
+                <div class="progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+                    <div class="line"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="start-time">00:00</div>
+                <div class="end-time">00:00</div>
+                <div class="volume-btn" data-button="toggle: true">볼륨</div>
+                <div class="volume-progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+                    <div class="line"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="fullscreen-btn" data-button="toggle: true">전체</div>
+                <div class="caption-btn" data-button="toggle: true">자막</div>
+            </div>
+        </div>
+
+        <div class="jump-btns">
+            <div class="jump-btn" data-button data-time="00:00:08.470">구간이동 1</div>
+            <div class="jump-btn" data-button data-time="00:00:42.700">구간이동 2</div>
+        </div>
+
+    </div>
+
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+
+        return {
+            title1: '구글 문서로 글쓰는 방법 1',
+            title2: '구글 문서로 글쓰는 방법 2',
+            caption1: [
+                {
+                    text: '검색 엔진에서 ‘구글 문서’를 검색합니다.',
+                    start: '00:00:01.030',
+                    end: '00:00:05.013'
+                },
+                {
+                    text: '‘Google 문서 도구’로 접속하여 ‘Google 문서로 이동하기’를 클릭합니다.',
+                    start: '00:00:08.470',
+                    end: '00:00:14.980'
+                },
+                {
+                    text: '새 문서 시작에서 +표시를 눌러 문서를 작성합니다.',
+                    start: '00:00:32.360',
+                    end: '00:00:38.470'
+                },
+                {
+                    text: '제목을 쓰고, 커서가 있는 부분부터 글을 씁니다.',
+                    start: '00:00:42.700',
+                    end: "00:00:47.940"
+                },
+                {
+                    text: '글꼴과 글씨 크기를 변경할 수도 있습니다.',
+                    start: '00:00:57.550',
+                    end: '00:00:62.160'
+                }
+            ],
+            section1: [
+                '00:00:05.013',
+                '00:00:14.980'
+            ],
+
+
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+
+                // 재생 클릭
+                $("#play-btn").on(click, function ( e ) {
+                    $("#video1").videoControl("play");
+                });
+
+                // 일시정지 클릭
+                $("#pause-btn").on(click, function ( e ) {
+                    $("#video1").videoControl("pause");
+                });
+
+                // 정지 클릭
+                $("#stop-btn").on(click, function ( e ) {
+                    $("#video1").videoControl("stop");
+                });
+
+                // 비디오 섹션 이벤트 설정한 구간의 시간이 되면 호출
+                $("#video1").on("section", function ( e, idx ) {
+                    $(".buttons").addClass("disable").css({opacity: 0.5});
+                    $("#section-btn").show().one(click, function ( e ) {
+                        if(idx == 1) {
+                            //클릭시 6초 로 이동 후 재생
+                            $(this).hide();
+                            $("#video1").videoControl("seek", 6.00).videoControl("play");
+                        } else {
+                            $(this).hide();
+                            //클릭시 16초 로 이동 후 재생
+                            $("#video1").videoControl("seek", 16.00).videoControl("play");
+                        }
+                        $(".buttons").removeClass("disable").css({opacity: 1});
+                    });
+                });
+
+
+                // 비디오 재생 업데이트 이벤트
+                $("#video1").on("update", function ( e, current, total, percent ) {
+                    //console.log("onUpdate:", current, total, percent);
+                });
+
+                // 비디오 종료 이벤트
+                $("#video2").on("finish", function ( e ) {
+                    //console.log("onFinish");
+                });
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    #video-sample {
+        width:100%;
+        height:100%;
+    }
+
+    #video1 {
+        left:10px;
+        top:10px;
+        width:300px;
+        height:200px;
+        border: solid 1px gray;
+    }
+
+    #video2 {
+        left: 355px;
+        top: 40px;
+        width: 600px;
+        height: 400px;
+        border: solid 1px gray;
+    }
+
+    .buttons {
+        position: absolute;
+        left: 10px;
+        top: 222px;
+    }
+
+    #section-btn {
+        display: none;
+        position: absolute;
+        left: 100px;
+        top: 90px;
+        width: 110px;
+        background-color: black;
+        color: #fff;
+        text-align: center;
+        height: 50px;
+        line-height: 50px;
+    }
+
+</style>

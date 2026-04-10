@@ -1,0 +1,374 @@
+﻿@charset "UTF-8";
+
+
+#content1 .cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 1370px;
+}
+
+.img-caption{
+    width: 740px;
+}
+
+.exbox-wrap{
+    margin-top: 190px;
+    color: var(--color-quiz-exm);
+}
+.custom .sub-txt.bull-o {
+    font-weight: 600;
+}
+
+.custom .sub-txt.bull-o::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: 10px;
+    top: 36px;
+    border-radius: 50%;
+    background-color: #aaa;
+}
+
+#content1 .art-image {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 260px;
+    height: 390px;
+    background: url(../img_std/u206_21_1.png) center center no-repeat;
+    background-size: 100%;
+}
+
+.custom{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.cus1{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.custom2{
+    display: flex;
+    align-items: center;
+}
+
+.art-image-ex{
+    width: 120px;
+    height: 120px;
+    background: url(../img_std/clicking_ex2.png) center center no-repeat;
+    background-size: 100%;
+}
+
+#content1 .toggle-box .answer {
+    float: right;
+    width: 1250px;
+    position: relative;
+}
+
+#content1 .toggle-box .answer::before{
+    position: absolute;
+    top: 44px;
+    left: 30px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content2 .inner-img-wrap .art-image {
+    width: 660px;
+    height: 857px;
+    background: url(../img_std/u206_21_2.jpg) center center no-repeat;
+    background-size: 100%;
+}
+#content2 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+#content2 .answer p::before {
+    position: absolute;
+    top: -2px;
+    left: -14px;
+    content: '';
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content2 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content2 .btn-zoomin {
+    top: 10px !important;
+    right: -70px !important;
+}
+
+#content2 .img-caption{
+    left:100px;
+}
+
+#content3 .inner-img-wrap .art-image {
+    width: 660px;
+    height: 857px;
+    background: url(../img_std/u206_21_3.jpg) center center no-repeat;
+    background-size: 100%;
+}
+#content3 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+#content3 .answer p::before {
+    position: absolute;
+    top: -2px;
+    left: -14px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content3 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content3 .btn-zoomin {
+    top: 10px !important;
+    right: -70px !important;
+}
+
+#content3 .img-caption{
+    left:100px;
+}
+
+#content4 .inner-img-wrap .art-image {
+    width: 660px;
+    height: 530px;
+    background: url(../img_std/u206_21_4.jpg) center center no-repeat;
+    background-size: 100%;
+}
+#content4 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+#content4 .answer p::before {
+    position: absolute;
+    top: -2px;
+    left: -14px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content4 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content4 .btn-zoomin {
+    top: 10px !important;
+    right: -70px !important;
+}
+
+#content4 .img-caption{
+    left:100px;
+}
+
+#content5 .bull-txt-wrap {
+    margin-left: 50px;
+    margin-bottom: 40px;
+}
+#content5 .bull-txt-wrap::before {
+    position: absolute;
+    top: 8px;
+    left: 28px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content1 .cbtn {
+    position: absolute;
+    width: 331px;
+    height: 120px;
+    right: 113px;
+    top: 8px;
+    background: url(../img_std/explanation.png) no-repeat center / contain;
+    z-index: 5;
+    cursor: pointer;
+}
+
+#content1 .boxarea{
+    position: absolute;
+    display: none;
+    width: 1920px;
+    height: calc(100% - 60px);
+    left: calc(50% - 1920px / 2);
+    top: 0px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 100;
+    will-change: auto;
+    z-index: 99;
+}
+#content1 .area{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+#content1 .area h3 {
+    position: absolute;
+    top: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: 700;
+    text-align: center;
+}
+#content1 .area p {
+    position: absolute;
+    bottom: 230px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 67px;
+    font-weight: 600;
+    text-align: center;
+    padding: 100px 50px;
+    border: 8px solid #dedede;
+    border-radius: 40px;
+    width: 1660px;
+}
+
+#content1 .ebtn {
+    cursor: pointer;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    right: 0px;
+    top: 20px;
+    background: url(../img_std/btn_close.png) no-repeat center / contain;
+    z-index: 100;
+}
+
+#content2 .cbtn {
+    position: absolute;
+    width: 331px;
+    height: 120px;
+    left: 724px;
+    top: 90px;
+    background: url(../img_std/notice.png) no-repeat center / contain;
+    z-index: 5;
+    cursor: pointer;
+}
+
+#content2 .boxarea{
+    position: absolute;
+    display: none;
+    width: 1920px;
+    height: calc(100% - 60px);
+    left: calc(50% - 1920px / 2);
+    top: 0px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 100;
+    will-change: auto;
+    z-index: 99;
+}
+#content2 .area{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+#content2 .area p {
+    position: absolute;
+    bottom: 230px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 67px;
+    font-weight: 600;
+    text-align: left;
+    padding: 100px 50px;
+    border: 8px solid #dedede;
+    border-radius: 40px;
+    width: 1660px;
+}
+
+#content2 .area p span{
+    position: relative;
+    padding-left:80px;
+}
+
+
+
+#content2 .area p span::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: 30px;
+    top: 26px;
+    border-radius: 50%;
+    background-color: #aaa;
+}
+
+#content2 .ebtn {
+    cursor: pointer;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    right: 0px;
+    top: 20px;
+    background: url(../img_std/btn_close.png) no-repeat center / contain;
+    z-index: 100;
+}

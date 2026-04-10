@@ -1,0 +1,3 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(9) .image { position: relative; width: 100%; height: 240px; background: url(../img/OX-4-2-4-01.png) no-repeat center/contain; }

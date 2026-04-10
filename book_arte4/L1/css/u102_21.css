@@ -1,0 +1,125 @@
+﻿@charset "UTF-8";
+
+.gride-row{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr ;
+    column-gap: 30px;
+}
+
+.word-ex .exbox-wrap {
+    margin-top:30px;
+    padding:60px;
+}
+
+.word-ex .toggle-box .answer{
+    display: flex;
+    align-items: center;
+    height: 174px;
+    justify-content: center;
+}
+
+#content2 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+
+#content2 .answer p::before{
+    position: absolute;
+    top: 20px;
+    left: -100px;
+    content: '예';
+    width: 65px;
+    height: 65px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content2 .word-ex{
+    margin-top:120px;
+}
+
+#content2 .art-image {
+    position: absolute;
+    top: 90px;
+    right: 140px;
+    width: 280px;
+    height: 310px;
+    background: url(../img_std/u102_21_00.png) center center no-repeat;
+    background-size: 100%;
+    z-index: 3;
+}
+
+#content3 .flex-wrap{
+    margin-top:170px;
+}
+
+#content3 .art-image.a{
+    width: 308px;
+    height: 200px;
+    background: url(../img_std/u102_21_01.png) center no-repeat;
+    background-size: 308px;
+}
+
+#content3 .art-image.b{
+    width: 377px;
+    height: 200px;
+    background: url(../img_std/u102_21_02.png) center no-repeat;
+    background-size: 377px;
+}
+
+#content3 .art-image.c{
+    width: 240px;
+    height: 200px;
+    background: url(../img_std/u102_21_03.png) center no-repeat;
+    background-size: 240px;
+}
+
+#content3 .art-image.d{
+    width: 200px;
+    height: 200px;
+    background: url(../img_std/u102_21_04.png) center no-repeat;
+    background-size: 200px;
+}
+
+#content3 .ex-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#content3 .txt-box {
+    height: 220px;
+    padding: 20px;
+    font-size: 67px;
+    font-weight: 600;
+    line-height: 130%;
+    text-align: center;
+}
+
+#content4 .inner-img-wrap .art-image {
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: url(../img_std/u102_21_05.jpg) center no-repeat;
+    background-size: 190%;
+    border: 8px solid #5ebde1;
+}
+
+#content5 .flex-row {
+    margin-top:20px;
+}
+
+#content5 .inner-img-wrap .art-image {
+    width: 810px;
+    height: 540px;
+    border-radius: 200px;
+    background: url(../img_std/u102_21_06.jpg) center no-repeat;
+    background-size: 130%;
+    border: 8px solid #b67ba9;
+}

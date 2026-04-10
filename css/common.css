@@ -1,0 +1,223 @@
+﻿@charset "UTF-8";
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font-family: "nq", serif;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+body {
+  line-height: 1;
+}
+ol, ul {
+  list-style: none;
+}
+blockquote, q {
+  quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: '';
+  content: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+body,select,input,textarea {
+    color: #222;
+    font-family: "nq", serif;
+    font-size: 18px;
+    line-height: normal;
+    font-weight: 400;
+}
+/*button reset*/
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+button {
+  text-align: left;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    line-height: normal;
+    overflow: visible;
+    padding: 0;
+    -webkit-appearance: button; /* for input */
+    -webkit-user-select: none; /* for button */
+       -moz-user-select: none;
+        -ms-user-select: none;
+}
+input::-moz-focus-inner,
+button::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+}
+input[type=text]::-ms-clear{
+	display: none;
+}
+
+div,span {  
+	will-change: auto;
+}
+
+/*ebook 핸드폰 모바일 페이지 넘김 예외처리*/
+#page_ebook div{will-change: auto;}
+
+#toolbar.fullscreen {
+  display:none !important;
+}
+
+/* Make `a` like a button */
+[role="button"] {
+    color: inherit;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    white-space: pre;
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+
+}
+
+/* p5 loading 감추기 */
+#p5_loading, #p5play-intro {display: none !important;}
+
+/* web font */
+/* pretendard */
+@font-face {font-family: 'pretendard-SB'; src: url('./Pretendard-SemiBold.woff') format('woff');}
+@font-face {font-family: 'pretendard-B'; src: url('./Pretendard-Bold.woff') format('woff');}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Thin.woff') format('woff'); font-weight: 100;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-ExtraLight.woff') format('woff'); font-weight: 200;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Light.woff') format('woff'); font-weight: 300;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Regular.woff') format('woff'); font-weight: 400;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Medium.woff') format('woff'); font-weight: 500;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-SemiBold.woff') format('woff'); font-weight: 600;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Bold.woff') format('woff'); font-weight: 700;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-ExtraBold.woff') format('woff'); font-weight: 800;}
+@font-face {font-family: 'pret'; src: url('./Pretendard-Black.woff') format('woff'); font-weight: 900;}
+
+/* cafe24 Ssurround */
+@font-face {font-family: 'pret'; src: url('./Pretendard-Black.woff') format('woff'); font-weight: 900;}
+@font-face {font-family: 'cfs'; src: url('./Cafe24Ssurround.woff') format('woff');}
+
+/* Tmoney */
+@font-face {font-family: 'tmb'; src: url('./TmoneyRoundWindExtraBold.woff') format('woff');}
+
+/* onemobile */
+@font-face {font-family: 'omt'; src: url('./OneMobileTitle.woff') format('woff');}
+@font-face {font-family: 'omg'; src: url('./OneMobileReqular.woff') format('woff');}
+@font-face {font-family: 'omb'; src: url('./OneMobileBold.woff') format('woff');}
+
+/* nanum */
+@font-face {font-family: 'nq'; src: url('./NanumSquareRoundR.woff') format('woff'); font-weight: 400;}
+@font-face {font-family: 'nq'; src: url('./NanumSquareRBold.woff') format('woff'); font-weight: 500;}
+@font-face {font-family: 'nq'; src: url('./NanumSquareRoundEB.woff') format('woff'); font-weight: 500; unicode-range: U+00d7, U+00F7, U+0028, U+0029;} /* '×'만 대체 폰트 적용 */
+@font-face {font-family: 'nq'; src: url('./NanumSquareRoundEB.woff') format('woff'); font-weight: 600;}
+
+@font-face {font-family: 'nseb'; src: url('./NanumSquareEB.woff') format('woff');}
+
+/* im heymin */
+@font-face {font-family: 'imheymin'; src: url('./IMHyeminRegular.woff') format('woff');}
+@font-face {font-family: 'imheymin-B'; src: url('./IMHyeminBold.woff') format('woff');}
+
+/* tantan: lnb */
+@font-face {font-family: 'tantan'; src: url('./GamtanRoadTantan.woff') format('woff');}
+
+/* bmjua */
+@font-face {font-family: 'bmjua'; src: url('./BMJUA.woff') format('woff');}
+
+@font-face {font-family: 'YetHangul'; src: url('./NanumBarunGothic-YetHangul.woff') format('woff');}
+
+
+/*@font-face {font-family: 'nsrBold'; src: url('./NanumSquareRoundB.woff') format('woff');font-weight:bold;}
+
+@font-face {font-family: 'lhb'; src: url('./LH-B.woff') format('woff'); font-weight: 500;}
+@font-face {font-family: 'lhm'; src: url('./LH-M.woff') format('woff'); font-weight: 400;}
+
+@font-face {font-family: 'os'; src: url('./OpenSansSemibold.woff') format('woff'); font-weight: 400;}
+@font-face {font-family: 'os'; src: url('./OpenSansSemibold.woff') format('woff'); font-weight: 500;}
+
+@font-face {font-family: 'NanumGothicExtraBold'; src: url('./NanumGothicExtraBold.woff') format('woff');}
+@font-face {font-family: 'NanumGothicBold'; src: url('./NanumGothicBold.woff') format('woff');}
+@font-face {font-family: 'NanumBG'; src: url('./NanumBarunGothic.woff') format('woff');}
+@font-face {font-family: 'NanumBGBold'; src: url('./NanumBarunGothicBold.woff') format('woff');}
+
+@font-face {font-family: 'NanumMyeongjo'; src: url('./NanumMyeongjo.woff') format('woff');}
+@font-face {font-family: 'NanumMyeongjoB'; src: url('./NanumMyeongjoBold.woff') format('woff');}
+@font-face {font-family: 'NanumMyeongjoEB'; src: url('./NanumMyeongjoExtraBold.woff') format('woff');}
+
+@font-face {font-family: 'ns'; src: url('./NotoSans-Medium.woff') format('woff');font-weight: 400}
+@font-face {font-family: 'ns'; src: url('./NotoSans-Bold.woff') format('woff');font-weight: 500}
+
+@font-face { font-family: 'yg-jalnan'; src: url('./JalnanOTF00.woff') format('woff'); font-weight: normal; font-style: normal; }
+@font-face {font-family: 'BR_B'; src: url('./BR_B.woff') format('woff');}
+@font-face {font-family: 'BR_R'; src: url('./BR_R.woff') format('woff');}
+@font-face {font-family: 'nsacEB'; src: url('./NanumSquare_acEB.woff') format('woff');}
+@font-face {font-family: 'nsacB'; src: url('./NanumSquare_acB.woff') format('woff');}
+@font-face {font-family: 'nexonL2G M'; src: url('./NexonLv2GothicMedium.woff') format('woff');}
+@font-face {font-family: 'mapleStory'; src: url('./MaplestoryOTFBold.woff') format('woff');}
+@font-face {font-family: 'KyoboHand2019'; src: url('./KyoboHand2019.woff') format('woff');}
+
+@font-face { font-family: 'scdream-6'; src: url('./scdream6-webfont.woff') format('woff'); }
+@font-face { font-family: 'scdream-6'; src: url('./NanumSquareRoundEB.woff') format('woff'); unicode-range: U+00d7, U+00F7, U+0028, U+0029;}
+@font-face { font-family: 'scdream-7'; src: url('./scdream7-webfont.woff') format('woff'); }
+@font-face { font-family: 'scdream-8'; src: url('./scdream8-webfont.woff') format('woff'); }
+
+@font-face { font-family: 'esamanru-bold'; src: url('./EsaManruBold.woff') format('woff'); }
+@font-face { font-family: 'digit-bold'; src: url('./DS-DIGIB.woff') format('woff'); }
+*/
+/********** 지울 예정: 종료 **********/
+
+.displayNone{display:none;}
+.clearBoth{background: #000 !important;}
+.clearBoth::after{display:block;content:" ";clear: both;}
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+select{
+  padding: .8em .5em; /* 여백으로 높이 설정 */
+  font-family: inherit; /* 폰트 상속 */
+  background: url(./img/ico_selectdrop.png) no-repeat 95% 50%; /* 네이티브 화살표 대체 */
+  border: 1px solid #e5e5e5;
+  border-radius: 0px; /* iOS 둥근모서리 제거 */
+  -webkit-appearance: none; /* 네이티브 외형 감추기 */
+  -moz-appearance: none;
+  appearance: none;
+}
+select::-ms-expand {
+  display: none;
+}
+
+em{
+  font-style: normal;
+}
+
+@media print {
+  @page { margin: 0; }
+  body { margin: 1.6cm; }
+}

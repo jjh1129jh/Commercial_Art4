@@ -1,0 +1,35 @@
+﻿@charset "UTF-8";
+
+#content2 .cont-wrap{
+    margin-top: 60px;
+}
+#content2 .img-bg1{
+    height: 680px;
+    background: url(../img_std/u103_11_1.png) center bottom no-repeat;
+}
+#content2 .flex-row{
+    align-items: flex-start;
+}
+#content2 .line-box-wrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    word-break: keep-all;
+    padding: 54px 50px 50px 50px;
+    font-size: 57px;
+    text-align: center;
+    width: 850px;
+    height: 260px;
+}
+#content2 .line-box-wrap.a  .bublle-tag{
+    bottom: -55px;
+    left:390px;
+}
+#content2 .line-box-wrap.b  .bublle-tag{
+    bottom: -55px;
+    left:310px;
+}
+#content2 .line-box-wrap {
+    border-radius: 50%;
+}
+

@@ -1,0 +1,174 @@
+<section id="path-sample" class="content-wrap">
+
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 1366 768" style="enable-background:new 0 0 1366 768;" xml:space="preserve">
+        <style type="text/css">
+            .st0{fill:none;stroke:#0000FF;stroke-width:5;stroke-miterlimit:10;}
+            .st1{fill:none;stroke:#FF0000;stroke-width:5;stroke-miterlimit:10;}
+            polyline {transform: translate3d(0,0,0)}
+            svg {transform: translate3d(0,0,0)}
+        </style>
+        <polyline class="st0" points="69.5,39.5 69.5,193.5 412.5,193.5 412.5,373.5 619.5,373.5 619.5,481.5 225.5,481.5 225.5,640.5 "/>
+        <polyline class="st1" points="220.5,39.5 220.5,193.5 69.5,193.5 69.5,373.5 412.5,373.5 412.5,640.5 "/>
+    </svg>
+
+    <div class="circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    <div class="buttons">
+        <div id="btn1" class="button" data-button>버튼1</div>
+        <div id="btn2" class="button" data-button>버튼2</div>
+        <div id="reset-btn" class="button" data-button>초기화</div>
+    </div>
+
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+
+        var bezier;
+
+        //poiyline에 points를 json형식으로 변경
+        function pointsToJson ( target ) {
+            var viewBox = $("svg").attr("viewBox").split(" ");
+            var scaleX = 1 / (parseInt(viewBox[2]) / $("svg").width());
+            var scaleY = 1 / (parseInt(viewBox[3]) / $("svg").height());
+            var points = $.trim(target.attr("points")).split(" ");
+            var json = [];
+            for(var i=0; i<points.length; i++ ){
+                var p = points[i].split(",");
+                json.push({x: parseFloat(p[0]) * scaleX, y: parseFloat(p[1]) * scaleY});
+            }
+            return json;
+        }
+
+        function reset () {
+            beziers = [];
+            
+            
+            $("polyline").each(function (i) {
+                beziers.push(pointsToJson($(this)));
+                //getTotalLength ie 11은 지원안함                                
+                if($(this)[0].getTotalLength) {
+                    var total = $(this)[0].getTotalLength();
+                    console.log("total",total);
+                    $(this).css({strokeDasharray: total + " " + total, strokeDashoffset: total});
+                    TweenMax.set($(this), {strokeDashoffset: total});    
+                } else {
+                    $(this).hide();
+                    //var total = 1545;                    
+                    //$(this).css({strokeDasharray: total + " " + total, strokeDashoffset: total});
+                    //TweenMax.set($(this), {strokeDashoffset: total});
+                }
+                
+            });
+            
+            $(".circle").hide().each(function (i) {
+                TweenMax.set($(this), {x: beziers[i][0].x, y:beziers[i][0].y});
+            });
+
+            $(".button").removeClass("disable");
+        }
+        
+        return {
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+
+                reset();
+                
+                $("#btn1, #btn2").on(click, function ( e ) {
+                    var idx = $(this).index();
+                    if($("polyline").eq(idx)[0].getTotalLength){
+                        TweenMax.to($("polyline").eq(idx), 3, {strokeDashoffset: 0, ease:Linear.easeNone});
+                    } else {                                                
+                        //$("polyline").eq(idx).hide();
+                    }
+                    
+                    $(".circle").eq(idx).show();
+                    TweenMax.to($(".circle").eq(idx), 3, {bezier: {curviness: 0, values: beziers[idx]}, ease:Linear.easeNone});
+                    console.log(beziers[idx]);
+                    $(this).addClass("disable");
+                });                    
+
+                $("#reset-btn").on(click, function ( e ) {
+                    reset();
+                });
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                $(".button").off(click);
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    #path-sample {
+        width:100%;
+        height:100%;
+    }
+    .button{
+        position: absolute;
+    }
+    svg{
+        position: absolute;
+        left:0;
+        top:0;
+        width:100%;
+        height: 100%;
+    }
+
+    #btn1 {
+        left:40px;
+        top:0;
+    }
+    #btn2 {
+        left:140px;
+        top:0;
+    }
+    #btn3 {
+        left:495px;
+        top:0;
+    }
+
+    #reset-btn{
+        left:550px;
+        top:0;
+    }
+
+    .circle {
+        position: absolute;
+        left:0;
+        top:0;
+        display: none;
+    }
+    .circle:after {
+        position: absolute;
+        left:0;
+        top:0;
+        content: '';
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: solid 2px #000;
+        margin-left: -26px;
+        margin-top: -26px;
+    }
+    
+    .circle:nth-child(1):after {
+        background-color: #0000FF;
+    }
+    .circle:nth-child(2):after {
+        background-color: #FF0000;
+    }
+    
+</style>

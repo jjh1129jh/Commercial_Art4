@@ -1,0 +1,125 @@
+﻿@charset "UTF-8";
+
+.inner-img-wrap .art-image {
+    width: 900px;
+    height: 627px;
+    background: url(../img_std/u201_11_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+.cont-wrap .toggle-box {
+    flex-shrink: 0;
+    width: 1220px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.img-caption{
+    width: 740px;
+}
+
+.video-play-btn{
+    position: absolute;
+    top: 260px;
+    left: 122px;
+    z-index: 5;
+}
+
+.exbox-wrap{
+    color: #000;
+    width: 1650px;
+    text-align: center;
+}
+
+.custom .sub-txt {
+    margin: 40px 0;
+    font-size: 67px;
+}
+
+.exbox-wrap {
+    color: #000;
+    width: 1210px;
+    text-align: left;
+}
+
+#content2 .art-image {
+    position: absolute;
+    bottom: 0px;
+    right: 10px;
+    width: 330px;
+    height: 320px;
+    background: url(../img_std/u205_11_1.png) center center no-repeat;
+    background-size: 100%;
+}
+
+#content2 .cbtn {
+    position: absolute;
+    width: 331px;
+    height: 120px;
+    right: 133px;
+    top: 166px;
+    background: url(../img_std/explanation.png) no-repeat center / contain;
+    z-index: 3;
+    cursor: pointer;
+}
+
+#content2 .boxarea{
+    position: absolute;
+    display: none;
+    width: 1920px;
+    height: calc(100% - 60px);
+    left: calc(50% - 1920px / 2);
+    top: 0px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 100;
+    will-change: auto;
+    z-index: 99;
+}
+#content2 .area{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+#content2 .area h3 {
+    position: absolute;
+    top: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: 700;
+    text-align: center;
+}
+#content2 .area p {
+    position: absolute;
+    bottom: 250px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 67px;
+    font-weight: 600;
+    text-align: center;
+    padding: 100px 50px;
+    border: 8px solid #dedede;
+    border-radius: 40px;
+    width: 1660px;
+}
+
+#content2 .ebtn {
+    cursor: pointer;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    right: 20px;
+    top: 20px;
+    background: url(../img_std/btn_close.png) no-repeat center / contain;
+    z-index: 100;
+}
+
+#content2 .flex-row {
+    margin-top:80px;
+}
+
+#content2 .custom .border-line{
+    border: none;
+    background-color: #f7f0e1;
+}

@@ -1,0 +1,136 @@
+<!-- 확대 기능 추가 (2023.03.06) -->
+<style>	
+	/*#ebook_pages*/
+	/* shadowing 이북스타일 앞페이지 */
+	#p_left, #p_right{
+		opacity: 0 !important;
+	}
+	/* shadowing 이북스타일 넘기는 페이지 */
+	#prev_right>div, #next_left>div{
+		opacity: 0 !important;
+	}
+	/* shadowing 이북스타일 뒷 페이지 */
+	#prev_left div:nth-child(1), #next_right div:nth-child(1){
+		opacity: 0 !important;
+	}
+	</style>
+	
+	<div class="background"></div>
+	
+	<div id="ebook_lnb_wrap">
+		<div id="ebook_lnb">
+			<!---  좌측메뉴 자바스크립트로 처리 시작 -->
+			<div id="lnb_title">
+				<h2><!-- 교급, 과목, 학년, 학기 타이틀 --></h2>
+				<button class="del_bookmark_all" title="북마크 삭제"><!-- (북마크)전체삭제 --></button>
+			</div>
+	
+			<ul class="menu_list"><!-- lnb_목차메뉴(교과서) - 자바스크립트로 목차 생성 --></ul>
+			<ul class="bookmark"><!-- lnb_북마크 섬네일목록 - 자바스크립트로 생성 --></ul>
+	
+			<em title="닫기"><!-- lnb 닫기 --></em>
+	
+		</div>
+	</div>
+	
+	<div id="ebook_pages">
+		
+		<div id="prev_left" class="page"> <div></div> <div></div> </div>
+		<div id="prev_right" class="page"> <div></div> <div></div> </div>
+		<div id="this_left" class="page this_page"> <div id="p_left"></div> </div>
+		<div id="this_right" class="page this_page"> <div id="p_right"></div> </div>
+		<div id="next_left" class="page"> <div></div> <div></div> </div>
+		<div id="next_right" class="page"> <div></div> <div></div> </div>
+		<div id="answer_left"> <div></div> <div></div> </div>
+		<div id="answer_right"> <div></div> <div></div> </div>		
+		
+		<button id="btn_prev"><!-- 이전페이지로 이동 버튼 --></button>
+		<button id="btn_next"><!-- 다음페이지로 이동 버튼 --></button>
+		<button id="btn_bookmark_L"><!-- 북마크버튼 왼쪽페이지 --></button>
+		<button id="btn_bookmark_R"><!-- 북마크버튼 오른쪽페이지 --></button>	
+	
+		<div id="icons_left">
+			<!--
+			<button class="icon_std" value="" title="스마트수업 바로가기"></button>
+			<button class="icon_sbook" value="" title="별책 바로가기"></button>
+			<button class="icon_ebook" value="" title="교과서 바로가기"></button>
+			<button class="icon_memo" value="" title="메모"></button>
+			<button class="icon_link" value="" title="자료 링크"></button>
+			-->
+			
+			<!-- 이하는 이전 이북콘텐츠보기 아이콘 그대로... -->
+			<!--
+			<button class="icon_img" value="" title="이미지보기 팝업"></button>
+			<button class="icon_ani" value="" title="애니메이션 팝업"></button>
+			<button class="icon_video" value="" title="동영상 팝업"></button>
+			<button class="icon_map" value="" title="지도확대 팝업"></button>
+			<button class="icon_quiz" value="" title="답안보기 팝업"></button>
+			<button class="icon_caption" value=" title="용어설명 팝업"></button>
+			<button class="icon_add" value="" title="보충자료 팝업"></button>
+			-->
+		</div>
+		<div id="icons_right"></div>
+		
+		<canvas class="canvas_layer" id="draw_ebook" width="1582" height="1043"></canvas>
+	
+		<!-- 확대 보기 (2023.03.06) -->
+		<div id="scaleup_page" style="width:1582px; height:1043px;">
+			<div class="scaleup_wrap" style="width:3164px; height:2086px; z-index:120; background-color:#fff;">
+				<div id="scaleup_left" class="page"></div>
+				<div id="scaleup_right" class="page"></div>
+				<div id="scaleup_answer_left"></div>
+				<div id="scaleup_answer_right"></div>			
+				<div id="scaleup_left_buttons"></div>
+				<div id="scaleup_right_buttons"></div>
+				<canvas class="canvas_layer" id="draw_scaleup" width="3164" height="2086"></canvas>
+			</div>
+			<div class="map_wrap" style="position:absolute; top:0; right:0; margin:5px; border:1px solid #999; z-index:120;">
+				<div id="scaleup_map_left"></div>
+				<div id="scaleup_map_right"></div>
+				<div class="view"></div>
+			</div>
+		</div>
+		
+		<!-- 풀페이지 모드 -->
+		<div id="full_page">
+			<div class="full_prev"  style="position:absolute; top:0; left:0%; width:0%; height: 2086px; background-color: red; z-index:120; background-size: cover;"></div>
+			<div id="full_bg"><!-- 1536px * 1043px -->
+				<div id="icons_full"><!-- 풀페이지 아이콘 삽입 --></div>
+				<div id="answer_full"></div>
+				<canvas class="canvas_layer" id="draw_ebook_zoom" width="3161" height="2086"></canvas>
+			</div>
+			<div class="full_next" style="position:absolute; top:0; right:0%; width:0%; height: 2086px; background-color: blue; z-index:120; background-size: cover;"></div>		
+		</div>
+		
+		<div id="full_thumb">
+			<button class="on"><!-- 확대페이지 상하 스크롤러  --></button>
+			<button></button>
+			<button></button>
+		</div>
+	
+		
+	</div><!-- // ebook_pages -->
+	
+	<div id="page_go_ebook">
+		<input type="number" value="" />
+		<span class="total"></span>
+		<button class="go_page" title="바로 가기"></button>
+	</div>
+	<div id="page_go_std">	
+		<button class="go_std" title="스마트 수업(학습중) 이동">스마트 수업(학습중) 이동</button>
+	</div>
+			
+	<div id="navigator">
+		<div id="progress">
+			<button id="pointer">
+				<div id="thumbnail">
+					<img /><img />
+					<p><span>2</span><span>3</span></p>
+				</div>
+				<h5>교과서</h5>
+			</button>
+			<em><!--진행율 (배경색표시) width: 0%~100%--></em>
+		</div>
+		<div id="pointer_out"></div>
+		<div id="pointer_area"></div>
+	</div>

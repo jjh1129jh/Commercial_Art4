@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" data-whatinput="keyboard" data-whatintent="mouse"
+	class="whatinput-types-initial fa-events-icons-ready whatinput-types-keyboard">
+
+<head>
+	<title>quiz</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="">
+	<meta name="keywords" content="quiz">
+	<!-- metas -->
+	<meta name="autocomplete" content="off">
+	<meta name="format-detection" content="telephone=no">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+	<!-- favicon -->
+	<link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+
+	<link rel="stylesheet" href="./css/common.css">
+	<link rel="stylesheet" href="./css/common-ui/common-ui.css">
+	<link rel="stylesheet" href="./css/game_v2.css">
+
+	<script type="text/javascript" src="./js/jquery_3.3.1.min.js"></script>
+	<script type="text/JavaScript" src="./js/jquery-ui.1.12.1.js"></script>
+	<script type="text/javascript" src="./js/TweenMax.js"></script>
+	<script type="text/javascript" src="./js/bluebird.js"></script>
+
+	<script type="text/javascript" src="./js/common-ui/plugin.js"></script>
+	<script type="text/javascript" src="./js/common-ui/common-ui.js"></script>
+
+	<script type="text/javascript" src="./js/custom/utilx.js"></script>
+	<script type="text/javascript" src="./js/custom/game_v2.js"></script>
+	<script type="text/javascript" src="./js/custom/ajax.js"></script>
+	<script type="text/javascript" src="./js/custom/init.js"></script>
+</head>
+
+<body oncontextmenu='return true' onselectstart='return false'>
+
+	<div id="scale_layer" style="width: 100%; height: 100%; overflow: hidden;">
+		<div id="wrap">
+			<div id="page_std" ondragstart='return false'>
+				<div class="preload"></div>
+				
+				<div class="background"></div>
+				<header>
+					<div class="close btn-over" data-button="" title="닫기">닫기</div>
+				</header>
+
+				<section id="p_std" style="width: 100%; height: 100%; overflow: hidden;">
+					<!-- std_page(외부파일 불러들이기) -->
+				</section>
+
+				<div id="std_judge">
+					<div class="o"></div>
+					<div class="x"></div>
+				</div>
+
+				<div id="p_index">
+					<div class="shadow"></div>
+					<div class="panel">
+						<ul class="list">
+							<li class="btn-over" data-idx="1" data-button title="1단원"></li>
+							<li class="btn-over" data-idx="2" data-button title="2단원"></li>
+							<li class="btn-over" data-idx="3" data-button title="3단원"></li>
+							<li class="btn-over" data-idx="4" data-button title="4단원"></li>
+							<li class="btn-over" data-idx="5" data-button title="5단원"></li>
+							<li class="btn-over" data-idx="6" data-button title="6단원"></li>
+						</ul>
+						<div class="title"></div>
+					</div>
+				</div>
+
+				<div id="std_notice">
+					<div class="container"></div>
+				</div>
+
+				<div class="std_loading">
+					<div id="loading"></div>
+				</div>
+
+				<div class="fx-sound">
+					<div id="fx-intro" class="audio-control" data-audio-control="src: './media/sm_nomal.mp3';"></div>
+					<div id="fx-click" class="audio-control" data-audio-control="src: './media/sounds_click.mp3';"></div>
+					<div id="fx-timer" class="audio-control" data-audio-control="src: './media/speed_quiz_tictok_15.mp3';"></div>
+					<div id="fx-correct" class="audio-control" data-audio-control="src: './media/speed_quiz_ok.mp3';"></div>
+					<div id="fx-wrong" class="audio-control" data-audio-control="src: './media/speed_quiz_no.mp3';"></div>
+				</div>
+				
+			</div><!--- // #page_ebook  이북 끝-->
+		</div><!-- // #wrap -->
+	</div><!-- // #scale_layer -->
+
+</body>
+
+</html>

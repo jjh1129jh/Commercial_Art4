@@ -1,0 +1,45 @@
+﻿@charset "UTF-8";
+
+
+.inner-img-wrap .art-image {
+    width: 758px;
+    height: 570px;
+    background: url(../img_std/u106_11_1.jpg) center center no-repeat;
+    background-size: contain;
+}
+
+.cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 900px;
+}
+
+.img-caption{
+    width: 740px;
+    text-align: center;
+}
+
+.video-play-btn{
+    position: absolute;
+    top: 270px;
+    left: 780px;
+    margin-top: -110px;
+    z-index: 1;
+}
+
+.cont-wrap {
+    position: relative;
+    margin-top: 60px;
+}
+
+.exbox-wrap {
+    margin-top: 184px;
+}
+
+.btn-zoomin {
+    top: -5px !important;
+    right: -50px !important;
+}
+
+#content1 .border-line {
+    padding: 38px;
+} 

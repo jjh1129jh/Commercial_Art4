@@ -1,0 +1,1916 @@
+<!DOCTYPE HTML>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<style>
+	img::selection{
+		background-color:transparent;
+	}
+	.syntaxhighlighter .line {
+		white-space: pre-wrap !important; /*자동 줄바꿈하기*/
+		word-break: break-word !important; /*자동 줄바꿈하기*/
+	}
+
+	.syntaxhighlighter .gutter{padding:10px !important}
+	.syntaxhighlighter table td.code{padding:10px !important}
+
+	body{height:auto;width:auto}
+	.left-content{width:200px;position:fixed;top:10px;left:10px}
+	.left-content li{border-bottom:solid 1px rgb(223, 223, 223);padding:20px}
+	.left-content li:first-child{border-top:solid 1px rgb(223, 223, 223)}
+	.left-content li > a{color:#000;font-size:16px;font-weight:bold}
+	.left-content li > a.active{color:blue}
+	.right-content{padding-left:200px}
+	.sec h4{font-size:16px;font-weight:bold;font-size:22px;margin-bottom:10px}
+	.sec{margin-left:200px; position: relative;}
+	.sec:first-child{margin-top:0}
+	.sec .top-title{font-size:30px;font-family:'Nanum Gothic';font-weight:bold;padding:10px 0 0 10px}
+	.sec .sub-title{position:relative;font-size:18px;font-family:'Nanum Gothic';font-weight:bold;padding:10px 0 0 10px}
+	.sec .desc{font-size:16px;font-family:'Nanum Gothic';padding:10px 0 0 10px;margin-bottom:30px;line-height:2}
+	.syntaxhighlighter {border-radius: 8px}
+	.sec .h-line{display:inline-block;height:1px;width:100%;margin:10px 0;background-color:rgb(223, 223, 223);border:none}
+	.sec .container{position:relative;width:100%;height:80px;border: solid 1px rgb(223, 223, 223);margin-top:60px}
+	.sec .copy-btn{position:absolute;top:0;right:0}
+	#container nav{position: fixed; top: 0; left: 0; width: 190px; height: auto; background-color: rgba(0,0,0,0.5); color: #fff; list-style: none; z-index: 100;}
+	#container nav *{box-sizing: border-box;}
+	#container nav ul{width: 100%; height: 100%; margin: 0 !important; padding: 0 !important;}
+	#container nav ul li{position: relative; display: flex; justify-content: center; align-content: center; float: left; width: 100%; height: 50px; text-align: center; cursor: pointer; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-size: 14px; padding: 0 5px;}
+	#container nav ul li:first-child{border-top: none;}
+	#container nav ul li:nth-child(1),
+	#container nav ul li:nth-child(2),
+	#container nav ul li:nth-child(3),
+	#container nav ul li:nth-child(4),
+	#container nav ul li:nth-child(6),
+	#container nav ul li:nth-child(7),
+	#container nav ul li:nth-child(9),
+	#container nav ul li:nth-child(10),
+	#container nav ul li:nth-child(11),
+	#container nav ul li:nth-child(12),
+	#container nav ul li:nth-child(13),
+	#container nav ul li:nth-child(14){padding-top: 15px;}
+	#container nav ul li:nth-child(5),
+	#container nav ul li:nth-child(8){padding-top: 5px;}
+	#container nav ul li:last-child{border-bottom: none;padding-top: 15px;}
+
+
+/* 분수(fraction) css 시작 */
+.fraction {display:inline-block; vertical-align:middle; font-family:inherit;}
+.fraction * {margin:0; padding:0;}
+.fraction .numBox {position:relative; text-align:center; font-family:inherit;}
+.fraction .line {width:100%; height:4px; margin:2px 0px; position:relative; background-color:#000;}
+    /* 분수 가이드라인 */
+        /* .fraction .numBox {background-color:#f8aaaa;} */
+    /* 직접 조절해주어야 할 것(기본값) */
+        .fraction .numBox {font-size:70px; margin:0 10px; height:70px; line-height:80px;}
+    /* con_head 프리셋 */
+        .con_head .fraction {margin-top:-10px; margin-right:4px;}
+        .con_head .fraction .line {height:3px;}
+        .con_head .fraction .numBox {font-size:30px; margin:0 6px; height:auto; line-height:24px;}
+    /* mainQuestion 프리셋 */
+        .mainQuestion .fraction {text-indent:0;}
+        .mainQuestion .fraction .numBox {font-size:60px; margin:0 10px; height:auto; line-height:60px;}
+    /* 풀이 박스 안에 있는 경우 */
+        .popSolve .fraction .numBox {font-size:60px; height: 60px; line-height:64px;}
+/* 분수 css 끝 */
+
+
+</style>
+
+
+
+<!-- syntaxhighlighter -->
+<link rel="stylesheet" type="text/css" href="syntaxhighlighter/shCoreDefault.css" />
+<link rel="stylesheet" type="text/css" href="syntaxhighlighter/shThemeMidnight.css" />
+<script type="text/javascript" src="syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shLegacy.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushDelphi.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushGroovy.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPlain.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushRuby.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushScala.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushVb.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript">
+	SyntaxHighlighter.all();
+</script>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script>
+	$(function () {
+		$("nav li").each(function ( i ) {
+			$(this).on("click", function ( e ) {
+				var offset = $(".sec").eq(i).offset();
+				$('html, body').animate({scrollTop : offset.top}, 400);
+			});
+		});
+
+
+	});
+</script>
+
+<title>COMMON-UI 가이드</title>
+</head>
+
+<body Onload="dp.SyntaxHighlighter.HighlightAll('code');" style="padding:0;background-color:#ffffff;font-family:Arial, Tahoma, Verdana, sans-serif;margin:0;">
+<!-- container -->
+<div id="container" style="width:100%">
+	<nav>
+		<ul>
+			<li>공통</li>
+			<li>버튼</li>
+			<li>탭메뉴</li>
+			<li>Range 슬라이더</li>
+			<li>스와이퍼 (이미지 슬라이드,<br>페이지 슬라이드)</li>
+			<li>드래그 엔 드롭</li>
+			<li>선긋기</li>
+			<li>zoomable<br>(확대 / 축소)</li>
+			<li>오디오</li>
+			<li>비디오</li>
+			<li>시퀀스</li>
+			<li>스크롤바</li>
+			<li>선택형 퀴즈</li>
+			<li>선그리기</li>
+			<li>흐르는 텍스트</li>
+			<li>돋보기</li>
+			<li>오디오 스크립트(영어 대본 용)</li>
+		</ul>
+	</nav>
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">공통 파일구조 및 프레임워크 구조 </h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<h4>파일명 및 id</h4>
+			문서에 정의된 파일명과 id 통일 <br />
+			ex) u101_11.html <br />
+				id="101_11" 자동 삽입됨.<br />
+
+			<h4>스마트학습 바로진입</h4>
+				ex) didimmat34.srweb.net/?std=101_11<br />
+
+			<h4>스마트학습 내 차시 변경 함수</h4>
+				ex1) Std.loadPage("101_31");<br />
+				ex2) Std.loadPage("101_31_2");탭2 또는 슬라이드2 진입<br />
+				ex3) Std.loadPage("101_31_2_2");탭2에 속한 슬라이드2 진입<br />
+
+			<h4>스마트학습 탭 및 슬라이드 까지 바로 진입 class 값 추가</h4>
+				ex1) 탭 만 있는 경우 class="sub-page1 tabmenu"<br />
+				ex2) 슬라이드만 있는 경우 class="sub-page1 swiper"<br />
+			    ex3) 탭 > 슬라이드 인 경우  class="sub-page1 tabmenu"  class="sub-page2 swiper"
+				<br />
+
+			<h4>CSS 관련</h4>
+			    ex) 단위 부호: 나눔명조EB  class="dan"</div><br/>
+							
+			
+			<h4>파일구조 및 FrameWork 라이프사이클</h4>
+
+			<pre class="brush:html">
+				// html 작성
+				<div class="content-wrap">
+
+				</div>
+
+				// script 작성
+				<script type="text/javascript">
+
+					FrameWork.regist(function () {
+
+						return {
+							// 별도의 스크립트 파일이 필요할 경우
+							importJS: ["js/external.js"],
+
+							beforeStart: function () {
+
+							},
+
+							start: function () {
+
+							},
+
+							update: function () {
+
+							},
+
+							destroy: function () {
+
+							}
+						}
+					});
+				</script>
+
+				// css 작성
+				<style type="text/css">
+
+				</style>
+
+			</pre>
+			<strong>importJS</strong> : 공통 UI 생성 전 외부 스크립트 파일 호출이 필요할때.<br />
+			<strong>beforeStart</strong> : 시작 함수. 공통 UI 가 생성되기 전 호출. UI가 생성되기전에 처리해야 할 작업이 있을 때 사용.<br />
+			<strong>start</strong> : 시작 함수. 공통 UI 가 생성된 후 호출.<br />
+			<strong>update</strong> : 업데이트 함수. 매 프레임 마다 동작 되어야 할 작업을 처리. ( setInterval 사용을 배제하고 update에서 처리 )<br />
+			<strong>destroy</strong> : 프레임워크 distoryed시 함수. 사용한 메모리 및 이벤트들을 제거. ( window or body 에 걸은 이벤트나 쌓일 수 있는 이벤트들, setInterval은 꼭 제거 )<br />
+			<br />
+
+
+			<h4>공통 variable </h4>
+			<strong>touchstart: String</strong> : 터치 시작 pc : "mousedown", mobile : "touchstart"<br />
+			<strong>touchmovet: String</strong> : 터치 무브 pc : "mousemove", mobile : "touchmove"<br />
+			<strong>touchend: String</strong> : 터치 엔드 pc : "mouseup", mobile : "touchend"<br />
+			<strong>click: String</strong> : 클릭 pc : "click", mobile : "touchend"<br />
+			<br />
+
+
+			<h4>공통 클래스 </h4>
+			<strong>.hidden</strong> : element 감춤.<br />
+			<strong>.disable</strong> : element 비 활성. (마우스 반응 비 활성)<br />
+			<strong>.flex-center</strong> : 좌우 상하 가운데 정렬 <br />
+			<strong>.will-change</strong> : 트랜스폼 에니메이션이 흔들 릴 경우 사용 <br />
+			<br />
+
+			<h4>공통 UI 설명 </h4>
+			<p>
+				Element에 Attribute를 작성하면 프레임워크 시작 시 자동 생성된다.<br />
+				비동기로 생성해야 할 경우 append/prepend/html를 이용하여 Element 생성 후 $("selector").initUI(); 해주면 생성 된다.<br />
+				$("selector").data("UI이름"); 으로 UI 객체에 접근 할 수있다.
+			</p>
+			<pre class="brush:html">
+
+				<div UI이름="옵션명: 옵션값;"></div>
+
+
+				// 비동기 방식 1
+				$(".content-wrap").append(`<div id="btn" class="button" data-button="toggle: false;"></div>`);
+				$("#btn").initUI();
+
+
+				// 비동기 방식 2
+				$(".content-wrap").append(`<div id="btn" class="button"></div>`);
+				$("#btn").button({toggle: true});
+
+
+				// UI 객체 접근
+				var btn = $("#btn").data("button");
+				console.log(btn.element, btn.options);
+
+
+				//옵션값을 javascript로 쓰고 싶은 경우 - $변수명
+				<div UI이름="option1: '$variable1';option2: '$variable2';"></div>
+
+				FrameWork.regist(function () {
+
+					return {
+
+						variable1: '내용',
+
+						variable2: {
+							foo1: 'foo1',
+							foo2: 'foo1',
+						}
+
+						start: function () {
+
+						},
+
+						update: function () {
+
+						}
+					}
+				});
+			</pre>
+
+		</div>
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">버튼</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="button1" class="button" data-button="toggle:false;displayTarget:'#popup1';audioTarget: '#audio1';hideTarget: '*';"></div>
+					<div id="button2" class="button" data-button></div>
+
+					<!--버튼 오디오-->
+					<div data-button="src: './media/audio1.mp3';">제주도에는 </div>
+
+					<!--순차적 재생-->
+					<div id="audioAll" data-button="">
+						<div data-button="src: './media/audio1.mp3';">제주도에는 </div>
+						<div data-button="src: './media/audio2.mp3';">한라산이 있고 </div>
+						<div data-button="src: './media/audio3.mp3';">돌도 많고 </div>
+						<div data-button="src: './media/audio4.mp3';">귤도 있다.</div>                
+					</div>
+					<button data-button="groupTarget:'#audioAll';toggle:true;delay:[100,200,300,400]">멀티 듣기</button>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setBtnEvents() {
+
+							// 터치 시작 이벤트
+							$("#button1").on(touchstart, function ( e ) {
+
+							});
+
+							// 터치 무브 이벤트
+							$("#button1").on(touchmove, function ( e ) {
+
+							});
+
+							// 터치 엔드 이벤트
+							$("#button1").on(touchend, function ( e ) {
+
+							});
+
+							// 클릭 이벤트
+							$("#button1").on(click, function ( e ) {
+
+							});
+							// 오디오 stop
+							$("#button1").button("stop");
+						}
+
+						return {
+
+							start: function () {
+								setBtnEvents();
+							},
+
+							destroy: function () {
+								$(".button").off(touchstart);
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>toggle: Boolean</strong> : 토글형 버튼  ( default: false )<br />
+			<strong>displayTarget: String</strong> : 버튼 클릭시 보이거나 안보이게 할 타겟 셀렉터 displayTarget에 .show 클래스가 들어옴( default: '' )<br />
+			<strong>hideTarget: String</strong> : displayTarget이 열릴 때 닫고 싶은 다른 displayTarget이 있는 경우 selector 지정 [ * 전체 ] ( default: '' )<br />
+			<strong>onlyShow: Boolean</strong> : displayTarget이 보이는 기능만 사용 ( default: false )<br />
+			<strong>onlyHide: Boolean</strong> : displayTarget이 안보이는 기능만 사용 ( default: false )<br />
+			<strong>audioTarget: String</strong> : 버튼 클릭시 오디오 실행할 오디오컨트롤 타겟 셀렉터. 오디오 플레이 동안 .playing 클래스가 들어옴 ( default: '' )<br />
+			<strong>groupTarget: String</strong> : 버튼 클릭시 자식 노드 mp3 순차 재생 ( default: '' )<br />
+			<strong>delay: String</strong> :  오디오 재생 delay간격 delay:1000 or delay:[500,600,700]   ( default: 0 )<br />
+			<strong>src: String</strong> :  button으로 오디오 생성시   ( default: '' )<br />
+			<strong>userScroll: String</strong> :  스크롤 이동 값 사용자 입력 [0,0,0,180,180]  ( default: '' )<br />
+
+			<h4>METHOD</h4>
+			<strong>button("stop")</strong> : 버튼에 초기화<br />
+
+			<h4>EVENT</h4>
+			<strong>.on(touchstart)</strong> : 버튼 터치 시작 이벤트<br />
+			<strong>.on(touchmove)</strong> : 버튼 터치 무브 이벤트<br />
+			<strong>.on(touchend)</strong> : 버튼 터치 엔드 이벤트<br />
+			<strong>.on(click)</strong> : 버튼 클릭 이벤트<br />
+
+			<h4>CLASS</h4>
+			<strong>.down</strong> : 버튼 터치 시<br />
+			<strong>.active</strong> : 토글형 버튼일때 활성 비활성<br />
+			<strong>.playing</strong> : 오디오 플레이 중 일시<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">탭메뉴</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<!-- 기본 -->
+					<div id="tab1" class="tabmenu" data-tabmenu>
+						<div class="button active" data-button></div>
+						<div class="button" data-button></div>
+						<div class="button" data-button></div>
+					</div>
+
+					<!-- 토글형 -->
+					<div id="tab1" class="tabmenu" data-tabmenu>
+						<div class="button" data-button="toggle: true;"></div>
+						<div class="button" data-button="toggle: true;"></div>
+						<div class="button" data-button="toggle: true;"></div>
+					</div>
+
+					<!-- vote형 -->
+					<div id="tab2" class="tabmenu" data-tabmenu="vote: true">
+						<div class="button" data-button></div>
+						<div class="button" data-button></div>
+						<div class="button" data-button></div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setTabEvents() {
+
+							$("#tab1").tabmenu("changeTab", 2);
+
+							$("#tab1").on("change", function ( e , data) {
+								console.log( data.idx );
+							});
+						}
+
+						return {
+
+							start: function () {
+								setTabEvents();
+							},
+
+							destroy: function () {
+								$("#tab1").off("change");
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>vote: Boolean</strong> : 증가형 탭일 경우 ( default: false )<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("change")</strong> : 탭메뉴 체인지 이벤트<br />
+
+			<h4>METHODE</h4>
+			<strong>tabmenu("changeTap", idx: Number)</strong> : 탭메뉴 활성 체인지<br />
+
+			<h4>CLASS</h4>
+			<strong>.active</strong> : 탭 활성<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">Range 슬라이더</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="slider1" class="range-slider" data-range-slider="arrow: 'left';min: 0;max: 100;step: 1" data-value="1">
+						<div class="line"></div>
+						<div class="bar"></div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setSliderEvents() {
+							$("#slider1").attr("data-value", 50);
+							var value = parseInt($("#slider1").attr("data-value"));
+							console.log(value);
+
+							$("#slider1").on("change", function (e, value) {
+								console.log(value); or
+								console.log($(this).attr("data-value"));
+							});
+						}
+
+						return {
+
+							start: function () {
+								setSliderEvents();
+							},
+
+							destroy: function () {
+								$("#slider1").off("change");
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>arrow: String</strong> : 슬라이더 방향 left | right | top | bottom ( default: "left" )<br />
+			<strong>min: Number</strong> : 슬라이더 최소값 ( default: 0 )<br />
+			<strong>max: Number</strong> : 슬라이더 최대값 ( default: 100 )<br />
+			<strong>step: Number</strong> : 슬라이더 변경 범위값 ( default: 0 )<br />
+
+			<h4>ATTR</h4>
+			<strong>data-value: Number</strong> : 슬라이더 값<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("start")</strong> : 슬라이더 이동 시작 이벤트<br />
+			<strong>.on("end")</strong> : 슬라이더 이동 종료 이벤트<br />
+			<strong>.on("change")</strong> : 슬라이더 체인지 이벤트<br />
+
+
+			<h4>CLASS</h4>
+			<strong>.hor</strong> : 가로형 arrow가 left | right 일때 들어 온다<br />
+			<strong>.ver</strong> : 세로형 arrow가 top | bottom 일때 들어 온다<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">스와이퍼 (이미지 슬라이드, 페이지 슬라이드)</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="swiper1"
+						class="swiper"
+						data-swiper="speed: 0;navigation: {'nextEl': '#swiper1 .swiper-button-next', 'prevEl': '#swiper1 .swiper-button-prev'};pagination: {'el': '#swiper1 .swiper-pagination'};">
+						<div class="swiper-content">
+							<div class="swiper-wrapper">
+								<div class="swiper-slide"></div>
+								<div class="swiper-slide"></div>
+								<div class="swiper-slide"></div>
+							</div>
+						</div>
+						<div class="swiper-button-next"></div>
+						<div class="swiper-button-prev"></div>
+						<div class="swiper-pagination"></div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						var swiper;
+
+						function setSwiperEvents() {
+
+							//swiper.slideTo(0);
+							//swiper.slideNext();
+							//swiper.slidePrev();
+
+							swiper.on("slideChange", function () {
+								console.log( swiper.activeIndex ); // 스와이퍼 체인지 이벤트
+							});
+						}
+
+						return {
+
+							start: function () {
+								swiper = $("#swiper1").data("swiper");
+								// 또는 swiper = $("#swiper1")[0].swiper;
+								setSwiperEvents();
+							},
+
+							destroy: function () {
+								swiper.off("slideChange");
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>DATA</h4>
+			<strong>swiper: swiperObject</strong> : 스와이퍼 객체<br />
+
+			<h4>OPTION</h4>
+			<a href="https://swiperjs.com/api/#parameters" target="_blank">https://swiperjs.com/api/#parameters</a> 참조<br />
+
+			<h4>METHOD</h4>
+			<a href="https://swiperjs.com/api/#methods" target="_blank">https://swiperjs.com/api/#methods</a> 참조<br />
+
+			<h4>EVENT</h4>
+			<a href="https://swiperjs.com/api/#events" target="_blank">https://swiperjs.com/api/#events</a> 참조<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">드래그 엔 드롭</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<!-- area가 hittest 영역 크기, 드래그 영역이 타이트하게 붙어 있을 경우 drag-area > area, drag-item > area 크기를 적절히 작게해서 처리 -->
+
+					<div id="drag1" class="draggable" data-draggable="dragNum: [2,1,3];clone: false;multi: false;free: false;customLength: 0;userChange: true">
+						<div class="drag-areas">
+							<div class="drag-area"><span class="area"></span></div>
+							<div class="drag-area"><span class="area"></span></div>
+							<div class="drag-area"><span class="area"></span></div>
+						</div>
+						<div class="drag-items">
+							<div class="drag-item"><span class="area"></span></div>
+							<div class="drag-item"><span class="area"></span></div>
+							<div class="drag-item"><span class="area"></span></div>
+						</div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setDraggableEvents() {
+							$("#drag1").on("success", function ( e, idx1, idx2 ) {
+								console.log( "드래그 성공", idx1, idx2 ); // 성공 시 이벤트 idx1 : 드래그 영역 인덱스, idx2 : 드래그 아이템 인덱스
+							});
+
+							$("#drag1").on("failed", function ( e, idx1, idx2 ) {
+								console.log( "드래그 실패", idx1, idx2 ); // 실패 시 이벤트 idx1 : 드래그 영역 인덱스, idx2 : 드래그 아이템 인덱스
+							});
+
+							$("#drag1").on("finish", function ( e ) {
+								console.log( "드래그 종료");
+								$(this).css({"pointer-events":"none"});
+							});
+							// 정답 보기
+							$(".answer-btn").on(click, function ( e ) {
+								$("#drag1").draggable("okAnswer",function(bool){
+									console.log("정답",bool);
+								});
+								
+								$("#drag1").draggable("showAnswer").css({"pointer-events":""});
+							});
+						}
+
+						return {
+
+							start: function () {
+								setDraggableEvents();
+							},
+
+							destroy: function () {
+								$("#drag1").off("success failed finish");
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>dragNum: Array</strong> : 드래그 영역에 넣을 드래그 아이템 번호 배열,  값이 여러개일 경우 다중배열 ex) [[1,2],[2,3],[1,3]] ( default: [] )<br />
+			<strong>clone: Boolean</strong> : 같은 드래그 아이템을 복제 해서 넣어야 할 경우 ( default: false )<br />
+			<strong>multi: Boolean</strong> : 하나의 드래그 영역에  드래그 아이템을 여러개 넣어야 할 경우 ( default: false )<br />
+			<strong>free: Boolean</strong> : 기본은 드래그시 드래그 영역에 위치가 맞춰지나 위치를 변경하지 않고 놓은 위치 그대로 넣어야 할 경우 ( default: false )<br />
+			<strong>customLength: Number</strong> : 기본은 드래그 영역 갯수 만큼 드래그 시 종료 이벤트가 발생 하는데 다른 종료 갯수가 필요 할 경우 ( default: 0 )<br />
+			<strong>reDrag: Boolean</strong> : 이미 드래그 된 아이템을 다시 드래그 할 경우  ( default: false )<br />
+			<strong>userChange: Boolean</strong> : 드래그 된 영역에 다른 아이템을 드래그 할 경우 기존 아이템 원 위치(교체 방식)  ( default: false )<br />
+
+
+			<h4>METHOD</h4>
+			<strong>draggable("reset")</strong> : 드래그 초기화<br />
+			<strong>draggable("showAnswer")</strong> : 드래그 정답 확인 - 정답이 없는 자유 드래그(free 옵션)제외 정답이 여러개일경우 배열 첫번째 정답 표시<br />
+			<strong>draggable("okAnswer")</strong> : 드래그 정답(ALL) 확인 Boolean 값 반환 <br />
+
+			<h4>EVENT</h4>
+			<strong>.on("start")</strong> : 드래그 이동 시작 이벤트<br />
+			<strong>.on("end")</strong> : 드래그 이동 종료 이벤트<br />
+			<strong>.on("success")</strong> : 드래그 성공 이벤트<br />
+			<strong>.on("failed")</strong> : 드래그 실패 이벤트<br />
+			<strong>.on("finish")</strong> : 드래그 완료 이벤트<br />
+
+			<h4>CLASS</h4>
+			<strong>.down</strong> : 드래그 시<br />
+			<strong>.hit</strong> : 드래그 hit 시<br />
+			<strong>.active</strong> : 드래그 성공 후<br />
+			<strong>.clone</strong> : 복제된 드래그 아이템<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">선긋기</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="drawline1" class="drawline" class="drawline" data-drawline="answer: [1,2,3]; strokColor:'#000';strokWidth: 3;userChange: true;">
+						<div class="line-start">
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+						</div>
+						<div class="line-end">
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+						</div>
+					</div>
+
+					<div id="drawline2" class="drawline" class="drawline" data-drawline="type: 'click';answer: [1,2,3]; strokColor:'#000';strokWidth: 3">
+						<div class="line-start">
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+						</div>
+						<div class="line-end">
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+							<div class="line-item"></div>
+						</div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setDrawLineEvents() {
+							$("#drawline1").on("success", function ( e, idx1, idx2 ) {
+								console.log( "선긋기 성공", idx1, idx2 ); // 성공 시 이벤트 idx1 : start 번호, idx2 : end 번호
+							});
+
+							$("#drawline1").on("failed", function ( e, idx1, idx2 ) {
+								console.log( "선긋기 실패", idx1, idx2 ); // 성공 시 이벤트 idx1 : start 번호, idx2 : end 번호
+							});
+
+							$("#drawline1").on("finish", function ( e ) {
+								console.log("선긋기 종료");
+								$(this).css({"pointer-events":"none"});
+							});
+							// 정답 보기
+							$(".answer-btn").on(click, function ( e ) {
+								$("#drawline1").drawline("okAnswer",function(bool){
+									console.log("정답",bool);
+								});
+								$("#drawline1").drawline("showAnswer").css({"pointer-events":"none"});
+							});
+						}
+
+						return {
+
+							start: function () {
+								setDrawLineEvents();
+							},
+
+							destroy: function () {
+
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>type: String</strong> : 선긋기 타입 drag | click ( default: 'drag' )<br />
+			<strong>answer: Array</strong> : 선긋기 정답 번호 배열, 값이 여러개일 경우 다중배열 ex) [[1,2],[2,3],[1,3]] ( default: [] )<br />
+			<strong>strokColor: String</strong> : 선 칼라 ( default: #000 )<br />
+			<strong>strokWidth: Number</strong> : 선 굵기 ( default: 3 )<br />
+			<strong>customLength: Number</strong> : 기본은 정답 배열수 만큼 선긋기 시 종료 이벤트가 발생 하는데 다른 종료 갯수가 필요 할 경우 ( default: 0 )<br />
+			<strong>userChange:: Boolean</strong> : 기존 연결된 선 교체형 ( default: false )<br />
+
+			<h4>METHOD</h4>
+			<strong>drawline("reset")</strong> : 선긋기 초기화<br />
+			<strong>drawline("showAnswer")</strong> : 선긋기 정답 확인<br />
+			<strong>drawline("okAnswer")</strong> : 선긋기 정답(ALL) 확인 Boolean 값 반환 <br />
+
+			<h4>EVENT</h4>
+			<strong>.on("start")</strong> : 선긋기 이동 시작 이벤트<br />
+			<strong>.on("end")</strong> : 선긋기 이동 종료 이벤트<br />
+			<strong>.on("success")</strong> : 선긋기 성공 이벤트<br />
+			<strong>.on("failed")</strong> : 선긋기 실패 이벤트<br />
+			<strong>.on("finish")</strong> : 선긋기 완료 이벤트<br />
+
+			<h4>CLASS</h4>
+			<strong>.active</strong> : 선 긋기 성공 후<br />
+			<strong>.check</strong> : 선 긋기 선택 ( 클릭형 전용 )<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">zoomable (확대 / 축소)</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<!-- 축소 버튼 -->
+					<button id="minus-btn" class="button" data-button>-</button>
+					<!-- 확대 버튼 -->
+					<button id="plus-btn" class="button" data-button>+</button>
+
+					<!-- range 슬라이더 -->
+					<div id="zoomSlider" class="range-slider" data-range-slider="arrow: 'left';min: 100;max: 300;step: 1;">
+						<div class="line"></div>
+        				<div class="bar"></div>
+					</div>
+
+					<div id="zoomable1" class="zoomable" data-zoomable="max: 300;step: 40;wheel: true;pinch: true">
+						<div class="zoom-target"></div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setZoomable() {
+
+							// 축소버튼 클릭
+							$("#minus-btn").on(click, function ( e ) {
+								$("#zoomable1").zoomable("zoomOut");
+							});
+
+							// 확대버튼 클릭
+							$("#plus-btn").on(click, function ( e ) {
+								$("#zoomable1").zoomable("zoomIn");
+							});
+
+							// range 슬라이드 체인지 이벤트
+							$("#zoomSlider").on("change", function ( e, value ){
+								$("#zoomable1").zoomable("zoomTo", value);
+							});
+
+							//zoomable 체인지 이벤트
+							$("#zoomable1").on("change", function (e, value) {
+								$("#zoomSlider").attr("data-value", value);
+							});
+						}
+
+						return {
+
+							start: function () {
+								setZoomable();
+							},
+
+							destroy: function () {
+
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>max: Number</strong> : 최대 확대 할 스케일 값  ( default: 200 )<br />
+			<strong>step: Number</strong> : 버튼이나 마우스휠 시 확대/축소 할 스케일 범위 값  ( default: 20 )<br />
+			<strong>wheel: Boolean</strong> : PC 마우스휠 사용 유무  ( default: true )<br />
+			<strong>pinch: Boolean</strong> : 모바일 핀치 줌아웃 사용 유무  ( default: true )<br />
+
+
+			<h4>METHOD</h4>
+			<strong>zoomable("zoomOut")</strong> : 한단계 축소<br />
+			<strong>zoomable("zoomIn")</strong> : 한단계 확대<br />
+			<strong>zoomable("zoomTo", zoomValue: Number)</strong> : 확대 값 설정<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("change")</strong> : zoom 체인지 이벤트<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">오디오</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="audio1" class="audio-control" data-audio-control="src: './media/audio1.mp3';autoplay: false;loop: false;"></div>
+
+					<div id="audio2" class="audio-control" data-audio-control="src: './media/audio2.mp3';beforeStop:'*';section: '$section1';sectionPause:false;"></div>
+
+					<button class="listen-btn" data-button="toggle: true;displayTarget:'#audio4';audioTarget: '#audio4';hideTarget: '*';" title="음성 듣기">음성 듣기</button>
+					<!-- player UI -->
+					<div id="audio4" class="audio-control" data-audio-control="src: './media/audio3.mp3';player: true">
+						<div class="audio-player">
+							<div class="player-wrap">
+								<div class="play-btn" data-button></div>
+								<div class="pause-btn" data-button></div>
+								<div class="stop-btn" data-button></div>
+								<div class="progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+									<div class="line"></div>
+									<div class="bar"></div>
+								</div>
+								<div class="start-time"></div>
+                				<div class="end-time"></div>
+							</div>
+						</div>
+					</div>
+
+					<!--순차적 재생-->
+					<div id="audioAll" data-button="">
+						<div data-button="src: './media/audio1.mp3';">제주도에는 </div>
+						<div data-button="src: './media/audio2.mp3';">한라산이 있고 </div>
+						<div data-button="src: './media/audio3.mp3';">돌도 많고 </div>
+						<div data-button="src: './media/audio4.mp3';">귤도 있다.</div>                
+					</div>
+					<button data-button="groupTarget:'#audioAll';toggle:true;">멀티 듣기</button>
+
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setAudioEvents() {
+
+							// 오디오 재생
+							$("#audio1").audioControl("play");
+
+							// 오디오 일시 정지
+							$("#audio1").audioControl("pause");
+
+							// 오디오 정지
+							$("#audio1").audioControl("stop");
+
+
+							// 오디오 업데이트 이벤트
+							$("#audio1").on("update", function ( e, current, total, percent ) {
+								console.log(current, total, percent);
+							});
+
+							// 오디오 종료 이벤트
+							$("#audio1").on("finish", function ( e ) {
+								console.log("오디오 종료");
+							});
+							
+
+							// 전체 정지
+							$(".audio-control").audioControl("stop"); or
+							$("*[data-audio-control]").audioControl("stop");
+
+							//구간 설정
+							$("#audio2").on("section", function ( e, idx ) {
+			                    console.log(idx,"번");                    
+						    });
+						}
+
+						return {
+
+							section1: [
+								'00:00:0.500',
+								'00:00:0.700'
+							],
+							start: function () {
+								setAudioEvents();
+							},
+
+							destroy: function () {
+								$(".audio-control").off("update finish");
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>src: String</strong> : 오디오 파일 경로 필수  ( default: '' )<br />
+			<strong>player: Boolean</strong> : 오디오 플레이어 사용 유무 ( default: false )<br />
+			<strong>autoplay: Boolean</strong> : 자동실행 ( default: false )<br />
+			<strong>loop: Boolean</strong> : 반복실행 ( default: false )<br />
+			<strong>volume: Number</strong> : 오디오 볼륨 ( default: 1 )<br />
+			<strong>beforeStop: String</strong> : 오디오 플레이 전 멈추고 싶은 다른 오디오, 비디오 selector 지정 [ * 전체 ] ( default: '' )<br />
+			<strong>section: Array</strong> : 인터렉션 구간이 필요한 경우 해당시간 배열 지정 ( default: '' )<br />
+			<strong>sectionPause Boolean</strong> : 인터렉션을 위한 멈춤이 필요한 경우 ( default: 'false' )<br />
+
+			<h4>METHOD</h4>
+			<strong>audioControl("play")</strong> : 오디오 재생<br />
+			<strong>audioControl("pause")</strong> : 오디오 일시 정지<br />
+			<strong>audioControl("stop")</strong> : 오디오 정지<br />
+			<strong>audioControl("seek", time: Number)</strong> : 오디오 seek 설정<br />
+			<strong>audioControl("volume", vol: Number)</strong> : 오디오 볼륨 설정<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("update")</strong> : 오디오 재생 업데이트<br />
+			<strong>.on("finish")</strong> : 오디오 재생 종료<br />
+
+			<h4>CLASS</h4>
+			<strong>.playing</strong> : 오디오 재생 중<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">비디오</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<!-- 기본 비디오 -->
+					<div id="video1"
+						class="video-control"
+						data-video-control="src: './media/video1.mp4';poster: './images/video_cover.jpg';title: '$title1';autoplay: true; loop: true; muted: true;beforeStop:'#video2';section: '$section1'">
+						<div class="poster"></div>
+						<!-- <div class="start-btn" button></div> -->
+					</div>
+					<!-- //기본 비디오 -->
+
+					<div id="section-btn" class="button" data-button>다음 이동</div>
+
+					<div class="buttons">
+						<button id="play-btn" class="button" data-button>재생</button>
+						<button id="pause-btn" class="button" data-button>일시 정지</button>
+						<button id="stop-btn" class="button" data-button>정지</button>
+					</div>
+
+					<!-- 기본 비디오(타임값에 pause 없이 제어) -->
+					<div id="video3"
+						class="video-control"
+						data-video-control="src: './media/video1.mp4';poster: './images/video_cover.jpg';title: '$title1';autoplay: true; loop: true; muted: true;beforeStop:'*';section: '$section1';sectionPause:false;">
+						<div class="poster"></div>
+						<!-- <div class="start-btn" button></div> -->
+					</div>
+					<!-- //기본 비디오 -->
+
+					<div id="section-btn" class="button" data-button>다음 이동</div>
+
+					<div class="buttons">
+						<button id="play-btn" class="button" data-button>재생</button>
+						<button id="pause-btn" class="button" data-button>일시 정지</button>
+						<button id="stop-btn" class="button" data-button>정지</button>
+					</div>
+
+					<!-- 플레이어형 비디오 필요없는 기능의 테그들은 삭제 -->
+					<div id="video2"
+						class="video-control"
+						data-video-control="src: './media/video1.mp4';poster: './images/video_cover.jpg';title: '$title2';player: true;caption: '$caption1';beforeStop:'#video1'">
+
+						<div class="poster"></div>
+
+						<div class="start-btn" data-button></div>
+
+						<div class="caption">
+							<div class="caption-text"></div>
+						</div>
+
+						<div class="video-player">
+							<div class="player-wrap">
+								<div class="play-btn" data-button></div>
+								<div class="pause-btn" data-button></div>
+								<div class="stop-btn" data-button></div>
+								<div class="progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+									<div class="line"></div>
+									<div class="bar"></div>
+								</div>
+								<div class="start-time">00:00</div>
+								<div class="end-time">00:00</div>
+								<div class="volume-btn" data-button="toggle: true">볼륨</div>
+								<div class="volume-progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+									<div class="line"></div>
+									<div class="bar"></div>
+								</div>
+								<div class="fullscreen-btn" data-button="toggle: true">전체</div>
+								<div class="caption-btn" data-button="toggle: true">자막</div>
+							</div>
+						</div>
+
+						<div class="jump-btns">
+							<div class="jump-btn" data-button data-time="00:00:08.470">구간이동 1</div>
+							<div class="jump-btn" data-button data-time="00:00:42.700">구간이동 2</div>
+						</div>
+					</div>
+					<!-- //플레이어형 비디오 -->
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setVideoEvents() {
+							// 재생 클릭
+							$("#play-btn").on(click, function ( e ) {
+								$("#video1").videoControl("play");
+							});
+
+							// 일시정지 클릭
+							$("#pause-btn").on(click, function ( e ) {
+								$("#video1").videoControl("pause");
+							});
+
+							// 정지 클릭
+							$("#stop-btn").on(click, function ( e ) {
+								$("#video1").videoControl("stop");
+							});
+
+							// 비디오 섹션 이벤트 설정한 구간의 시간이 되면 호출
+							$("#video1").on("section", function ( e, idx ) {
+								$(".buttons").addClass("disable").css({opacity: 0.5});
+								$("#section-btn").show().one(click, function ( e ) {
+									if(idx == 1) {
+										//클릭시 6초 로 이동 후 재생
+										$(this).hide();
+										$("#video1").videoControl("seek", 6.00).videoControl("play");
+									} else {
+										$(this).hide();
+										//클릭시 16초 로 이동 후 재생
+										$("#video1").videoControl("seek", 16.00).videoControl("play");
+									}
+									$(".buttons").removeClass("disable").css({opacity: 1});
+								});
+							});
+
+
+							// 비디오 재생 업데이트 이벤트
+							$("#video1").on("update", function ( e, current, total, percent ) {
+								//console.log("onUpdate:", current, total, percent);
+							});
+
+							// 비디오 종료 이벤트
+							$("#video2").on("finish", function ( e ) {
+								//console.log("onFinish");
+							});
+
+						}
+
+						return {
+							title1: '구글 문서로 글쓰는 방법 1',
+							title2: '구글 문서로 글쓰는 방법 2',
+							caption1: [
+								{
+									text: '검색 엔진에서 ‘구글 문서’를 검색합니다.',
+									start: '00:00:01.030',
+									end: '00:00:05.013'
+								},
+								{
+									text: '‘Google 문서 도구’로 접속하여 ‘Google 문서로 이동하기’를 클릭합니다.',
+									start: '00:00:08.470',
+									end: '00:00:14.980'
+								},
+								{
+									text: '새 문서 시작에서 +표시를 눌러 문서를 작성합니다.',
+									start: '00:00:32.360',
+									end: '00:00:38.470'
+								},
+								{
+									text: '제목을 쓰고, 커서가 있는 부분부터 글을 씁니다.',
+									start: '00:00:42.700',
+									end: "00:00:47.940"
+								},
+								{
+									text: '글꼴과 글씨 크기를 변경할 수도 있습니다.',
+									start: '00:00:57.550',
+									end: '00:00:62.160'
+								}
+							],
+							section1: [
+								'00:00:05.013',
+								'00:00:14.980'
+							],
+
+							start: function () {
+								setVideoEvents();
+							},
+
+							destroy: function () {
+
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>src: String</strong> : 비디오 파일 경로 ( default: '' )<br />
+			<strong>poster: String</strong> : 포스터 이미지 경로 ( default: '' )<br />
+			<strong>title: String</strong> : 비디오 타이틀 정보 ( default: '' )<br />
+			<strong>player: Boolean</strong> : 비디오 플레이어 사용 유무 ( default: false )<br />
+			<strong>autoplay: Boolean</strong> : 자동실행 ( default: false )<br />
+			<strong>loop: Boolean</strong> : 반복실행 ( default: false )<br />
+			<strong>muted: Boolean</strong> : 음소거 유무 ( default: false )<br />
+			<strong>caption: Array</strong> : 자막 정보를 담고 있는 배열 지정 ( default: '' )<br />
+			<strong>section: Array</strong> : 인터렉션을 위한 멈춤 구간이 필요한 경우 해당시간 배열 지정 ( default: '' )<br />
+			<strong>sectionPause Boolean</strong> : 인터렉션을 위한 멈춤이 필요한 경우 ( default: 'true' )<br />
+			<strong>lastStop: Boolean</strong> : 비디오 플레이 종료시 마지막 장면에 그대로 정지 유무, 기본은 처음 화면에서 정지( default: false )<br />
+			<strong>beforeStop: String</strong> : 비디오 플레이 전 멈추고 싶은 다른 비디오, 오디오 selector 지정 [ * 전체 ] ( default: '' )<br />
+
+			<h4>METHOD</h4>
+			<strong>videoControl("play")</strong> : 비디오 재생<br />
+			<strong>videoControl("pause")</strong> : 비디오 일시 정지<br />
+			<strong>videoControl("stop")</strong> : 비디오 정지<br />
+			<strong>videoControl("seek", time: Number)</strong> : 비디오 seek 설정<br />
+			<strong>videoControl("volume", vol: Number)</strong> : 비디오 볼륨 (session에 저장 됨) 설정<br />
+			<strong>videoControl("muted", mute: Boolean)</strong> : 비디오 음소거 설정<br />
+			<strong>videoControl("fullscreen")</strong> : 비디오 전체 화면<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("update")</strong> : 비디오 재생 업데이트<br />
+			<strong>.on("finish")</strong> : 비디오 재생 종료<br />
+			<strong>.on("section")</strong> : section 옵션이 있을 경우 이벤트<br />
+
+			<h4>CLASS</h4>
+			<strong>.playing</strong> : 비디오 재생 중<br />
+			<strong>.muted</strong> : 비디오 음소거 중<br />
+			<strong>.fullscreen</strong> : 비디오 전체화면 중<br />
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">시퀀스</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="sequence1" class="sequence" data-sequence="source: './images/sequence';name: 'sequence_';totalFrames: 119;fps: 30;loop: true;autoPlay: false;fileName: 'png';padNum:4"></div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setSequenceEvents() {
+
+							// 시퀀스 재생
+							$("#sequence1").sequence("play");
+
+							// 시퀀스 일시 정지
+							$("#sequence1").sequence("pause");
+
+							// 시퀀스 정지
+							$("#sequence1").sequence("stop");
+
+							// 시퀀스 gotoAndPlay
+							$("#sequence1").sequence("gotoAndPlay", 10);
+
+							// 시퀀스 gotoAndStop
+							$("#sequence1").sequence("gotoAndStop", 10);
+
+
+
+							// 시퀀스 업데이트 이벤트
+							$("#sequence1").on("update", function ( e, current, total ) {
+								console.log(current, total);
+							});
+
+							// 시퀀스 종료 이벤트
+							$("#sequence1").on("finish", function ( e, current, total ) {
+								console.log("시퀀스 종료");
+							});
+						}
+
+						return {
+
+							start: function () {
+								setSequenceEvents();
+							},
+
+							destroy: function () {
+								$("#sequence1").off("update finish");
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>source: String</strong> : 시퀀스 폴더 경로 필수  ( default: '' )<br />
+			<strong>name: String</strong> : 시퀀스 파일 이름( default: '' )<br />
+			<strong>autoplay: Boolean</strong> : 자동실행 ( default: false )<br />
+			<strong>loop: Boolean</strong> : 반복실행 ( default: false )<br />
+			<strong>totalFrames: Number</strong> : 전체 프레임 ( default: 0 )<br />
+			<strong>fps: Number</strong> : fps 속도 ( default: 30 )<br />
+			<strong>fileName: String</strong> : jpg | png 파일 확장자 ( default: 'jpg' )<br />
+			<strong>padNum: Number</strong> : 앞에 들어간 0 개수 ( default: 4 )<br />
+
+			<h4>METHOD</h4>
+			<strong>sequence("play")</strong> : 시퀀스 재생<br />
+			<strong>sequence("pause")</strong> : 시퀀스 일시 정지<br />
+			<strong>sequence("stop")</strong> : 시퀀스 정지<br />
+			<strong>sequence("gotoAndPlay", frame: Number)</strong> : 프레임 지정 후 플레이<br />
+			<strong>sequence("gotoAndStop", frame: Number)</strong> : 프레임 지정 후 정지<br />
+
+			<h4>EVENT</h4>
+			<strong>.on("update")</strong> : 시퀀스 재생 업데이트<br />
+			<strong>.on("finish")</strong> : 시퀀스 재생 종료<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">스크롤바</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					// 스크롤바 크기 가변
+					<div id="scrollbar1" class="scrollbar" data-scrollbar>
+						<div class="scrollbar-con">
+							// 내용
+						</div>
+					</div>
+
+					// 스크롤바 크기 고정
+					<div id="scrollbar2" class="scrollbar" data-scrollbar="autoScrollSize: false">
+						<div class="scrollbar-con">
+							// 내용
+						</div>
+					</div>
+
+					// 방향버튼 추가 스크롤바
+					<div id="scrollbar3" class="scrollbar" data-scrollbar="showArrows: true;scrolly: 'advanced'">
+						<div class="scrollbar-con">
+							// 내용
+						</div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						var swiper;
+
+						function setScrollbarEvents() {
+
+							// 스크롤바 이동
+							//$("#scrollbar1 .scrollbar-con").scrollTop(100);
+
+							// 스크롤바 스크롤 이벤트
+							$("#scrollbar1 .scrollbar-con").on("scroll", function ( e ) {
+								console.log($(this).scrollTop());
+							});
+						}
+
+						return {
+
+							start: function () {
+								setScrollbarEvents();
+							},
+
+							destroy: function () {
+								$("#scrollbar1 .scrollbar-con").off("scroll");
+							}
+						}
+					});
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>DATA</h4>
+			<strong>scrollbar: scrollbarObject</strong> : 스크롤바 객체<br />
+
+			<h4>OPTION</h4>
+			<a href="https://gromo.github.io/jquery.scrollbar/" target="_blank">https://gromo.github.io/jquery.scrollbar/</a> 참조<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">선택형 퀴즈</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="quiz1" class="quiz-choice" data-quiz-choice="answer: [3];userChange:true;">
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">1. 단일 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">2. 단일 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">3. 단일 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">4. 단일 선택형 질문</span>
+						</div>
+					</div>
+
+
+					<div id="quiz2" class="quiz-choice" data-quiz-choice="answer: [2,4];userChange:true;">
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">1. 복수 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">2. 복수 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">3. 복수 선택형 질문</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="check"></span>
+							<span class="circle"></span>
+							<span class="cont">4. 복수 선택형 질문</span>
+						</div>
+					</div>
+
+
+					<div id="quiz3" class="quiz-choice" data-quiz-choice="answer: 'order'">
+						<div class="choice-item" data-button>
+							<span class="cont">1. 순차형 선택</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="cont">2. 순차형 선택</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="cont">3. 순차형 선택</span>
+						</div>
+						<div class="choice-item" data-button>
+							<span class="cont">4. 순차형 선택</span>
+						</div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setQizeChoiceEvents() {
+
+							$(".quiz-choice").on("success", function ( e , idx ) {
+								console.log("퀴즈 정답 : " + idx);
+							});
+
+							$(".quiz-choice").on("failed", function ( e , idx ) {
+								console.log("퀴즈 오답 : " + idx);
+							});
+
+							$(".quiz-choice").on("finish", function ( e ) {
+								console.log("퀴즈 종료");
+								$(this).css({"pointer-events": "none"});
+							});
+
+
+							// 정답버튼 클릭
+							$(".answer-btn").on(click, function ( e ) {
+								$(".quiz-choice").quizChoice("okAnswer",function(bool){
+									console.log("정답",bool);
+								});
+								$(".quiz-choice").quizChoice("showAnswer").css({"pointer-events": "none"});
+							});
+
+							// 리셋버튼 클릭
+							$(".reset-btn").on(click, function ( e ) {
+								$(".quiz-choice").quizChoice("reset").css({"pointer-events": ""});
+							});
+						}
+
+						return {
+
+							start: function () {
+								setQizeChoiceEvents();
+							},
+
+							destroy: function () {
+								$(".quiz-choice").off("success failed finish");
+                				$(".answer-btn, .reset-btn").off(click);
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>answer: *</strong> : 정답 배열, 순차형일 경우 'order' ( default: [] )<br />
+			<strong>userChange: true/false</strong> :  'true' 다 클릭 후 정답 체크 ( default: false )<br />
+
+
+			<h4>METHOD</h4>
+			<strong>quizChoice("reset")</strong> : 선택형 퀴즈 리셋<br />
+			<strong>quizChoice("showAnswer")</strong> : 선택형 퀴즈 정답보기 <br />
+			<strong>quizChoice("okAnswer")</strong> : 정답 여부  true/false
+
+			<h4>EVENT</h4>
+			<strong>.on("success")</strong> : 선택형 퀴즈 정답 시<br />
+			<strong>.on("failed")</strong> : 선택형 퀴즈 오답 시<br />
+			<strong>.on("finish")</strong> : 선택형 퀴즈 종료 시<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">선그리기</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="drawing1" class="drawing" data-drawing="strokColor: '#000';strokWidth: 5"></div>
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+
+						function setDrawingEvents() {
+							// 선그리기 활성
+							// $("#drawing1").drawing("enabled", true);
+
+							// 선그리기 비활성
+							// $("#drawing1").drawing("enabled", false);
+
+							// 선그리기 칼라 변경
+							// $("#drawing1").drawing("strokColor", "#ff0000");
+
+							// 선그리기 선두께 변경
+							// $("#drawing1").drawing("strokWidth", 10);
+
+							// 선그리기 지우개 활성
+							// $("#drawing1").drawing("eraser", true);
+
+							// 선그리기 지우개 비활성
+							// $("#drawing1").drawing("eraser", false);
+
+							// 선그리기 직선 활성
+							// $("#drawing1").drawing("straight", true);
+
+							// 선그리기 직선 비활성
+							// $("#drawing1").drawing("straight", false);
+
+							// 선그리기 이미지로 저장
+							// $("#drawing1").drawing("save");
+
+							// 선그리기 초기화
+							// $("#drawing1").drawing("reset");
+
+							// 이미지 저장 이벤트
+							$("#drawing1").on("save", function (e, image) {
+								$("#save-img").empty().append(image);
+							});
+
+						}
+
+						return {
+
+							start: function () {
+								setDrawingEvents();
+							},
+
+							destroy: function () {
+								$("#drawing1").off("save");
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>strokColor: String</strong> : 선 칼라 ( default: '#000000' )<br />
+			<strong>strokWidth: Number</strong> : 선 굵기 ( default: 3 )<br />
+
+			<h4>METHOD</h4>
+			<strong>drawing("enabled", flag: Boolean)</strong> : 선그리기 활성 / 비활성<br />
+			<strong>drawing("strokColor", color: String)</strong> : 선 칼라 변경 <br />
+			<strong>drawing("strokWidth", width: Number)</strong> : 선 굵기 변경 <br />
+			<strong>drawing("eraser", flag: Boolean)</strong> : 지우개 모드 활성 / 비활성 <br />
+			<strong>drawing("straight", flag: Boolean)</strong> : 직선 그리기 모드 활성 / 비활성 <br />
+			<strong>drawing("save")</strong> : 캔바스를 이미지로 저장 <br />
+			<strong>drawing("reset")</strong> : 선그리기 초기화 <br />
+
+
+			<h4>EVENT</h4>
+			<strong>.on("save")</strong> : 캔바스 이미지 저장 완료<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">흐르는 텍스트</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+				<div id="u101_11" class="content-wrap">
+
+					<div class="con_head">
+						<h1 class="t_tit tt2">
+							<div class="marquee">물이 얼 때와 얼음이 녹을 때의 부피와 무게 변화 알아보기</div>
+						</h1>
+					</div>
+
+				</div>
+				<script type="text/javascript">
+				$('.marquee').marquee({
+
+					// jQuery animate 메서드를 사용하려면 false로 설정하십시오
+					// allowCss3Support:true,
+
+					// CSS3 easing 기능
+					// css3easing:'linear',
+
+					// Requires jQuery easing plugin.
+					easing:'linear',
+
+					// 애니메이션 시작 전 대기 시간
+					delayBeforeStart: 1000,
+
+					// 'left', 'right', 'up' or 'down'
+					direction:'left',
+
+					// 계속되는 흐름의 효과를 보여주기 위해 선택 윤곽을 복제해야하는 경우
+					duplicated:true,
+
+					// animation 속도
+					duration: 10000,
+
+					// 티커 사이의 공간 (pixel)
+					gap: 100,
+
+					// 사이클에서 선택 윤곽 일시 중지
+					// pauseOnCycle:false,
+
+					// hover시 멈춤
+					// pauseOnHover:false,
+
+					// 시작시 원 위치에서 시작하게 하기
+					startVisible:true
+
+				});
+
+				</script>
+			</pre>
+		</div>
+	</section>
+
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">돋보기</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+
+					<div id="magnify1" class="magnify" data-magnify="scale: 200;hover: true">
+						<div class="magnify-target"></div>
+						<div class="glass"></div>
+					</div>
+
+				</div>
+
+				<script type="text/javascript">
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>scale: Number</strong> : 확대될 크기 ( default: 200 )<br />
+			<strong>hover: Boolean</strong> : pc일경우 마우스호버시 확대가 보이게할지 유무 ( default: false )<br />
+
+		</div>
+	</section>
+	<!-- //section -->
+
+	<!-- section -->
+	<section class="sec">
+		<h1 class="top-title">오디오 스크립트(영어 대본 용)</h1>
+		<hr class="h-line" />
+		<div class="desc">
+			<pre class="brush:html">
+
+				<div id="u101_11" class="content-wrap">
+					<div id="popup_L010_01" class="layer_pop listen">
+						<div class="pop_head">
+							<div class="pop_tit">Listen and Do</div>
+							<div class="btn close" title="닫기">닫기</div>
+						</div>
+						<div class="pop_body">
+							<div class="audioscript listen" >
+								<div class="audio-top">
+									<div class="play-btn" title="재생"></div>
+									<div class="stop-btn" title="정지"></div>
+									<div class="kor-btn"  title="해석"></div>
+								</div>
+								<div class="script-con" data-audio-script="audioScript:'$audioScript1';dtSize:140;ddSize:322;delay:500;userScroll:[0,0,0,0,0,0,0,0,188,188]">
+									<div id="scrollbar1" class="scrollbar" data-scrollbar>
+										<div class="scrollbar-con">
+											<div class="script-target"></div>
+										</div>
+									</div>    
+								</div>
+							</div>
+						</div>
+					</div>
+					
+
+				</div>
+
+				<script type="text/javascript">
+					FrameWork.regist(function () {
+						
+
+						return {
+							audioScript1: {
+								sync : [
+									[
+										{
+											num:1,                    
+											name : "Jun",
+											nameKor : "준",
+											eng:'Hello, Sumin.',
+											kor:'안녕, 수민아. ',
+											mp3 :"./media/s301_008_ani01_01.mp3"
+										},
+										{                    
+											name : "Sumin",
+											nameKor : "수민",
+											eng:'Hello, Jun.',
+											kor:'안녕, 준아.',
+											mp3 :"./media/s301_008_ani01_02.mp3"
+										},
+										{                    
+											name : "Sumin",
+											nameKor : "수민",
+											eng:'Hello, I’m Sumin.',
+											kor:'안녕, 나는 수민이야.',
+											mp3 :"./media/s301_008_ani01_03.mp3"
+										},
+										{
+											name : "Kevin",
+											nameKor : "케빈",
+											eng:'Hello, I’m Kevin.',
+											kor:'안녕, 나는 케빈이야.',
+											mp3 :"./media/s301_008_ani01_04.mp3"
+										},
+										{                 
+											name : "Neela",
+											nameKor : "닐라",
+											eng:'Hello, I’m Neela.',
+											kor:'안녕하세요, 저는 닐라예요.',
+											mp3 :"./media/s301_008_ani01_05.mp3"
+										}
+									]
+									
+								]
+							},
+							start: function () {
+								
+							},
+
+							destroy: function () {
+								
+							}
+						}
+					});
+
+				</script>
+
+				<style type="text/css">
+
+				</style>
+			</pre>
+
+			<h4>OPTION</h4>
+			<strong>audioScript: String</strong> : 스크립트 ( default: null )<br />
+			<strong>dtSize: 100</strong> : dt 사이즈 ( default: 100 )<br />
+			<strong>ddSize: 100</strong> : dd 사이즈 ( default: 100 )<br />
+			<strong>delay: 0</strong> : 오디오 재생 간격 500 or [500,600,700] ( default: 0 )<br />
+			<strong>userScroll: []</strong> : 사용자 스크롤 [500,600,700] ( default: '' )<br />
+
+			<h4>특이점</h4>
+			<strong>자동 스크롤 기능 탑재</strong> : <br />
+			<strong>사용자 스크롤(커스텀)</strong> : <br />
+
+			
+
+		</div>
+	</section>
+	<!-- //section -->
+
+</div>
+<!-- //container -->
+
+</body>
+</html>

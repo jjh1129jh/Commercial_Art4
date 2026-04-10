@@ -1,0 +1,300 @@
+﻿.inner-img-wrap .art-image {
+    width: 758px;
+    height: 570px;
+    background: url(../img_std/u106_11_1.jpg) center center no-repeat;
+    background-size: contain;
+}
+
+.gride-row{
+    align-items: center;
+}
+.inner-img-wrap{
+    width: 100%;
+    height: 640px;
+    background: url(../img_std/u106_11_2_1.png) center no-repeat;
+    background-size: contain;
+}
+/* .title-box{
+    background-color: #4e93c9;
+} */
+.line-box-wrap{
+    display: ruby;
+}
+.line-box-wrap p{
+    color:red;
+}
+.toggle-box.custom{
+    display: unset;
+    position: absolute;
+    height: 290px !important;
+    top: 460px;
+    left: 727px;
+    background: none !important;
+}
+.flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.art-image.art1{
+    position: absolute;
+    top: 440px;
+    right: 100px;
+    width: 240px;
+    height: 340px;
+    background: url(../img_std/u106_11_2_3.png) center no-repeat;
+    background-size: 100%;
+    z-index: -1;
+}
+.art-image.ex{
+    position: absolute;
+    top: 500px;
+    left: 855px;
+    width: 65px;
+    height: 65px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content2 .toggle-box{
+    width: 600px;
+    height: 600px;
+    background: url(../img_std/u106_11_2_1.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content2 .toggle-box.active{
+    background: url(../img_std/u106_11_2_2.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content3 .toggle-box{
+    width: 600px;
+    height: 600px;
+    background: url(../img_std/u106_11_3_1.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content3 .toggle-box.active{
+    background: url(../img_std/u106_11_3_2.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content3 .art-image.ex{
+    position: absolute;
+    top: 500px;
+    left: 855px;
+    width: 65px;
+    height: 65px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content3 .line-box-wrap.custom{
+    display: unset;
+    position: absolute;
+    border: none;
+    top: 460px;
+    left: 709px;
+}
+
+#content3 .toggle-box.custom {
+    width: 720px;
+    height: 220px !important;
+}
+
+#content4 .toggle-box{
+    width: 600px;
+    height: 600px;
+    background: url(../img_std/u106_11_4_1.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content4 .toggle-box.active{
+    background: url(../img_std/u106_11_4_2.jpg) center no-repeat;
+    background-size: 100%;
+}
+
+#content4 .art-image.ex{
+    position: absolute;
+    top: 500px;
+    left: 855px;
+    width: 65px;
+    height: 65px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content2 .toggle-box .answer, #content3 .toggle-box .answer, #content4 .toggle-box .answer {
+    font-size: 57px;
+}
+
+#content4 .line-box-wrap.custom{
+    display: unset;
+    position: absolute;
+    border: none;
+    top: 460px;
+    left: 709px;
+}
+
+#content4 .toggle-box.custom {
+    width: 720px;
+    height: 290px !important;
+}
+
+#content5 .artwork-img {
+    position: absolute;
+    top: 200px;
+    left: 41%;
+    width: 1200px;
+    height: 665px;
+    transform: translateX(-50%);
+    background: url(../img_std/u106_11_5_1.jpg) center no-repeat;
+    background-size: 100%;
+    /* z-index: -1; */
+}
+#content5 .cbtn {
+    position: absolute;
+    width: 331px;
+    height: 120px;
+    bottom: 52px !important;
+    right: 180px !important;
+    background: url(../img_std/clicking_ex3.png) !important;
+    z-index: 5;
+    cursor: pointer;
+}
+
+#content5 .boxarea{
+    position: absolute;
+    display: none;
+    width: 1920px;
+    height: calc(100% - 60px);
+    left: calc(50% - 1920px / 2);
+    top: 0px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 100;
+    will-change: auto;
+    z-index: 99;
+    overflow-y: scroll;
+}
+#content5 .area{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+
+#content5 .ebtn {
+    cursor: pointer;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    right: 20px;
+    top: -30px;
+    background: url(../img_std/btn_close.png) no-repeat center / contain;
+    z-index: 100;
+}
+
+#content5 .horizontal {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    align-items: center;
+}
+#content5 .vertical {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+#content5 .artA {
+    width: 100%;
+    height: 480px;
+    background: url(../img_std/u106_11_5_2.jpg) center center no-repeat;
+    background-size: 100%;
+    margin-bottom:20px;
+}
+
+#content5 .artB {
+    width: 700px;
+    height: 358px;
+    background: url(../img_std/u106_11_5_3.jpg) center center no-repeat;
+    background-size: 100%;
+    margin-bottom:20px;
+}
+
+#content5 .artC {
+    width: 700px;
+    height: 400px;
+    background: url(../img_std/u106_11_5_4.jpg) center center no-repeat;
+    background-size: 100%;
+    margin-bottom:20px;
+}
+
+#content5 .area .textbox {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 50px 0;
+    background: white;
+    vertical-align: middle;
+    border: 8px solid #dedede;
+    border-radius: 40px;
+    margin-bottom:20px;
+}
+
+#content5 .area .textbox p{
+    position: relative;
+    margin-left: 160px;
+    font-size:47px;
+    font-weight: 700;
+}
+
+#content5 .area .textbox p::before {
+    position: absolute;
+    top: 20px;
+    left: -100px;
+    content: '예';
+    width: 65px;
+    height: 65px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+
+#content5 .boxarea::-webkit-scrollbar-track {
+    background: #f0f0f0 !important; /* 배경색 */
+    border-radius: 10px !important; /* 테두리 둥글게 */
+}
+
+.toggle-box .answer {
+    padding: 25px 40px 25px 40px;
+}
+
+/* 스크롤바 핸들(움직이는 부분) */
+#content5 .boxarea::-webkit-scrollbar-thumb {
+  background: #ff6b6b !important; /* 스크롤바 색상 */
+  border-radius: 10px !important; /* 둥근 모서리 */
+  border: 2px solid #f0f0f0 !important; /* 테두리 추가 */
+}

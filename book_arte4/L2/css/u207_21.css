@@ -1,0 +1,263 @@
+﻿@charset "UTF-8";
+
+.sub-title span{
+    background-color: #00b2eb;
+}
+
+#content1 .word-ex{
+    margin-top:190px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+}
+
+#content1 .exbox-wrap.custom {
+    margin: 6px;
+    width: 400px;
+    height: 250px;
+    border-radius: 180px;
+    padding: 34px 30px 30px 30px;
+}
+#content1 .exbox-wrap.custom .answer {
+    letter-spacing: -1px;
+}
+#content1 .word-ex .exbox-wrap p {
+    font-size: 47px;
+    word-break: keep-all;
+    line-height: 130%;
+    text-align: center !important;
+    height:170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.word-ex .num {
+    position: absolute;
+    top: 10px;
+    left: 0px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    /* border: 3px solid #00baf2; */
+    border-radius: 20px;
+    background-color: #9156af;
+    color:#fff;
+}
+#content1 .textbox{
+    font-size: 67px;
+    position: absolute;
+    top: 230px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 20px 60px;
+    background: #9156af;
+    color:#fff;
+    border-radius: 100px;
+}
+
+#content1 .sub-title span{
+    background-color: #f069a7;
+}
+
+#content2 .inner-img-wrap .art-image {
+    width: 660px;
+    height: 610px;
+    background: url(../img_std/u207_41_1.jpg) center center no-repeat;
+    background-size: 74%;
+}
+
+#content2 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content2 .btn-zoomin {
+    top: -70px !important;
+    right: 0px !important;
+}
+
+#content2 .custom .sub-txt.bull-o {
+    position: relative;
+    font-weight: 600;
+    margin-left: 30px;
+    margin-bottom: 20px;
+}
+
+#content2 .sub-txt {
+    font-size: 65px;
+}
+
+#content2 .toggle-box .answer {
+    font-size: 57px;
+}
+
+#content2 .custom .sub-txt.bull-o.cus1::before {
+    position: absolute;
+    top: 12px;
+    left: -30px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    content: '1';
+    text-align: center;
+    line-height: 44px;
+    border: 3px solid #00baf2;
+    border-radius: 20px;
+    background-color: #fff;
+    /* color:#fff; */
+    /* line-height: 50px; */
+}
+#content2 .custom .sub-txt.bull-o.cus2::before {
+    position: absolute;
+    top: 12px;
+    left: -30px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    content: '2';
+    text-align: center;
+    line-height: 44px;
+    border: 3px solid #00baf2;
+    border-radius: 20px;
+    background-color: #fff;
+    /* color:#fff; */
+    /* line-height: 50px; */
+}
+/*  */
+
+
+#content3 .custom{
+    width:50%;
+}
+
+#content3 .inner-img-wrap .art-image {
+    width: 550px;
+    height: 680px;
+    background: url(../img_std/u207_41_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+#content3 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content3 .btn-zoomin {
+    top: -70px !important;
+    right: 0px !important;
+}
+
+#content3 .custom .sub-txt.bull-o{
+    position: relative;
+    font-weight: 600;
+    margin-left: 30px;
+    margin-bottom:40px;
+}
+
+#content3 .custom .sub-txt.bull-o.cus1::before {
+    position: absolute;
+    top: 22px;
+    left: -30px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    content: '3';
+    text-align: center;
+    line-height: 44px;
+    border: 3px solid #00baf2;
+    border-radius: 20px;
+    background-color: #fff;
+    /* color:#fff; */
+    /* line-height: 50px; */
+}
+#content3 .custom .sub-txt.bull-o.cus2::before {
+    position: absolute;
+    top: 22px;
+    left: -30px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    content: '4';
+    text-align: center;
+    line-height: 44px;
+    border: 3px solid #00baf2;
+    border-radius: 20px;
+    background-color: #fff;
+    /* color:#fff; */
+    /* line-height: 50px; */
+}
+
+#content3 .cus3 {
+    width: 1100px;
+    position: relative;
+    font-weight: 600;
+    margin-left: 1070px;
+    margin-top: -60px;
+    font-size: 45px;
+}
+#content3 .cus3::before {
+    position: absolute;
+    top: 6px;
+    left: -210px;
+    width: 250px;
+    height: 100px;
+    font-size: 57px;
+    font-weight: 600;
+    content: '유의점';
+    text-align: center;
+    line-height: 102px;
+    background: #9156af;
+    border-radius: 100px;
+    color: #fff;
+}
+
+#content3 .custom .toggle-box .answer p{
+    position: relative;
+    margin-left:60px;
+}
+
+#content3 .custom .toggle-box .answer p::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: -50px;
+    top: 36px;
+    border-radius: 50%;
+    background-color: #aaa;
+}
+
+#content4 .exbox-wrap {
+    margin-top: 110px;
+    position: relative;
+    word-break: keep-all;
+}
+
+#content4 .exbox-wrap p{
+    position: relative;
+    margin:20px 0 20px 100px;
+}
+
+#content4 .exbox-wrap p::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: -50px;
+    top: 36px;
+    border-radius: 50%;
+    background-color: #aaa;
+}

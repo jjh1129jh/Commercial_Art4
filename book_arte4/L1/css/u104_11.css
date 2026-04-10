@@ -1,0 +1,53 @@
+﻿@charset "UTF-8";
+
+.inner-img-wrap .art-image {
+    width: 840px;
+    height: 600px;
+    background: url(../img_std/u104_11_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+.cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 900px;
+}
+
+.img-caption{
+    width: 740px;
+}
+
+.video-play-btn{
+    position: absolute;
+    top: 100px;
+    left: -7px;
+    z-index: 5;
+}
+
+.exbox-wrap{
+    color: var(--color-quiz-exm);
+}
+#content3 .scrollbar-con{
+    display: flex;
+    align-items: flex-start;
+}
+#content3 .summ-wrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 400px;
+}
+
+#content3 .art-image{
+    position: absolute;
+    top: 460px;
+    right: 140px;
+    width: 285px;
+    height: 363px;
+    background: url(../img_std/u104_11_2.png) center center no-repeat;
+    background-size: 100%;
+}
+
+.scrollbar .scrollbar-con p {
+    color:#000;
+}

@@ -1,0 +1,50 @@
+﻿@charset "UTF-8";
+
+.sub-title span{
+    background-color: #f069a7;
+}
+
+#content2 .check-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.toggle-box.inline{
+    display: inline-block;
+    width: auto;
+    height: auto;
+    border-radius: 30px;
+    background-color: #f7f0e1;
+}
+.toggle-box.inline,
+.toggle-box.inline .screen,
+.toggle-box.inline .answer.ans{
+    padding: 5px 15px;
+    margin: 0px;
+    line-height: 100%;
+    vertical-align: baseline;
+}
+
+#content1 .art-image {
+    position: absolute;
+    top: 450px;
+    right: 60px;
+    width: 300px;
+    height: 390px;
+    background: url(../img_std/u106_41_1.png) center center no-repeat;
+    background-size: 100%;
+    z-index: 2;
+}
+
+.sub-txt.bull-q span {
+    position: absolute;
+    font-family: 'bingB';
+    font-size: 100px;
+    top: 0px;
+    margin-left: -110px;
+    line-height: 100%;
+    color: #377eef;
+}

@@ -1,0 +1,390 @@
+@import "home_main.css";
+
+
+/***** 기타 페이지 배경 처리: 필요없을 수 있음 *****/
+
+/*#lnb_title{background:url(../../../img/common/mat/lnbbg3-1.png);}*/
+#page_pds header{
+    background:url(../img/pds/pds_header.png) no-repeat;
+    background-size: 100%;
+    max-width: 1889px;
+    height: 118px;
+    margin: 0 auto;
+}
+#page_pds header
+h4{
+    height: 100px;
+    background: url(../img/pds/title-name.png);
+    background-position: 0px 35px;
+    background-repeat: no-repeat;
+    
+}
+#page_pds header button.go_home{
+    top: 35px;
+    background: url(../img/pds/close-btn.png);
+    background-repeat: no-repeat;
+}
+
+#page_pds .background{ background: url(../img/bg_3_1.png) no-repeat center; filter: brightness(75%); z-index: -1; }
+
+#page_pds table{}
+#page_pds section table th{font-family: "RobotoMedium"; font-weight: bold;}
+#page_pds table thead{
+    width: 1853px;
+    display: inline-block;
+}
+#page_pds table tbody tr{width: 100%; font-family: "RobotoMedium";}
+#page_pds table tbody td, #page_pds table tbody th{width: 100%; font-family: "RobotoMedium";}
+
+#page_pds section table tbody{    
+    scrollbar-width: auto;
+    scrollbar-color: #D4d4d4 #FFF;
+}
+
+#page_pds section>.tab{
+    padding: 20px 0 0 0; 
+    margin-bottom: -4px;   
+    left: 54px;
+    top: 226px;
+}
+#page_pds section .pds_tab_btn>li{
+    height: 80px;
+    width: auto;
+    padding: 12px 60px;
+    padding-right: 80px;
+    padding-left: 75px;
+}
+#page_pds section .pds_tab_btn{
+    margin-left: 50px;
+    border-radius: 50px;    
+    background: #d9f3f5;
+}
+#page_pds section .pds_tab_btn>li:last-child{
+    padding-right: 60px;
+}
+#page_pds section .pds_tab_btn>li.on{
+    background:#dcda1f;
+    color:#24515f;
+    z-index: 111;
+}
+#page_pds section .pds_tab_btn>li{
+    background: #d9f3f5;
+    color:#879396;
+    height: 50px;
+    border-radius: 30px;
+    margin-left: -5px;
+}
+
+#page_pds section .pds_tab_btn>li.on::before{
+    content: "";
+    width: 50px;
+    height: 50px;
+    margin-left: -58px;
+    margin-top: -22px;
+    position: absolute;
+    background: url(../img/pds/down-icon.png);
+    background-repeat: no-repeat;
+    filter: grayscale(0);
+    opacity: 1;
+}
+#page_pds section .pds_tab_btn>li::before{
+    content: "";
+    width: 50px;
+    height: 50px;
+    margin-left: -58px;
+    margin-top: -22px;
+    position: absolute;
+    background: url(../img/pds/down-icon.png);
+    background-repeat: no-repeat;
+    filter: grayscale(1);
+    opacity: 0.7;
+}
+/*자료실 컨텐츠*/
+#page_pds section>.tab>li>button{color:#858585}
+
+#page_pds section .pds_tab_list{font-family: "bmjua";}
+#page_pds section .pds_tab_list table th{ width:auto; font-size: 18px; color: #a3a3a3}
+#page_pds section .pds_tab_list table td{ width:auto; font-size: 18px;}
+
+#page_pds section .pds_tab_list:nth-child(1) table th {width: 147px;}
+#page_pds section .pds_tab_list:nth-child(1) table td {width: 147px;}
+#page_pds section .pds_tab_list:nth-child(1) table th:nth-child(1){width: 215px; text-align: left; padding: 5px 15px; font-size: 18px; }
+#page_pds section .pds_tab_list:nth-child(1) table td:nth-child(1){width: 215px; text-align: left; padding: 5px 15px; font-size: 18px; font-family: "bmjua";}
+#page_pds section .pds_tab_list:nth-child(1) table td:nth-child(1) span{display: inline-block; margin-left: 30px;  text-indent: -29px; margin-top: 40px; margin-bottom: 40px;}
+
+
+#page_pds section .pds_tab_list:nth-child(2) table th:nth-child(1){width: 1835px; text-align: left; padding: 5px 15px; font-size: 18px; display: none; }
+#page_pds section .pds_tab_list:nth-child(2) table td:nth-child(1){width: 1835px; text-align: left; padding: 5px 15px; font-size: 18px; font-family: "bmjua";}
+#page_pds section .pds_tab_list:nth-child(2) table td:nth-child(1) span{display: inline-block; margin-left: 30px;  text-indent: -29px; margin-top: 40px; margin-bottom: 40px;}
+
+
+#page_pds section .pds_tab_list:nth-child(3) table th{width: 405px;}
+#page_pds section .pds_tab_list:nth-child(3) table td{width: 405px;}
+#page_pds section .pds_tab_list:nth-child(3) table th:nth-child(1){width: 215px; text-align: left; padding: 5px 15px; font-size: 18px; }
+#page_pds section .pds_tab_list:nth-child(3) table td:nth-child(1){width: 215px; text-align: left; padding: 5px 15px; font-size: 18px; font-family: "bmjua";}
+#page_pds section .pds_tab_list:nth-child(3) table td:nth-child(1) span{display: inline-block; margin-left: 30px;  text-indent: -29px; margin-top: 40px; margin-bottom: 40px;}
+
+
+#page_pds section table tbody{
+    margin-top: 0px;
+    border-top: 0px;
+    height: 564px;
+}
+#page_pds section .pds_tab_list:nth-child(2) table tbody{
+    margin-top: -10px;
+    border-top: 0px;
+    height: 634px;
+}
+#page_pds section table .td-box{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /*셀높이조절 ======= */
+    padding-top: 30px;
+    padding-bottom: 25px;
+}
+#page_pds section .pds_tab_list.active{
+    background-color: #FFF;
+    padding: 14px 30px;
+    position: absolute;
+    width: 1890px;
+    height: 800px;
+    top: 282px;
+    left: 15px;
+}
+
+#page_pds section table .folder{background-image:url(../img/pds/all_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .pptx{background-image:url(../img/pds/ppt_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .ppt{background-image:url(../img/pds/ppt_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .hwp{background-image:url(../img/pds/hwp_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .pdf{background-image:url(../img/pds/pdf_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .zip{background-image:url(../img/pds/zip_file-icon.png); width: 40px; height: 43px;}
+#page_pds section table .mp4{background-image:none; width: 100%; height: 23px; text-align: left; padding-top: 15px; padding-bottom: 15px;}
+#page_pds section table .mp3{background-image:none; width: 100%; height: 23px; text-align: left; padding-top: 15px; padding-bottom: 15px;}
+
+#page_pds section .pds_tab_list:nth-child(1) button span{
+    font-size: 0;
+}
+
+#page_pds section .footer-data button span{
+    font-size: 0 !important;
+}
+
+#page_pds section table tbody.muti button{
+    background-image:none; width: 100%; height: 65px; text-align: left; padding-top: 15px; padding-bottom: 15px;
+    font-family: "RobotoMedium";
+}
+#page_pds section table tbody.muti{
+    padding-bottom: 100px;
+}
+
+#page_pds section table button{
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    text-align: center;    
+    padding: 40px 0px;
+    position: relative;
+}
+#page_pds section table button span{
+    position: absolute;
+    display: flex;
+    width: 160px;
+    height: 10px;
+    left: -60px;
+    top: 0px;
+    color: #8c8c82;
+    text-align: center;
+    pointer-events: none;
+    font-size: 13px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#page_pds section .footer-data{
+    bottom: 10px;
+    border: 0px;
+    left: 40px;
+    height: 148px;
+    position: absolute;
+    width: 1840px;
+    padding: 0px;
+    display: flex;
+    flex-direction: row;
+    background-color: #FFF;;
+}
+#page_pds section .footer-data .file-box{
+    border: 1px solid;
+    width: 224px;
+    height: 150px;
+    margin-left: 6px;
+    border-radius: 15px;
+    text-align: center;
+    background-color: #fafafa;
+    border: 1px solid #e6e6e6;
+    color: #8c8c82;
+    font-size: 18px;
+}
+
+#page_pds section .footer-data button{
+    width: 10px;
+    height: 10px;
+    
+}
+
+#page_pds section .footer-data .folder{background-image:url(../img/pds/all_file-icon.png); width: 40px; height: 43px;}
+#page_pds section .footer-data .ppt{background-image:url(../img/pds/ppt_file-icon.png); width: 40px; height: 43px;}
+#page_pds section .footer-data .pptx{background-image:url(../img/pds/ppt_file-icon.png); width: 40px; height: 43px;}
+#page_pds section .footer-data .hwp{background-image:url(../img/pds/hwp_file-icon.png); width: 40px; height: 43px;}
+#page_pds section .footer-data .pdf{background-image:url(../img/pds/pdf_file-icon.png); width: 40px; height: 43px;}
+#page_pds section .footer-data .zip{background-image:url(../img/pds/zip_file-icon.png); width: 40px; height: 42px;}
+#page_pds section .footer-data .mp4{background-image:url(../img/pds/zip_file-icon.png); width: 40px; height: 42px;}
+
+#page_pds section .footer-data button{
+    width: 10px;
+    height: 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 50% 100%;
+    text-align: center;    
+    padding: 40px 0px;
+    position: relative;
+}
+#page_pds section .footer-data button span{
+    position: absolute;
+    font-family: "RobotoMedium";
+    display: flex;
+    width: 160px;
+    height: 10px;
+    left: -55px;
+    top: 20px;
+    text-align: center;
+    pointer-events: none;
+    font-size: 13px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#page_pds section .footer-data .file-box .file-tag{
+    position: absolute;
+    font-family: "RobotoMedium"; 
+    background-color: #f4f259;
+    border-radius: 30px;
+    padding: 5px 15px;
+    display: table;
+    width: auto;
+    color: #8c8c82;
+    font-size: 15px;
+    font-weight: bold;   
+    top: -17px;
+    letter-spacing: -1.2px;
+}
+#page_pds section .footer-data .file-box{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#page_pds section .footer-data .file-box:last-child{
+    background: #dcda1f;
+    border: 1px solid #abaa20;
+}
+#page_pds section .footer-data .file-box:last-child .file-tag{
+    display: none;
+}
+#page_pds section .footer-data .file-box:last-child span{
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/*===========================================================================================================*/
+
+
+
+
+/*help*/
+#page_guide .background{ background: url(../img/bg_3_1.png) no-repeat center; filter: brightness(75%); z-index: -1; }
+
+
+/***** ebook 버튼??? *****/
+ 
+/*버튼*/
+.icon_img{width:63px !important; height:63px !important; background:url(../img/ebook_icons/viewImg.png);}
+.icon_ani{width:63px !important; height:64px !important; background:url(../img/ebook_icons/animation.png);}
+
+
+.icon_video.v2{width:60px !important; height:59px !important; background:url(../img/ebook_icons/video2.png);}
+.icon_video.v3{width:63px !important; height:64px !important; background:url(../img/ebook_icons/video3.png);}
+
+
+.icon_std.s2{background:url(../img/ebook_icons/std2.png);}
+.icon_std.s3{background:url(../img/ebook_icons/std3.png);}
+.icon_std.s4{width:70px !important; height:60px !important; background:url(../img/ebook_icons/mouseclick.png);}
+
+/*학습창 이동 */
+.icon_std{width:auto !important; height:auto !important;}
+#full_bg .icon_std>em{width: calc(42px * 2) !important; height: calc(42px * 2) !important; background-size: contain  !important;}
+.icon_std>em{display:inline-block; width: 42px !important; height: 42px !important; background: url(../img/ebook_icons/theme2408/std.png) 0 0 no-repeat;background-size: contain !important;}
+
+
+
+/*익힘*/
+.icon_sbook.s1{width: 63px !important; height: 64px !important; background:url(../img/ebook_icons/sbook1_1.png);}
+
+/*실험관찰*/
+.icon_sbook.s3{width: 63px !important; height: 64px !important; background:url(../img/ebook_icons/sbook2_1.png);}
+/* .icon_sbook.s4{width: 141px !important; height: 40px !important; background:url(../img/ebook_icons/sbook2_2.png);} */
+.icon_sbook.s4 {width: auto !important; height:40px !important; background-color: #19bdae; border-radius: 8px; box-shadow: 0px 3px 3px #14978b; padding: 7px 15px 5px 11px; }
+.icon_sbook.s4 > span.icon {display: inline-block; width: 21.5px; height: 27px; background:url(../img/ebook_icons/sbook2_2.png) center / 21.5px auto no-repeat;}
+.icon_sbook.s4 > span.title {position: relative; left: 5.5px; top: -4.5px; display: inline-block; font-family: 'lhb'; font-size: 21px; color: white;}
+
+/*교과서*/
+
+
+/*한면보기 버튼*/
+#full_bg .icon_img{width:126px !important; height:126px !important;}
+#full_bg .icon_ani{width:126px !important; height:128px !important;}
+
+#full_bg .icon_video.v2{width:120px !important; height:118px !important;}
+#full_bg .icon_video.v3{width:126px !important; height:128px !important;}
+
+
+#full_bg .icon_std.s4{width:140px !important; height:128px !important;}
+
+/*익힘*/
+#full_bg .icon_sbook.s1{width: 126px !important; height: 128px !important;}
+
+
+#full_bg .icon_sbook.s4{width: auto !important; height: 80px !important; background-color: #19bdae; border-radius: 8px; box-shadow: 0px 6px 3px #14978b; padding: 14px 30px 10px 22px; }
+#full_bg .icon_sbook.s4 > span.icon {display: inline-block; width: 43px; height: 54px; background:url(../img/ebook_icons/sbook2_2.png) center / 43px auto no-repeat;}
+#full_bg .icon_sbook.s4 > span.title {position: relative; left: 11px; top: -9px; display: inline-block; font-family: 'lhb'; font-size: 42px; color: white;}
+
+/*진도보기*/
+#popup>div:not(.std_menu)>header{
+    background: #9156af !important;
+}
+#popup>div:not(.std_menu)>header>button{
+    background: #9156af url(../../../img/common/ico_popclose.png) center center no-repeat;
+}
+
+#popup>div.pop_jindo section>div table thead td{
+    
+    background: #dbc8e4;
+    border-top: 2px solid #c6c6c6;
+}
+#popup>div.doumi_darker>header{
+    background: transparent !important;
+}
+
+
+
+#book-video .video-player .caption-btn{
+    display: none;
+}

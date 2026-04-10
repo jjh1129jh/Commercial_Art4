@@ -1,0 +1,59 @@
+﻿@charset "UTF-8";
+
+.inner-img-wrap .art-image {
+    width: 560px;
+    height: 650px;
+    background: url(../img_std/u206_11_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+.cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 900px;
+}
+
+.img-caption{
+    width: 740px;
+}
+
+.video-play-btn{
+    position: absolute;
+    top: 30px;
+    left: 782px;
+    z-index: 5;
+}
+
+.exbox-wrap{
+    color: var(--color-quiz-exm);
+}
+
+.scrollbar .scrollbar-con p {
+    color:#000;
+}
+#content2 .border-line p{
+    position: relative;
+    margin:20px 0 20px 100px;
+}
+#content2 .border-line p::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: -50px;
+    top: 30px;
+    border-radius: 50%;
+    background-color: #aaa;
+}
+#content2 .scrollbar .border-line {
+    z-index: 0;
+    margin-top: 50px;
+}
+#content2 .art-image {
+    position: absolute;
+    bottom: 100px;
+    right: 80px;
+    width: 310px;
+    height: 300px;
+    background: url(../img_std/u207_11_1.png) center center no-repeat;
+    background-size: 100%;
+}

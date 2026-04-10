@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">	
+<title>COMMON-UI 샘플</title>
+
+<style type="text/css">
+    #page_std {
+        width:1000px;
+        height:600px;
+        border: solid 1px red;
+        overflow: hidden;
+    }
+</style>
+
+<link rel="stylesheet" href="./css/plugin.css" ></link>
+<link rel="stylesheet" href="./css/common-ui.css" ></link>
+
+<script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+<script src="./js/tweenMax.js"></script>
+<script src="./js/plugin.js"></script>
+<script src="./js/common-ui.js"></script>
+<script src="./js/common-book.js"></script>
+<!-- <script type="text/javascript"  src="https://polyfill.io/v3/polyfill.js?features=es5,es6,es7&flags=gated"></script> -->
+
+
+
+
+
+
+
+<script type="text/javascript">
+    $(function () {
+        $(".load-btn").on("click", function ( e ) {
+            FrameWork.remove();
+            $("#page_std").load($(this).attr("src"), function ( html ) {
+                FrameWork.start();
+            });
+        });
+        
+    });
+</script>
+
+</head>
+<body>
+    <div id="wrap">
+        <div id="page_std"></div>
+        <button class="load-btn" src="./contents/math.html">수학 수식</button>
+        <button class="load-btn" src="./contents/button.html">버튼</button>
+        <button class="load-btn" src="./contents/tab.html">탭메뉴</button>
+        <button class="load-btn" src="./contents/range-slider.html">range 슬라이더</button>
+        <button class="load-btn" src="./contents/swiper.html">스와이퍼</button>
+        <button class="load-btn" src="./contents/draggable.html">드래그 앤 드롭</button>
+        <button class="load-btn" src="./contents/drawline.html">선긋기</button>
+        <button class="load-btn" src="./contents/zoomable.html">확대/축소</button>
+        <button class="load-btn" src="./contents/zoomable-drag.html">확대/축소/드래그 앤 드롭</button>
+        <button class="load-btn" src="./contents/zoomable-drag2.html">확대/축소/드래그 앤 드롭 (반대)</button>
+        <button class="load-btn" src="./contents/audio.html">오디오</button>
+        <button class="load-btn" src="./contents/audio2.html">오디오2</button>
+        <button class="load-btn" src="./contents/audioScript.html">오디오 대본</button>
+        <button class="load-btn" src="./contents/video.html">비디오</button>
+        <button class="load-btn" src="./contents/sequence.html">시퀀스</button>
+        <button class="load-btn" src="./contents/sequence5.html">시퀀스(p5play)</button>
+        <button class="load-btn" src="./contents/path-ani_ie11.html">패스 에니메이션 (사다리)ie11</button>
+        <button class="load-btn" src="./contents/path-ani.html">패스 에니메이션 (사다리)</button>
+        <button class="load-btn" src="./contents/path-bezier-ani.html">패스 에니메이션 (곡선)</button>
+        <button class="load-btn" src="./contents/scrollbar.html">스크롤바</button>
+        <button class="load-btn" src="./contents/quiz-choice.html">선택형 퀴즈</button>
+        <button class="load-btn" src="./contents/drawing.html">선그리기</button>
+        <button class="load-btn" src="./contents/magnify.html">돋보기</button>
+        <button class="load-btn" src="./contents/three-viewer.html">3d 뷰어</button>
+    </div>
+</body>
+</html>

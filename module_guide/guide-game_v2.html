@@ -1,0 +1,1324 @@
+<!DOCTYPE HTML>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<style>
+	img::selection{
+		background-color:transparent;
+	}
+	.syntaxhighlighter .line {
+		white-space: pre-wrap !important; /*자동 줄바꿈하기*/
+		word-break: break-word !important; /*자동 줄바꿈하기*/
+	}
+
+	.syntaxhighlighter .gutter{padding:10px !important}
+	.syntaxhighlighter table td.code{padding:10px !important}
+
+	body{height:auto;width:auto}
+	.left-content{width:200px;position:fixed;top:10px;left:10px}
+	.left-content li{border-bottom:solid 1px rgb(223, 223, 223);padding:20px}
+	.left-content li:first-child{border-top:solid 1px rgb(223, 223, 223)}
+	.left-content li > a{color:#000;font-size:16px;font-weight:bold}
+	.left-content li > a.active{color:blue}
+	.right-content{padding-left:200px}
+	.sec h4{font-size:16px;font-weight:bold;font-size:22px;margin-bottom:10px}
+	.sec{margin-left:200px; position: relative;}
+	.sec:first-child{margin-top:0}
+	.sec .top-title{font-size:30px;font-family:'Nanum Gothic';font-weight:bold;padding:10px 0 0 10px}
+	.sec .sub-title{position:relative;font-size:18px;font-family:'Nanum Gothic';font-weight:bold;padding:10px 0 0 10px}
+	.sec .desc{font-size:16px;font-family:'Nanum Gothic';padding:10px 0 0 10px;margin-bottom:30px;line-height:2}
+	.syntaxhighlighter {border-radius: 8px}
+	.sec .h-line{display:inline-block;height:1px;width:100%;margin:10px 0;background-color:rgb(223, 223, 223);border:none}
+	.sec .container{position:relative;width:100%;height:80px;border: solid 1px rgb(223, 223, 223);margin-top:60px}
+	.sec .copy-btn{position:absolute;top:0;right:0}
+	#container nav{position: fixed; top: 0; left: 0; width: 190px; height: 800px; background-color: rgba(0,0,0,0.5); color: #fff; list-style: none; z-index: 100; overflow-y: scroll;}
+	#container nav *{box-sizing: border-box;}
+	#container nav ul{width: 100%; height: 100%; margin: 0 !important; padding: 0 !important;}
+	#container nav ul li{position: relative; display: flex; justify-content: center; align-content: center; float: left; width: 100%; height: 50px; text-align: center; cursor: pointer; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-size: 14px; padding: 0 5px; padding-top: 15px;}
+	#container nav ul li:first-child{border-top: none;}
+	#container nav ul li.double {padding-top: 5px;}
+	#container nav ul li:last-child{border-bottom: none;padding-top: 15px;}
+
+	.shortcut {
+		color: blue;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.deprecated {
+		color: gray;
+		text-decoration: line-through;
+	}
+	.memo {
+		color: red;
+	}
+	span.tab {
+		display: inline-block;
+		width: 30px;
+	}
+	span.ref, span.ex, span.caution, span.bullet {
+		padding: 2px 5px;
+		margin: 0 8px 0 0;
+		border-radius: 5px;
+		font-size: 12px;
+		color: yellow;
+		background-color: blue;
+	}
+	span.ref::before {
+		content: '참고';
+	}
+	span.ex::before {
+		content: '예';
+	}
+	span.caution {
+		background-color: red;
+	}
+	span.caution::before {
+		content: '주의';
+	}
+
+
+	/* 분수(fraction) css 시작 */
+	.fraction {display:inline-block; vertical-align:middle; font-family:inherit;}
+	.fraction * {margin:0; padding:0;}
+	.fraction .numBox {position:relative; text-align:center; font-family:inherit;}
+	.fraction .line {width:100%; height:4px; margin:2px 0px; position:relative; background-color:#000;}
+	/* 분수 가이드라인 */
+	/* .fraction .numBox {background-color:#f8aaaa;} */
+	/* 직접 조절해주어야 할 것(기본값) */
+	.fraction .numBox {font-size:70px; margin:0 10px; height:70px; line-height:80px;}
+	/* con_head 프리셋 */
+	.con_head .fraction {margin-top:-10px; margin-right:4px;}
+	.con_head .fraction .line {height:3px;}
+	.con_head .fraction .numBox {font-size:30px; margin:0 6px; height:auto; line-height:24px;}
+	/* mainQuestion 프리셋 */
+	.mainQuestion .fraction {text-indent:0;}
+	.mainQuestion .fraction .numBox {font-size:60px; margin:0 10px; height:auto; line-height:60px;}
+	/* 풀이 박스 안에 있는 경우 */
+	.popSolve .fraction .numBox {font-size:60px; height: 60px; line-height:64px;}
+	/* 분수 css 끝 */
+
+
+</style>
+
+
+
+<!-- syntaxhighlighter -->
+<link rel="stylesheet" type="text/css" href="syntaxhighlighter/shCoreDefault.css" />
+<link rel="stylesheet" type="text/css" href="syntaxhighlighter/shThemeMidnight.css" />
+<script type="text/javascript" src="syntaxhighlighter/shCore.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shLegacy.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushBash.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCpp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCSharp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushCss.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushDelphi.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushDiff.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushGroovy.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushJava.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushJScript.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPhp.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPlain.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushPython.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushRuby.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushScala.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushSql.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushVb.js"></script>
+<script type="text/javascript" src="syntaxhighlighter/shBrushXml.js"></script>
+<script type="text/javascript">
+	SyntaxHighlighter.all();
+</script>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+<script>
+	$(function () {
+		$("nav li").each(function ( i ) {
+			$(this).on("click", function ( e ) {
+				var offset = $(".sec").eq(i).offset();
+				$('html, body').animate({scrollTop : offset.top}, 400);
+			});
+		});
+	});
+
+	let shortcut$ = (id)=> {
+		var offset = $(".sec").eq(id).offset();
+		$('html, body').animate({ scrollTop: offset.top }, 400);
+	}
+</script>
+
+<title>comm/js/common.js 가이드</title>
+</head>
+
+<body Onload="dp.SyntaxHighlighter.HighlightAll('code');" style="padding:0;background-color:#ffffff;font-family:Arial, Tahoma, Verdana, sans-serif;margin:0;">
+<!-- container -->
+<div id="container" style="width:100%">
+	<nav>
+		<ul>
+			<li title="#0">기본 사항</li>
+
+			<li title="#1" class="double">HTML에 내용을<br/>구성하는 경우</li>
+			<li title="#2" class="double">gameData.js에 모든<br/>내용을구성하는 경우</li>
+			<li title="#3">sequence 적용</li>
+			<li title="#4">game 제어</li>
+			<li title="#5" class="double">객관식<br/>(data-quiz-checkbox)</li>
+			<li title="#6" class="double">주관식<br/>(data-quiz-input)</li>
+			<li title="#7">유틸리티 (quizUtil)</li>
+			<li title="#8">타이머 (gameTimer)</li>
+			<li></li>
+		</ul>
+	</nav>
+
+	<!-- section #0 -->
+	<section class="sec">
+		<h1 class="top-title">comm/js/game_v2.js</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<h4>개요: 퀴즈 게임 페이지 구성 방법</h4>
+
+			<div><strong>예제</strong></div>
+			<ul>
+				<li><strong>HTML</strong>에 내용 구성하는 경우 : <a href="../../?bcode=mat51&std=110_81" target="_blank">[예제 보기]</a></li>
+				<li><strong>gameData.js</strong>에 모든 내용 구성하는 경우 : <a href="../../?bcode=mat51&std=211_81" target="_blank">[예제 보기]</a></li>
+			</ul>
+		</div>
+
+		<hr class="h-line" />
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #1 -->
+	<section class="sec">
+		<h1 class="top-title">HTML에 내용을 구성하는 경우</h1>
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- html -->
+				<div class="con_contents">
+					<!-- 시작 페이지 -->
+					<div id="intro" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+
+						<!-- level 선택 버튼: 게임으로 이동 -->
+						<ul>
+							<li><button data-button="">쉬움</button></li>
+							<li><button data-button="">보통</button></li>
+							<li><button data-button="">어려움</button></li>
+						</ul>
+					</div>
+
+					<!-- 본문 페이지 -->
+					<div id="game" class="gameLayer">				
+						<div class="bg">
+							<!-- 배경 container (.mp4 등) -->
+							<div class="area"></div>
+
+							<!-- level 선택 탭: 게임으로 이동 -->
+							<ul>
+								<li><button data-button="">쉬움</button></li>
+								<li><button data-button="">보통</button></li>
+								<li><button data-button="">어려움</button></li>
+							</ul>
+
+							<!-- quiz 내용 구성-->
+							<div class="jsmun">
+								<!-- ★ 이 부분에 필요한 퀴즈를 구성합니다! ★ -->
+								<div class="content">
+									<!-- 난도: 쉬움 -->
+									<ul class="levelLayer easy">
+										<!-- 문제 1: 객관식 예 -->
+										<li class="quizLayer q1">
+											<!-- 제목 -->
+											<h1><span class="num">1</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<!-- 문제 텍스트 -->
+											<div class="q">계산 순서가 바른 것은 어느 것일까요?</div>
+											<!-- ★ 정답 설명: 문제 풀 때 공개 -->
+											<div class="ex" style="position: absolute; left: 50px; top: 525px;">(<span class="spacer"></span>)가 있는 식은 (<span class="spacer"></span>) 안을 먼저 계산합니다.</div>
+											<!-- ★ 퀴즈: 객관식 (data-quiz-checkbox) -->
+											<ul data-quiz-checkbox="answer: 1;">
+												<li>37 - 16 + 6</li>
+												<li>37 - (16 + 6)</li>
+											</ul>
+										</li>
+		
+										<!-- 문제 2: 주관식 예 -->
+										<li class="quizLayer q2">
+											<!-- 제목 -->
+											<h1><span class="num">2</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<!-- 문제 텍스트 -->
+											<div class="q">계산해 보세요.</div>
+											<!-- 기타 구성요소 -->
+											<div>28×4÷7</div>
+											<!-- ★ 정답 설명: 문제 풀 때 공개 -->
+											<div class="ex" style="position: absolute; left: 15px; top: 525px;">곱셈과 나눗셈이 섞여 있는 식은 앞에서부터 차례로 계산합니다.</div>
+											<!-- ★ 퀴즈: 주관식 (data-quiz-input) -->
+											<div data-quiz-input="answer: 16;">
+												<input type="text" />
+											</div>
+										</li>
+		
+										<!-- 문제 3 -->
+										<li class="quizLayer q3">
+											<h1><span class="num">3</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<div class="q">계산해 보세요.</div>
+											<div>18+6×4-3</div>
+											<div class="ex" style="position: absolute; left: -15px; top: 525px;">덧셈, 뺄셈, 곱셈이 섞여 있는 식은 앞에서부터 차례로 계산합니다.</div>
+											<div data-quiz-input="answer: 39;">
+												<input type="text" />
+											</div>
+										</li>
+
+									</ul>
+
+									<!-- 난도: 보통 -->
+									<ul class="levelLayer normal">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+									<!-- 난도: 어려움 -->
+									<ul class="levelLayer hard">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<!-- 종료 페이지 -->
+					<div id="ending" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+						<div class="btn_area">
+							<button class="reGame" data-button="">다시 하기</button>
+							<button class="nextGame"  data-button="">다음 단계</button>
+						</div>
+					</div>
+				</div>
+				
+				<!-- script -->
+				<script>
+					// data: gameData_v2.js
+					var gameData =[
+						null,	// 단원 넘버링을 직관적으로 구성하기 위해 일부러 null 추가
+						[// 1단원
+							[// 시작, 종료 페이지
+								{
+									intro:"mat51_1_intro.mp4",
+									ending:["mat51_1_ending_e.mp4","mat51_1_ending_n.mp4","mat51_1_ending_h.mp4"]
+								}
+							],
+							[// 쉬움
+								{
+									time:{
+										mp4:"mat51_1_main_e1.mp4",
+										start:['00:00:00.000','00:00:03.143','00:00:06.221','00:00:09.324','00:00:14.926','00:00:20.610','00:00:28.223','00:00:34.733','00:00:39.760'],
+										end:  ['00:00:03.000','00:00:06.058','00:00:08.908','00:00:14.445','00:00:20.548','00:00:27.222','00:00:33.511','00:00:38.982','00:00:45.257']
+									}
+								},
+								{
+									time:{
+										mp4:"mat51_1_main_e1.mp4",
+										start:['00:00:00.000','00:00:03.143','00:00:06.221','00:00:09.324','00:00:14.926','00:00:20.610','00:00:28.223','00:00:34.733','00:00:39.760'],
+										end:  ['00:00:03.000','00:00:06.058','00:00:08.908','00:00:14.445','00:00:20.548','00:00:27.222','00:00:33.511','00:00:38.982','00:00:45.257']
+									}
+								},
+								{
+									time:{
+										mp4:"mat51_1_main_e1.mp4",
+										start:['00:00:00.000','00:00:03.143','00:00:06.221','00:00:09.324','00:00:14.926','00:00:20.610','00:00:28.223','00:00:34.733','00:00:39.760'],
+										end:  ['00:00:03.000','00:00:06.058','00:00:08.908','00:00:14.445','00:00:20.548','00:00:27.222','00:00:33.511','00:00:38.982','00:00:45.257']
+									}
+								}
+							],
+							[// 보통: 생략
+							],
+							[// 어려움: 생략
+							]
+						],
+
+						[// n단원: 생략
+						]
+					];
+
+					// script: import "game_v2.js"
+					FrameWork.regist(function () {
+						return {
+							importJS: ['comm/js/gameData_v2.js','comm/js/game_v2.js'],
+							beforeStart: function () { },
+							start: function () {
+								game.init($(".con_contents"), gameData[Std.Lno]);
+							},
+							update: function (e) { },
+							destroy: function () { }
+						}
+					});
+				</script>
+
+				<!-- css: game.css -->
+				<!-- 프로젝트에 맞추어 구성 -->
+				<style>
+					.con_contents.on .jsmun >.img .qCheck >li.img_click{ border: 0; background: none; }
+					.con_contents.on .jsmun >.img .qCheck >li.img_click.active{ border:0; background: none; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active.img_click>div:before{ position:absolute; left:calc(50% - 39px); top: calc(50% - 28px); content: ""; width: 79px; height: 56px; background: url(../../comm/img/check.png) 0 0 no-repeat; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active{ border: 4px solid #0088cc; background: #00aaff; color:#fff; }
+					.con_contents.on .jsmun >.img .qCheck >li.active.a{ border: 0; background: none; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active>div.a:before{ display: none; }
+					.con_contents.on .jsmun >.img .qCheck >li.active>div.a{ opacity: 1; }
+				</style>
+				
+			</pre>
+
+			<h4>개요</h4>
+			페이지 구성은 <strong>HTML</strong>에 작성하고, <strong>Data</strong>에는 배경 관련 내용만 구성합니다. 퀴즈 요소는 별도 준비한 <strong>FrameWork</strong>를 이용합니다. 자세한 내용은 아래 설명합니다.<br/>
+			
+		</div>
+		<br />
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #2 -->
+	<section class="sec">
+		<h1 class="top-title">gameData.js에 모든 내용을 구성하는 경우</h1>
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- html -->
+				<div class="con_contents">
+					<!-- 시작 페이지 -->
+					<div id="intro" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+
+						<!-- level 선택 버튼: 게임으로 이동 -->
+						<ul>
+							<li><button data-button="">쉬움</button></li>
+							<li><button data-button="">보통</button></li>
+							<li><button data-button="">어려움</button></li>
+						</ul>
+					</div>
+
+					<!-- 본문 페이지 -->
+					<div id="game" class="gameLayer">				
+						<div class="bg">
+							<!-- 배경 container (.mp4 등) -->
+							<div class="area"></div>
+
+							<!-- level 선택 탭: 게임으로 이동 -->
+							<ul>
+								<li><button data-button="">쉬움</button></li>
+								<li><button data-button="">보통</button></li>
+								<li><button data-button="">어려움</button></li>
+							</ul>
+
+							<!-- quiz 내용 구성-->
+							<div class="jsmun">
+								<!-- ★ 이 부분에 자동으로 퀴즈가 구성됩니다! ★ -->
+								<!-- ★ 제목 -->
+								<h1>1. 계산해 보세요.</h1>
+								<!-- ★ 퀴즈 컨텐츠 -->
+								<div class="img"></div>
+							</div>
+						</div>
+					</div>
+
+					<!-- 종료 페이지 -->
+					<div id="ending" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+						<div class="btn_area">
+							<button class="reGame" data-button="">다시 하기</button>
+							<button class="nextGame"  data-button="">다음 단계</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- script -->
+				<script>
+					// data: gameData_v2.js
+					var gameData =[
+						null,	// 단원 넘버링을 직관적으로 구성하기 위해 일부러 null 추가
+						[// 1단원: 생략
+						],
+						[// 2단원
+							[// 시작, 종료 페이지
+								{
+									intro:"mat51_2_intro.mp4",
+									ending:[
+										"mat51_2_ending_e.mp4",
+										"mat51_2_ending_n.mp4",
+										"mat51_2_ending_h.mp4"
+									]
+								}
+							],
+							[// 쉬움: 생략
+							],
+							[// 보통
+								{
+									type:"qCheck",
+									title:"물음에 답해 보세요.",
+									jsmun: {
+										img : ["mat51_2_q_n1.jpg"]
+									},
+									list:{
+										pos:[[115, 190], [600, 190]],
+										w:[[70, 70], [70, 70]],
+										class:"btn-circle__big",
+										txt:['ㄱ', 'ㄴ']
+									},
+									ans:{
+										answer:[2],
+										btnPos:[940, 520]
+									},
+									ex: {
+										pos: [[395, 330]],
+										txt: [`18＝9×2<br/>30÷12＝2…6`]
+									},
+									time:{
+										mp4:"mat51_2_main_n1.mp4",
+										start:['00:00:00.000','00:00:03.016','00:00:06.357','00:00:09.000','00:00:15.000','00:00:21.500','00:00:27.752','00:00:30.133','00:00:32.482'],
+										end:  ['00:00:02.800','00:00:05.550','00:00:08.800','00:00:14.800','00:00:21.000','00:00:27.234','00:00:29.935','00:00:32.339','00:00:34.484']
+									}
+								},
+								{
+									type:"input",
+									title: '물음에 알맞은 수를 구해 보세요.',
+									jsmun: {
+										img : ["mat51_2_q_n2.jpg"]
+									},
+									list: null,
+									ans:{
+										pos:[[458, 320]],
+										w:[[120, 100]],
+										answer:[12],
+										btnPos:[725, 520]
+									},
+									ex:{
+										pos:[[125, 475]],
+										txt:[`최대공약수는 두 수의 공약수 중 가장 큰 수입니다.`]
+									},
+									time:{
+										mp4:"mat51_2_main_n1.mp4",
+										start:['00:00:00.000','00:00:03.016','00:00:06.357','00:00:09.000','00:00:15.000','00:00:21.500','00:00:27.752','00:00:30.133','00:00:32.482'],
+										end:  ['00:00:02.800','00:00:05.550','00:00:08.800','00:00:14.800','00:00:21.000','00:00:27.234','00:00:29.935','00:00:32.339','00:00:34.484']
+									}
+								},
+								{
+									type:"input",
+									title: '물음에 알맞은 수를 구해 보세요.',
+									jsmun: {
+										img : ["mat51_2_q_n3.jpg"]
+									},
+									list: null,
+									ans:{
+										pos:[[455, 422]],
+										w:[[120, 100]],
+										answer:[10],
+										btnPos:[725, 620]
+									},
+									ex: null,
+									time:{
+										mp4:"mat51_2_main_n1.mp4",
+										start:['00:00:00.000','00:00:03.016','00:00:06.357','00:00:09.000','00:00:15.000','00:00:21.500','00:00:29.018','00:00:31.649','00:00:34.286'],
+										end:  ['00:00:02.800','00:00:05.550','00:00:08.800','00:00:14.800','00:00:21.000','00:00:27.234','00:00:61.475','00:00:34.048','00:00:36.635']
+									}
+								}
+							],
+							[// 어려움: 생략
+							]
+						],
+
+						[// n단원: 생략
+						]
+					];
+
+					// script: import "game_v2.js"
+					FrameWork.regist(function () {
+						return {
+							importJS: ['comm/js/gameData_v2.js','comm/js/game_v2.js'],
+							beforeStart: function () { },
+							start: function () {
+								game.init($(".con_contents"), gameData[Std.Lno]);
+							},
+							update: function (e) { },
+							destroy: function () { }
+						}
+					});
+				</script>
+
+				<!-- css: game.css -->
+				<!-- 프로젝트에 맞추어 구성 -->
+				<style>
+					.con_contents.on .jsmun >.img .qCheck >li.img_click{ border: 0; background: none; }
+					.con_contents.on .jsmun >.img .qCheck >li.img_click.active{ border:0; background: none; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active.img_click>div:before{ position:absolute; left:calc(50% - 39px); top: calc(50% - 28px); content: ""; width: 79px; height: 56px; background: url(../../comm/img/check.png) 0 0 no-repeat; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active{ border: 4px solid #0088cc; background: #00aaff; color:#fff; }
+					.con_contents.on .jsmun >.img .qCheck >li.active.a{ border: 0; background: none; }
+
+					.con_contents.on .jsmun >.img .qCheck >li.active>div.a:before{ display: none; }
+					.con_contents.on .jsmun >.img .qCheck >li.active>div.a{ opacity: 1; }
+				</style>
+				
+			</pre>
+
+			<h4>개요</h4>
+			<strong>HTML</strong>에 기본적인 요소만 배치하고, <strong>Data</strong>에 퀴즈 구성에 필요한 내용을 구성합니다.<br/>
+
+			<h4>데이터 구성: 객관식 (data-quiz-checkbox)</h4>
+			<ul>
+				<li><strong>type: String</strong> : <strong>"qCheck"</strong></li>
+				<li><strong>title: String</strong> : <strong>".jsmun > h1"</strong>에 적용할 상단 제목입니다. 번호는 자동 생성됩니다.</li>
+				<li><strong>jsmun: Object</strong>: 페이지 구성에 적용할 내용
+					<ul>
+						<li><strong>img: Array</strong> : 배경 이미지로 적용할 파일명. 경로는 지정한 경로내에 배치합니다. Array지만, 1개만 사용합니다. (예: ["mat51_2_q_n1.jpg"] )</li>
+					</ul>
+				</li>
+				<li><strong>list: Object</strong> : 선택 항목 구성
+					<ul>
+						<li><strong>pos : [[x, y]]</strong> : 선택 항목의 위치값을 순서대로 배치합니다. 2중 배열을 사용하며, 각 항목별 값은 <strong>[x, y]</strong>로 구성합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[115, 190], [600, 190]])</li>
+						<li><strong>w : [[width, height]]</strong> : 선택 항목의 크기값을 순서대로 배치합니다. 2중 배열을 사용하며, 각 항목별 값은 <strong>[width, height]</strong>로 구성합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[70, 70], [70, 70]])</li>
+						<li><strong>class : String</strong> : 별도로 추가하려는 <strong>클래스명</strong>. 단순히 <strong>'$().addClass()'</strong>로 반영합니다. (예: "btn-circle__big")</li>
+						<li><strong>txt : [String, String]</strong> : 각 선택 항목에 추가할 <strong>텍스트</strong> 또는 <strong>HTML 코드</strong>. <strong>'$().append()'</strong>로 추가합니다.</li>
+					</ul>
+				</li>
+				<li><strong>ans: Object</strong> : 정답 관련 내용
+					<ul>
+						<li><strong>answer : Array</strong> : 정답. 정답 갯수만큼 해당 선택 항목의 일련번호를 나열합니다. 첫번째 항목은 1입니다. (예: [2])</li>
+						<li><strong>btnPos : [x, y]</strong> : <strong>'정답/다음'</strong> 버튼 위치. 단일 배열이며, [x, y]로 구성합니다. 각 값은 <strong>'px'</strong>입니다. (예: [940, 520])</li>
+					</ul>
+				</li>
+				<li><strong>ex: Object</strong> : 정답 설명 관련 내용
+					<ul>
+						<li><strong>txt: Array</strong> : 정답 설명 내용입니다. <strong>HTML</strong>도 가능합니다. 배열이지만 1개만 배치합니다. (예: ["18＝9×2&lt;br/&gt;30÷12＝2…6"]) </li>
+						<li><strong>pos : [[x, y]]</strong> : 정답 설명의 위치값. 2중 배열을 사용하며, 각 항목별 값은 <strong>[x, y]</strong>로 구성합니다. 2중 배열이지만 1개만 사용합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[395, 330]])</li>
+					</ul>
+				</li>
+				<li><strong>time: Object</strong> : 배경에 사용할 <strong>'videoControl'</strong> 요소를 설정합니다. 보통 같은 레벨에서는 같은 값이 반복되게 됩니다.
+					<ul>
+						<li><strong>mp4: String</strong> : .mp4 영상 파일명. 경로는 지정한 경로 내에 배치합니다. (예: "mat51_2_main_n1.mp4") </li>
+						<li><strong>start: Array</strong> : 필요에 따라 재생을 시작할 시간값의 배열. 형식은 <strong>'mm:ss:00.000'</strong> 입니다. 프로그램에서 사용합니다. 순서는 크게 <strong>대기</strong>, <strong>맞힘</strong>, <strong>틀림</strong>으로 나누고, 각 상태별로 문제수 만큼 작성합니다.<br/>
+						(예: [대기 1번, 대기 2번, 대기 3번, 맞힘 1번, 맞힘 2번, 맞힘 3번, 틀림 1번, 틀림 2번, 틀림 3번])</li>
+						<li><strong>end: Array</strong> : 진행중인 재생을 멈출 시간값의 배열. <strong>'videoControl'</strong>에 <strong>'section'</strong> OPTION으로 적용하고, 발생한 <strong>'section'</strong> 이벤트를 읽습니다. 형식이나 순서는 <strong>'start'</strong> 항목과 같습니다. </li>
+					</ul>
+				</li>
+			</ul>
+
+			<h4>데이터 구성: 주관식 (data-quiz-input)</h4>
+			<ul>
+				<li><strong>type: String</strong> : <strong>"input"</strong></li>
+				<li><strong>title: String</strong> : <strong>".jsmun > h1"</strong>에 적용할 상단 제목입니다. 번호는 자동 생성됩니다.</li>
+				<li><strong>jsmun: Object</strong>: 페이지 구성에 적용할 내용
+					<ul>
+						<li><strong>img: Array</strong> : 배경 이미지로 적용할 파일명. 경로는 지정한 경로내에 배치합니다. Array지만, 1개만 사용합니다. (예: ["mat51_2_q_n2.jpg"] )</li>
+					</ul>
+				</li>
+				<li><strong>ans: Object</strong> : 정답 관련 내용
+					<ul>
+						<li><strong>answer : Array</strong> : 정답. 정답 갯수만큼 해당 선택 항목의 일련번호를 나열합니다. 첫번째 항목은 1입니다. (예: [12])</li>
+						<li><strong>pos : [[x, y]]</strong> : <strong>입력칸 (&lt;input type="text"/&gt;)</strong>의 위치값. 2중 배열을 사용하며, 각 항목별 값은 <strong>[x, y]</strong>로 구성합니다. 입력칸 갯수만큼 나열합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[458, 320]])</li>
+						<li><strong>w : [[width, height]]</strong> : 입력칸의 크기값. 2중 배열을 사용하며, 각 항목별 값은 <strong>[width, height]</strong>로 구성합니다. 입력칸 갯수만큼 나열합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[120, 100]])</li>
+						<li><strong>btnPos : [x, y]</strong> : <strong>'정답/다음'</strong> 버튼 위치. 단일 배열이며, [x, y]로 구성합니다. 각 값은 <strong>'px'</strong>입니다. (예: [725, 520])</li>
+					</ul>
+				</li>
+				<li><strong>ex: Object</strong> : 정답 설명 관련 내용
+					<ul>
+						<li><strong>txt: Array</strong> : 정답 설명 내용입니다. <strong>HTML</strong>도 가능합니다. 배열이지만 1개만 배치합니다. (예: ["최대공약수는 두 수의 공약수 중 가장 큰 수입니다."]) </li>
+						<li><strong>pos : [[x, y]]</strong> : 정답 설명의 위치값. 2중 배열을 사용하며, 각 항목별 값은 <strong>[x, y]</strong>로 구성합니다. 2중 배열이지만 1개만 사용합니다. 각 값은 <strong>'px'</strong>입니다. (예: [[125, 475]])</li>
+					</ul>
+				</li>
+				<li><strong>time: Object</strong> : 배경에 사용할 <strong>'videoControl'</strong> 요소를 설정합니다. 보통 같은 레벨에서는 같은 값이 반복되게 됩니다.
+					<ul>
+						<li><strong>mp4: String</strong> : .mp4 영상 파일명. 경로는 지정한 경로 내에 배치합니다. (예: "mat51_2_main_n1.mp4") </li>
+						<li><strong>start: Array</strong> : 필요에 따라 재생을 시작할 시간값의 배열. 형식은 <strong>'mm:ss:00.000'</strong> 입니다. 프로그램에서 사용합니다. 순서는 크게 <strong>대기</strong>, <strong>맞힘</strong>, <strong>틀림</strong>으로 나누고, 각 상태별로 문제수 만큼 작성합니다.<br/>
+						(예: [대기 1번, 대기 2번, 대기 3번, 맞힘 1번, 맞힘 2번, 맞힘 3번, 틀림 1번, 틀림 2번, 틀림 3번])</li>
+						<li><strong>end: Array</strong> : 진행중인 재생을 멈출 시간값의 배열. <strong>'videoControl'</strong>에 <strong>'section'</strong> OPTION으로 적용하고, 발생한 <strong>'section'</strong> 이벤트를 읽습니다. 형식이나 순서는 <strong>'start'</strong> 항목과 같습니다. </li>
+					</ul>
+				</li>
+			</ul>
+			
+		</div>
+		<br />
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #3 -->
+	<section class="sec">
+		<h1 class="top-title">sequence 적용</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- html -->
+				<div class="con_contents">
+					<!-- 시작 페이지 -->
+					<div id="intro" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+
+						<!-- level 선택 버튼: 게임으로 이동 -->
+						<ul>
+							<li><button data-button="">쉬움</button></li>
+							<li><button data-button="">보통</button></li>
+							<li><button data-button="">어려움</button></li>
+						</ul>
+					</div>
+
+					<!-- 본문 페이지 -->
+					<div id="game" class="gameLayer">				
+						<div class="bg">
+							<!-- 배경 container (.mp4 등) -->
+							<div class="area"></div>
+
+							<!-- level 선택 탭: 게임으로 이동 -->
+							<ul>
+								<li><button data-button="">쉬움</button></li>
+								<li><button data-button="">보통</button></li>
+								<li><button data-button="">어려움</button></li>
+							</ul>
+
+							<!-- quiz 내용 구성-->
+							<div class="jsmun">
+								<!-- ★ 이 부분에 필요한 퀴즈를 구성합니다! ★ -->
+								<div class="content">
+									<!-- 난도: 쉬움 -->
+									<ul class="levelLayer easy">
+										<!-- 문제 1: 객관식 예 -->
+										<li class="quizLayer q1">
+											<!-- 제목 -->
+											<h1><span class="num">1</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<!-- 문제 텍스트 -->
+											<div class="q">계산 순서가 바른 것은 어느 것일까요?</div>
+											<!-- ★ 정답 설명: 문제 풀 때 공개 -->
+											<div class="ex" style="position: absolute; left: 50px; top: 525px;">(<span class="spacer"></span>)가 있는 식은 (<span class="spacer"></span>) 안을 먼저 계산합니다.</div>
+											<!-- ★ 퀴즈: 객관식 (data-quiz-checkbox) -->
+											<ul data-quiz-checkbox="answer: 1;">
+												<li>37 - 16 + 6</li>
+												<li>37 - (16 + 6)</li>
+											</ul>
+
+											<!-- ★ 이 부분에 시퀀스 애니메이션을 구성합니다! ★ -->
+											<div class="ani">
+												<div class="sequence q" data-p5play="source: './comm/game/sequence/smile_normal'; name: '피드백애니_노멀'; totalFrames: 8; fps: 30; loop: true; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence o" data-p5play="source: './comm/game/sequence/smile_good'; name: '피드백애니_기쁨'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence x" data-p5play="source: './comm/game/sequence/smile_bad'; name: '피드백애니_슬픔'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+											</div>
+										</li>
+		
+										<!-- 문제 2: 주관식 예 -->
+										<li class="quizLayer q2">
+											<!-- 제목 -->
+											<h1><span class="num">2</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<!-- 문제 텍스트 -->
+											<div class="q">계산해 보세요.</div>
+											<!-- 기타 구성요소 -->
+											<div>28×4÷7</div>
+											<!-- ★ 정답 설명: 문제 풀 때 공개 -->
+											<div class="ex" style="position: absolute; left: 15px; top: 525px;">곱셈과 나눗셈이 섞여 있는 식은 앞에서부터 차례로 계산합니다.</div>
+											<!-- ★ 퀴즈: 주관식 (data-quiz-input) -->
+											<div data-quiz-input="answer: 16;">
+												<input type="text" />
+											</div>
+
+											<!-- ★ 이 부분에 시퀀스 애니메이션을 구성합니다! ★ -->
+											<div class="ani">
+												<div class="sequence q" data-p5play="source: './comm/game/sequence/smile_normal'; name: '피드백애니_노멀'; totalFrames: 8; fps: 30; loop: true; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence o" data-p5play="source: './comm/game/sequence/smile_good'; name: '피드백애니_기쁨'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence x" data-p5play="source: './comm/game/sequence/smile_bad'; name: '피드백애니_슬픔'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+											</div>
+										</li>
+		
+										<!-- 문제 3 -->
+										<li class="quizLayer q3">
+											<h1><span class="num">3</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<div class="q">계산해 보세요.</div>
+											<div>18+6×4-3</div>
+											<div class="ex" style="position: absolute; left: -15px; top: 525px;">덧셈, 뺄셈, 곱셈이 섞여 있는 식은 앞에서부터 차례로 계산합니다.</div>
+											<div data-quiz-input="answer: 39;">
+												<input type="text" />
+											</div>
+
+											<!-- ★ 이 부분에 시퀀스 애니메이션을 구성합니다! ★ -->
+											<div class="ani">
+												<div class="sequence q" data-p5play="source: './comm/game/sequence/smile_normal'; name: '피드백애니_노멀'; totalFrames: 8; fps: 30; loop: true; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence o" data-p5play="source: './comm/game/sequence/smile_good'; name: '피드백애니_기쁨'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+												<div class="sequence x" data-p5play="source: './comm/game/sequence/smile_bad'; name: '피드백애니_슬픔'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+											</div>
+										</li>
+
+									</ul>
+
+									<!-- 난도: 보통 -->
+									<ul class="levelLayer normal">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+									<!-- 난도: 어려움 -->
+									<ul class="levelLayer hard">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<!-- 종료 페이지 -->
+					<div id="ending" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+						<div class="btn_area">
+							<button class="reGame" data-button="">다시 하기</button>
+							<button class="nextGame"  data-button="">다음 단계</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- script -->
+				<script>
+					// data: gameData_v2.js
+					var gameData =[
+						null,	// 단원 넘버링을 직관적으로 구성하기 위해 일부러 null 추가
+						[// 1단원
+							[// 시작, 종료 페이지
+								{
+									intro:"mat51_1_intro.mp4",
+									ending:["mat51_1_ending_e.mp4","mat51_1_ending_n.mp4","mat51_1_ending_h.mp4"]
+								}
+							]
+							// 퀴즈 데이터 필요없음
+						],
+
+						[// n단원: 생략
+						]
+					];
+
+					// script: import "game_v2.js"
+					FrameWork.regist(function () {
+						return {
+							importJS: ['comm/js/gameData_v2.js','comm/js/game_v2.js'],
+							beforeStart: function () { },
+							start: function () {
+								game.init($(".con_contents"), gameData[Std.Lno]);
+							},
+							update: function (e) { },
+							destroy: function () { }
+						}
+					});
+				</script>
+
+				<!-- css: game.css 생략 -->
+			</pre>
+
+			<pre class="brush:html">
+				<!-- 같은 sequence 애니메이션을 사용하는 경우 -->
+				<!-- html -->
+				<div class="con_contents">
+					<!-- 시작 페이지 -->
+					<div id="intro" class="gameLayer">
+						<!-- do something... -->
+					</div>
+
+					<!-- 본문 페이지 -->
+					<div id="game" class="gameLayer">				
+						<div class="bg">
+							<!-- 배경 container (.mp4 등) -->
+							<div class="area"></div>
+
+							<!-- level 선택 탭: 게임으로 이동 -->
+							<ul>
+								<li><button data-button="">쉬움</button></li>
+								<li><button data-button="">보통</button></li>
+								<li><button data-button="">어려움</button></li>
+							</ul>
+
+							<!-- quiz 내용 구성-->
+							<div class="jsmun">
+								<!-- ★ 이 부분에 필요한 퀴즈를 구성합니다! ★ -->
+								<div class="content">
+									<!-- 난도: 쉬움 -->
+									<ul class="levelLayer easy">
+										<!-- 문제 1: 객관식 예 -->
+										<li class="quizLayer q1">
+											<!-- 제목 -->
+											<h1><span class="num">1</span> 물음에 알맞은 수를 구해 보세요.</h1>
+											<!-- 문제 텍스트 -->
+											<div class="q">계산 순서가 바른 것은 어느 것일까요?</div>
+											<!-- ★ 정답 설명: 문제 풀 때 공개 -->
+											<div class="ex" style="position: absolute; left: 50px; top: 525px;">(<span class="spacer"></span>)가 있는 식은 (<span class="spacer"></span>) 안을 먼저 계산합니다.</div>
+											<!-- ★ 퀴즈: 객관식 (data-quiz-checkbox) -->
+											<ul data-quiz-checkbox="answer: 1;">
+												<li>37 - 16 + 6</li>
+												<li>37 - (16 + 6)</li>
+											</ul>
+										</li>
+		
+										<!-- 문제 2: 주관식 예 -->
+										<li class="quizLayer q2">
+											<!-- do something... -->
+										</li>
+		
+										<!-- 문제 3 -->
+										<li class="quizLayer q3">
+											<!-- do something... -->
+										</li>
+
+									</ul>
+
+									<!-- 난도: 보통 -->
+									<ul class="levelLayer normal">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+									<!-- 난도: 어려움 -->
+									<ul class="levelLayer hard">
+										<!-- 구성 생략 : 3문제 구성 -->
+									</ul>
+
+									<!-- ★ 이 부분에 시퀀스 애니메이션을 구성합니다! ★ -->
+									<div class="ani">
+										<div class="sequence q" data-p5play="source: './comm/game/sequence/smile_normal'; name: '피드백애니_노멀'; totalFrames: 8; fps: 30; loop: true; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+										<div class="sequence o" data-p5play="source: './comm/game/sequence/smile_good'; name: '피드백애니_기쁨'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+										<div class="sequence x" data-p5play="source: './comm/game/sequence/smile_bad'; name: '피드백애니_슬픔'; totalFrames: 8; fps: 30; loop: false; autoPlay: false; fileName: 'png'; padNum: 4;"></div>
+									</div>
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<!-- 종료 페이지 -->
+					<div id="ending" class="gameLayer">
+						<!-- 배경 container (.mp4 등) -->
+						<div class="area"></div>
+						<div class="btn_area">
+							<button class="reGame" data-button="">다시 하기</button>
+							<button class="nextGame"  data-button="">다음 단계</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- 이하 script, css 생략 -->
+			</pre>
+
+			<h4>개요</h4>
+			<ul>
+				<li>퀴즈 애니메이션을 sequence (<strong>data-p5play</strong> 또는 <strong>data-sequence</strong>)로 구성할 수 있습니다. sequence는 html에 직접 구현합니다.</li>
+				<li>sequence 애니메이션은 퀴즈를 구현한 <strong>.quizLayer</strong> 개체에 <strong>.ani</strong> 개체를 생성하고 그 안에 구성합니다.</li>
+				<li><strong>'sequence'</strong>에 대한 자세한 설명은 '<strong><a href="guide.html" target="guide">guide.html</a></strong>'의 <strong>'시퀀스'</strong> 항목을 참고하십시오.</li>
+				<li>만약 sequence 애니메이션을 레벨, 문제 순서에 상관없이 공통으로 사용한다면, <strong>.content</strong> 아래 <strong>.ani</strong> 개체를 추가하고 그 아래 한 번만 구성해도 됩니다. 이 때, <strong>.quizLayer</strong> 개체에는 구성하지 않습니다.</li>
+			</ul>
+
+			<h4>CLASS</h4>
+			<ul>
+				<li><strong>.q</strong> : 퀴즈를 푸는 동안 재생할 기본 애니메이션 (중복 가능)</li>
+				<li><strong>.o</strong> : 퀴즈를 맞추었을 때 재생할 애니메이션 (중복 가능)</li>
+				<li><strong>.x</strong> : 퀴즈를 틀렸을 때 재생할 애니메이션 (중복 가능)</li>
+			</ul>
+			<br/>
+
+		</div>
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #4 -->
+	<section class="sec">
+		<h1 class="top-title">game 제어</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- script: import "game_v2.js" -->
+				<script>
+					FrameWork.regist(function () {
+						return {
+							importJS: ['comm/js/gameData_v2.js','comm/js/game_v2.js'],
+							beforeStart: function () { },
+							start: function () {
+								game.init($(".con_contents"), gameData[Std.Lno]);
+	
+								// event handler로 기능 추가. 필요한 경우, 필요한 것 만 수정해서 사용
+								// mode 변경: intro, game, end
+								$(".con_contents").on("mode", function(e, _mode) {
+										console.log("[change mode]", _mode);
+								});
+	
+								// quiz 변경: 0부터 시작
+								$(".con_contents").on("quiz", function(e, _quiz) {
+										console.log("[change quiz] 퀴즈 번호 =", _quiz);
+								});
+	
+								// 문제 선택: 1부터 시작
+								$(".con_contents").on("select", function(e, _id) {
+										console.log("[quiz select] button id =", _id);
+								});
+	
+								// 문제풀이 결과
+								$(".con_contents").on("o", function(e, _quiz) {
+										console.log("[quiz answer]", quizUtil.getAnswer(game.thisQuiz()));
+										console.log("[quiz o] 퀴즈 번호 =", _quiz);
+								});
+								$(".con_contents").on("x", function(e, _quiz) {
+										console.log("[quiz answer]", quizUtil.getAnswer(game.thisQuiz()));
+										console.log("[quiz x] 퀴즈 번호 =", _quiz);
+								});
+	
+								// videoControl: videoControl에서 제공하는 event
+								$(".con_contents").on("section", function(e, _id) {
+										console.log("[video section] mode =", game.mode(), ", section 순번 =", _id);
+								});
+								$(".con_contents").on("finish", function(e) {
+										console.log("[video finish] mode =", game.mode());
+								});
+							},
+							update: function (e) { },
+							destroy: function () { }
+						}
+					});
+				</script>
+			</pre>
+
+			<h4>개요</h4>
+			<strong>"game"</strong>을 제어합니다. <strong>"game"</strong>은 한 페이지에 한 개만 지원합니다.
+
+			<h4>METHOD</h4>
+			<ul>
+				<li><strong>game.init(_$m:jQuery, data:object)</strong> : 게임 개체 생성
+					<ul>
+						<li><strong>parameter 1:jQuery</strong> : 게임 구성 개체</li>
+						<li><strong>parameter 2:Object</strong> : 게임 데이터. 한 개 단원 규모의 배열로, 내부에 시작(intro), 마무리(ending), 난도별 데이터 모음으로 구성합니다.</li>
+					</ul>
+				</li>
+				<li><strong>game.reset()</strong> : 초기화</li>
+				<li><strong>game.mode():String</strong> : 현재 모드를 반환합니다. 값은 <strong>'intro', 'game', 'end', 'unknown'</strong> 입니다. </li>
+				<li><strong>game.level():int</strong> : <strong>'game'</strong> 모드에서 현재 퀴즈의 난도를 반환합니다. 값은 0부터 시작합니다. </li>
+				<li><strong>game.quizCount():int</strong> : <strong>'game'</strong> 모드에서 현재 퀴즈의 난도에서 순번을 반환합니다. 값은 0부터 시작합니다. 즉, 1번 문제는 '0'을 반환합니다. </li>
+				<li><strong>game.thisQuiz():jQuery</strong> : <strong>'game'</strong> 모드에서 현재 퀴즈에 해당하는 페이지를 반환합니다.
+					<ul>
+						<li>임의로 <strong>&lt;div class='jsmun'&gt;</strong> 아래 구축한 경우 : 해당 <strong>$('.jsmun li.quizLayer')</strong>를 jQuery로 반환합니다.</li>
+						<li><strong>'gameData.js'</strong> 데이터로 자동 구축하는 경우 : <strong>$('.jsmun > img')</strong>를 jQuery로 반환합니다.</li>
+					</ul>
+				</li>
+			</ul>
+
+			<h4>EVENT</h4>
+			<ul>
+				<li><strong>on("mode", )</strong> : 방금 클릭해서 선택한 (활성화된) 개체의 일련번호를 알려줍니다. 1부터 시작</li>
+				<li><strong>on("overflow")</strong> : 다중 선택인 경우, 제한 갯수보다 더 많이 선택하려 할 때 발생합니다.</li>
+			</ul>
+			<br/>
+
+		</div>
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #5 -->
+	<section class="sec">
+		<h1 class="top-title">객관식 (data-quiz-checkbox)</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- html -->
+				<ul data-quiz-checkbox="answer: 1;">
+					<li>37 - 16 + 6</li>
+					<li>37 - (16 + 6)</li>
+				</ul>
+			</pre>
+
+			<h4>개요</h4>
+			선택지를 주고 사용자의 클릭 또는 터치에 따라 선택과 미선택을 설정합니다. 한마디로 <strong>"checkbox"</strong> 또는 <strong>"radio"</strong> 기능입니다.
+
+			<h4>OPTION</h4>
+			<ul>
+				<li><strong>answer: Array</strong> : 답안을 설정합니다. 1번부터 시작하며, 다중 선택인 경우 Array로 작성하고, 단일 선택인 경우는 Array, 숫자형 모두 가능합니다.</li>
+				<li><strong>limit: int</strong> : 다중 선택인 경우, 선택 제한 갯수. 값이 0 이상이고, 선택 갯수가 설정값을 넘어가면, <strong>'overflow'</strong> 이벤트를 발생하면서 선택을 막습니다. ( default : 0 ) </li>
+				<li><strong>multi: Boolean</strong> : 다중 선택인지 여부. 다중 선택이면 <strong>limit</strong>로 설정한 제한 갯수 이내에서 토글 형식으로 작동하고, 단일 선택인 경우 선택하면 다른 개체는 비활성화 합니다. ( default : false )</li>
+				<li><strong>secret: Boolean</strong> : OPTION를 attribute로 부여하게 되는데, 필요에 따라 코드상에서 감출 필요가 있을 수 있습니다. attribute 값을 지웁니다. ( default : true )</li>
+				<li><strong>checkResult: Boolean</strong> : <strong>.check()</strong> 메소드를 실행할 때, 표시한 답에 정오답을 표시할지 여부. (정답 = .correct, 오답 = .wrong) ( default : true )</li>
+				<li><strong>item: String</strong> : 선택 항목으로 사용할 선택자("input" 제외). 클래스명도 설정할 수 있습니다. ( default : "li" )</li>
+				<li><strong>config: Object</strong> : OPTION 값을 object 형식으로 적용할 때 사용합니다. 프로젝트에 기본적인 설정을 공유하고 싶을 때 사용하면 편리합니다. 반영 순서는 config의 설정을 먼저 반영하고, 그 위에 attribute에 반영한 내용을 최종 반영합니다. 이 때, attribute에 등록하는 특성상 바로 object 형식으로 작성하는 것이 곤란하므로, <strong>"window"</strong>에 등록하고, 변수명을 적으면 됩니다. 단, OPTION에서 값을 줄 때, 이런 경우 첫번째 문자에 "$"를 표시하는 경우가 있으므로, 변수명 첫번째 글자에 "$"는 쓰지 않습니다. ( default : null )</li>
+			</ul>
+
+			<h4>METHOD</h4>
+			<ul>
+				<li><strong>.quizCheckbox("reset")</strong> : 초기화</li>
+				<li><strong>.quizCheckbox("check", (_result:Boolean)=>{})</strong> : 판정. 결과를 callback 함수에 파라미터로 넘겨줍니다. 바로 값을 받고 싶으면 <strong>'quizUtil.check()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizCheckbox("getValue", (_result:*)=>{})</strong> : 사용자의 선택 상황. 결과를 callback 함수에 파라미터로 넘겨줍니다. 다중 선택 상황이면 Array를, 단일 선택이면 숫자값입니다. 단일 선택에서 선택한 값이 없으면 -1을 넘깁니다. 바로 값을 받고 싶으면 <strong>'quizUtil.getValue()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizCheckbox("getAnswer", (_result:*)=>{})</strong> : 답안을 callback 함수에 파라미터로 넘겨줍니다. 바로 값을 받고 싶으면 <strong>'quizUtil.getAnswer()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizCheckbox("showAnswer")</strong> : 정오답을 표시합니다.
+					<ul>
+						<li><strong>.answer</strong> : 정답에 붙이는 클래스</li>
+						<li><strong>.correct</strong> : 맞힌 답에 붙이는 클래스</li>
+						<li><strong>.wrong</strong> : 선택했으나 틀린 답에 붙이는 클래스</li>
+					</ul>
+				</li>
+				<li><strong>.quizCheckbox("setDisable", _isDisable:Boolean)</strong> : 선택 개체를 비활성화할지 설정합니다.</li>
+			</ul>
+
+			<h4>EVENT</h4>
+			<ul>
+				<li><strong>on("active", (_idx:int)=>{})</strong> : 방금 클릭해서 선택한 (활성화된) 개체의 일련번호를 알려줍니다. 1부터 시작</li>
+				<li><strong>on("overflow")</strong> : 다중 선택인 경우, 제한 갯수보다 더 많이 선택하려 할 때 발생합니다.</li>
+			</ul>
+			<br/>
+
+		</div>
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #6 -->
+	<section class="sec">
+		<h1 class="top-title">주관식 (data-quiz-input)</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- html -->
+				<!-- 1. 기본 -->
+				<div data-quiz-input="answer: 16;">
+					<input type="text" />
+				</div>
+
+				<!-- 2. 입력 개체에 별도로 정답을 지정 -->
+				<div data-quiz-input>
+					<input type="text" data-answer="39" />
+				</div>
+
+				<!-- 3. input:text: group -->
+				<div id="input1" data-quiz-input>
+					<input id="i1" type="text" data-group="0" data-answer="사과|바나나|거북이" />
+					<label for="i1"></label>
+					<input id="i2" type="text" data-group="0" />
+					<label for="i2"></label>
+					<input id="i3" type="text" data-group="0" />
+					<label for="i3"></label>
+				</div>
+
+				<!-- 4. textarea -->
+				<div id="input2" data-quiz-input>
+					<div class="inputBox">
+						<textarea id="textara1"></textarea>
+						<label for="textarea1"></label>
+					</div>
+				</div>
+			</pre>
+
+			<h4>개요</h4>
+			<strong>&lt;input type='text' /&gt;</strong>나 <strong>&lt;textarea /&gt;</strong>에 값을 입력받아 퀴즈로 활용하는 기능입니다.
+
+			<h4>OPTION</h4>
+			<ul>
+				<li><strong>answer: Array</strong> : 답안을 설정합니다. 1번부터 시작하며, 다중 선택인 경우 Array로 작성하고, 단일 선택인 경우는 Array, 숫자형 모두 가능합니다.<br/>
+				<strong>참고 :</strong> 이 OPTION을 대신하여 입력 개체에 별도로 <strong>"data-answer"</strong>를 지정할 수 있습니다.
+				</li>
+				<li><strong>limit: int</strong> : 글자 수 또는 입력 줄 수 제한
+					<ul>
+						<li><strong>input:text</strong> : 글자 수 제한. 0이면 제한 없음 ( default: 0 )</li>
+						<li><strong>textarea</strong> : 입력 줄 수 제한. 0이면 제한 없음 ( default: 0 )</li>
+						<li><strong>주의 :</strong> textarea에서 줄 수가 잘 적용되지 않으면 textarea의 height를 조금 더 넓혀보시기 바랍니다. </li>
+					</ul>
+				</li>
+				<li><strong>noscroll: Boolean</strong> : textarea에서 명시한 height 만큼만 텍스트 입력 허용. textarea의 scrollHeight를 이용합니다. true인 경우, limit보다 우선합니다. ( default: false )</li>
+				<li><strong>strict: Boolean</strong> : 'strict: true'면 띄어쓰기, 대소문자 등 까다롭게 정답 비교 ( default: false )
+					<ul>
+						<li><strong>참고 :</strong> 일반적인 비교는 띄어쓰기, 대소문자 등을 무시</li>
+					</ul>
+				</li>
+				<li><strong>compare: int</strong> : 값에 따라 완전히 일치하지 않고 포함만 해도 맞는 것으로 인정 ( default: 0 )
+					<ul>
+						<li><strong>참고 :</strong> 0 = 일치, 1 = 정답에 사용자 답안 포함, 2 = 사용자 답안에 정답 포함</li>
+					</ul>
+				</li>
+				<li><strong>editable: Boolean</strong> : check 버튼 누르고 정답 보여줄 때 수정 가능하게 할지 여부 ( default: true )</li>
+				<li><strong>overwrite: Boolean</strong> : 정답 보여줄 때 사용자 답안을 지우고 입력란에 반영할지 여부. 사용자 답안을 덮어써도 "data('user-value')" 속성을 만들어 값을 저장하므로 채점에 지장없습니다. ( default: true )</li>
+				<li><strong>split: String</strong> : 중복 답안이나 그룹 답안에 사용하는 구분자 ( default: '|' )</li>
+				<li><strong>secret: Boolean</strong> : OPTION를 attribute로 부여하게 되는데, 필요에 따라 코드상에서 감출 필요가 있을 수 있습니다. attribute 값을 지웁니다. ( default : true )</li>
+				<li><strong>checkResult: Boolean</strong> : <strong>.check()</strong> 메소드를 실행할 때, 표시한 답에 정오답을 표시할지 여부. (정답 = .correct, 오답 = .wrong) ( default : true )</li>
+				<li><strong>config: Object</strong> : OPTION 값을 object 형식으로 적용할 때 사용합니다. 프로젝트에 기본적인 설정을 공유하고 싶을 때 사용하면 편리합니다. 반영 순서는 config의 설정을 먼저 반영하고, 그 위에 attribute에 반영한 내용을 최종 반영합니다. 이 때, attribute에 등록하는 특성상 바로 object 형식으로 작성하는 것이 곤란하므로, <strong>"window"</strong>에 등록하고, 변수명을 적으면 됩니다. 단, OPTION에서 값을 줄 때, 이런 경우 첫번째 문자에 "$"를 표시하는 경우가 있으므로, 변수명 첫번째 글자에 "$"는 쓰지 않습니다. ( default : null )</li>
+			</ul>
+
+			<h4>ATTRIBUTE: input:text, textarea</h4>
+			<ul>
+				<li><strong>data-answer</strong> : 정답. OPTION의 <strong>"answer"</strong>를 개별 입력개체에 별도로 지정할 수 있습니다. 이 경우, OPTION에 설정한 값보다 우선합니다. 중복 답안을 허용하거나 그룹 적용할 때는 '|'나 지정한 구분자로 구분<br />
+					<ul>
+						<li>중복 답안: 제시한 여러개 답안 중 맞는 답이 있으면 맞는 것으로 처리</li>
+					</ul>
+				</li>
+				<li><strong>data-group</strong> : 그룹 답안을 적용하는 경우 같은 값으로 묶음<br />
+					<ul>
+						<li>그룹 답안: 그룹으로 묶인 항목들은 답안 순서 상관없이 적용할 수 있음</li>
+						<li>그룹을 지정하는 경우, 답안(data-value)은 첫번째 항목에만 지정 (두번째 항목부터는 지정해도 무시합니다.)</li>
+						<li>data-value를 지정하지 않거나 값을 주지 않으면, '예시 답안'으로 간주하여 정답을 보여줄 때 사용자의 답안을 지우지 않습니다.</li>
+					</ul>
+				</li>
+				<li><strong>data-limit</strong> : input:text에 글자수 제한. OPTION의 limit보다 우선함</li>
+				<li><strong>rows</strong> : textarea에 줄 수 제한. OPTION의 limit보다 우선함</li>
+			</ul>
+
+			<h4>METHOD</h4>
+			<ul>
+				<li><strong>.quizInput("reset")</strong> : 초기화</li>
+				<li><strong>.quizInput("check", (_result:Boolean)=>{})</strong> : 판정. 결과를 callback 함수에 파라미터로 넘겨줍니다. 바로 값을 받고 싶으면 <strong>'quizUtil.check()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizInput("getValue", (_result:*)=>{})</strong> : 사용자의 입력 상황. 결과를 callback 함수에 파라미터로 넘겨줍니다. 바로 값을 받고 싶으면 <strong>'quizUtil.getValue()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizInput("getAnswer", (_result:*)=>{})</strong> : 답안을 callback 함수에 파라미터로 넘겨줍니다. 바로 값을 받고 싶으면 <strong>'quizUtil.getAnswer()'</strong>를 활용하십시오.</li>
+				<li><strong>.quizInput("showAnswer")</strong> : 입력 개체에 정답을 보여줍니다. <strong>".answer"</strong> 클래스를 붙입니다.</li>
+				<li><strong>.quizInput("setDisable", _isDisable:Boolean)</strong> : 입력 개체를 비활성화할지 설정합니다.</li>
+			</ul>
+			<br/>
+
+		</div>
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #7 -->
+	<section class="sec">
+		<h1 class="top-title">유틸리티 (quizUtil)</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<!-- script -->
+				<script>
+					// 1. 퀴즈 타입 목록
+					console.log(quizUtil.types());	// ['data-quiz-input', 'data-quiz-checkbox'];
+
+					// 2. 퀴즈에 해당하는 attribute를 가지는 개체가 있는지 여부
+					console.log(quizUtil.hasQuiz($(".something"), "data-quiz-input"));	// Boolean
+
+					// 3. 퀴즈에 해당하는 attribute를 가지는 개체
+					let $quiz = quizUtil.getQuiz($(".something"), "data-quiz-input");
+
+					// 4. 해당 퀴즈의 정답을 맞혔는지 판정
+					console.log(quizUtil.check($(".something")));	// Boolean
+
+					// 5. 해당 퀴즈의 사용자 답안
+					console.log(quizUtil.getValue($(".something")));	// 예) [1,2]
+
+					// 6. 해당 퀴즈의 답안
+					console.log(quizUtil.getAnswer($(".something")));	// 예) [1,2]
+				</script>
+			</pre>
+
+			<h4>개요</h4>
+			<strong>"data-quiz-checkbox"</strong>나 <strong>"data-quiz-input"</strong>을 더 쉽게 사용하게 합니다.
+
+			<h4>METHOD</h4>
+			<ul>
+				<li><strong>quizUtil.types():Array</strong> : 처리 가능한 퀴즈 개체의 attribute명 목록
+					<ul>
+						<li><strong>return: Array</strong> : attribute명 목록. ( 예 : ['data-quiz-input', 'data-quiz-checkbox'] )</li>
+					</ul>
+				</li>
+
+				<li><strong>quizUtil.hasQuiz(_$m:jQuery, _type):Boolean</strong> : 지정한 개체가 해당 attribute를 가지는지, 또는 해당 attribute를 가진 개체를 포함하는지 여부
+					<ul>
+						<li><strong>parameter 1: jQuery</strong> : 퀴즈 개체, 또는 퀴즈 개체를 포함하는 개체</li>
+						<li><strong>parameter 2: String</strong> : 검색할 attribute명. 지정하지 않으면 약속된 attribute를 가지는 개체를 찾습니다.</li>
+						<li><strong>return: Boolean</strong> : 해당 퀴즈를 가지고 있는지 여부</li>
+					</ul>
+				</li>
+
+				<li><strong>quizUtil.getQuiz(_$m:jQuery, _type):jQuery</strong> : 지정한 개체 내에서 해당 attribute를 가지는 개체를 반환합니다. 또는, 지정한 개체가 해당 attribute를 가지면 지정한 개체를 반환합니다.
+					<ul>
+						<li><strong>parameter 1: jQuery</strong> : 퀴즈 개체, 또는 퀴즈 개체를 포함하는 개체</li>
+						<li><strong>parameter 2: String</strong> : 검색할 attribute명. 지정하지 않으면 약속된 attribute를 가지는 개체를 찾습니다.</li>
+						<li><strong>return: jQuery</strong> : 해당 퀴즈. 없으면 null을 반환합니다.</li>
+					</ul>
+				</li>
+
+				<li><strong>quizUtil.check(_$m:jQuery):Boolean</strong> : 각 개체의 <strong>"check"</strong> 메소드를 실행하고 그 결과를 바로 return으로 넘겨줍니다. 즉, 퀴즈 결과를 바로 받습니다.
+					<ul>
+						<li><strong>parameter: jQuery</strong> : 퀴즈 개체. 퀴즈 개체를 포함한 개체를 지정해도 사용할 수 있습니다. 단, 퀴즈 개체가 2개 이상이면 마지막 개체의 결과를 사용하게 되니, 필요한 개체만 지정하도록 주의합니다. 이 내용은 아래 method에도 동일합니다.</li>
+						<li><strong>return: Boolean</strong> : 퀴즈 결과</li>
+					</ul>
+				</li>
+
+				<li><strong>quizUtil.getValue(_$m:jQuery):*</strong> : 각 개체의 <strong>"getValue"</strong> 메소드를 실행하고 그 결과를 바로 return으로 넘겨줍니다. 결과값은 개체의 성격에 따라 String(주관식), int(객관식 단일 선택), Array(객관식 다중 선택, 여러개의 입력필드를 가진 주관식)입니다.</li>
+
+				<li><strong>quizUtil.getAnswer(_$m:jQuery):*</strong> : 각 개체의 <strong>"getAnswer"</strong> 메소드를 실행하고 그 결과를 바로 return으로 넘겨줍니다. 결과값은 개체의 성격에 따라 String(주관식), int(객관식 단일 선택), Array(객관식 다중 선택, 여러개의 입력필드를 가진 주관식)입니다.</li>
+			</ul>
+			<br/>
+
+		</div>
+
+	</section>
+	<!-- //section -->
+
+
+	<!-- section #8 -->
+	<section class="sec">
+		<h1 class="top-title">타이머 (gameTimer)</h1>
+		<hr class="h-line" />
+
+		<div class="desc">
+			<pre class="brush:html">
+				<script>
+					game.init($(".con_contents"), gameData[Std.Lno]);
+
+					// quiz 변경: 1부터 시작
+					$(".con_contents").on("quiz", function(e, _quiz) {
+						gameTimer.start( 10,
+							function(_sec) {
+								console.log("[ONTIME]", _sec);
+							},
+							function() {
+								console.log("[TIMEOVER]");
+								game.check();
+							}
+						);
+					});
+				</script>
+			</pre>
+
+			<h4>개요</h4>
+			간단한 타이머 입니다.<br/>
+
+			<h4>METHOD</h4>
+			<ul>
+				<li><strong>gameTimer.start(_limit, _onTime, _onFinish, _term)</strong> : 타이머 시작
+					<ul>
+						<li><strong>parameter 1:Number</strong> : 제한 시간. 단위는 초. 지정하지 않으면 <strong>.stop()</strong>할 때 까지 계속 실행합니다. ( default : null )</li>
+						<li><strong>parameter 2:function</strong> : 주기마다 실행할 함수. 진행 시간(단위는 초)을 파라미터로 넘겨줍니다. ( default : null )</li>
+						<li><strong>parameter 3:function</strong> : 제한 시간을 넘기자마자 실행할 함수</li>
+						<li><strong>parameter 4:Number</strong>: 타이머 주기. 단위는 100 이상은 ms(miliseconds), 100 미만은 초.</li>
+					</ul>
+					<span class="ref"></span><strong>'callback'</strong> 함수를 쓰는 대신, event를 전파해줄 개체를 jQuery 형태로 지정해도 됩니다. 2번째 파라미터로 <strong>event를 전파할 개체</strong>를 지정하고, 필요하면 3번째 파라미터에 <strong>타이머 주기</strong>를 지정합니다.
+				</li>
+				<li><strong>gameTimer.stop()</strong> : 타이머 초기화. <strong>gameTimer.reset()</strong>을 써도 됩니다.</li>
+				<li><strong>gameTimer.pause()</strong> : 진행중인 타이머를 잠시 멈춥니다.</li>
+				<li><strong>gameTimer.resume()</strong> : <strong>gameTimer.pause()</strong>로 잠시 멈춘 타이머를 다시 진행합니다.</li>
+				<li><strong>gameTimer.getTime():Number</strong> : 진행된 타이머의 시간. 단위는 초.</li>
+			</ul>
+
+			<br/>
+
+		</div>
+
+	</section>
+
+
+</div>
+<!-- //container -->
+
+</body>
+</html>

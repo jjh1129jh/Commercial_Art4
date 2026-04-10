@@ -1,0 +1,158 @@
+<section id="button-sample" class="content-wrap">
+
+    <div id="btn1" class="button" data-button>
+        <span class="flex-center">버튼</span>
+    </div>
+
+    <div id="btn2" class="button" data-button="toggle: true;">
+        <span class="flex-center">토글 버튼</span>
+    </div>
+
+    <div id="btn3" class="button disable" data-button>
+        <span class="flex-center">비활성 버튼</span>
+    </div>
+
+    <div id="btn4" class="button" data-button="displayTarget: '#layer1';hideTarget: '*';">
+        <span class="flex-center">레이어 버튼</span>
+    </div>
+
+    <div id="btn5" class="button" data-button="displayTarget: '#layer2';hideTarget: '*';onlyShow: true;">
+        <span class="flex-center">레이어 버튼 ani & onlyShow</span>
+    </div>
+
+    <div id="btn6" class="button" data-button="audioTarget: '#audio1'">
+        <span class="flex-center">오디오 버튼</span>
+    </div>
+
+    <div id="layer1" class="layer show flex-center">
+        레이어
+        <div id="close-btn" class="button" data-button="displayTarget: '#layer1';onlyHide: true;">
+            <span class="flex-center">닫기</span>
+        </div>
+    </div>
+
+    <div id="layer2" class="layer flex-center">
+        레이어
+        <div id="close-btn" class="button" data-button="displayTarget: '#layer2';onlyHide: true;">
+            <span class="flex-center">닫기</span>
+        </div>
+    </div>
+
+    <div id="audio1" class="audio-control" data-audio-control="src: './media/audio1.mp3';"></div>
+
+</section>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+        return {
+            beforeStart: function () {
+                
+            },
+
+            start: function () {
+                
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    
+    #button-sample {
+        width:100%;
+        height:100%;
+    }
+
+    .button {
+        position: absolute;
+        display: inline-block;
+        width:120px;
+        height:60px;
+        background-color: gray;
+        text-align: center;
+        color:#fff;
+        transition: background-color 0.3s;
+    }
+    .button > span {
+        width:100%;
+        height:100%;
+    }
+
+    #btn1 {
+        top:10px;
+        left:10px;
+    }
+    #btn2 {
+        top:10px;
+        left:150px;
+    }
+    #btn3 {
+        top:10px;
+        left:290px;
+        opacity:0.5;
+    }
+    #btn4 {
+        top:10px;
+        left:430px;
+    }
+    #btn5 {
+        top:10px;
+        left:570px;
+    }
+
+    #btn6 {
+        top:10px;
+        left:710px;
+    }
+
+    #btn1.down,
+    #btn2.active,
+    #btn4.down,
+    #btn6.playing {
+        background-color: black;
+    }
+
+    #layer1,
+    #layer2 {
+        position: absolute;
+        left: 340px;
+        top: 90px;
+        width:300px;
+        height:300px;
+        border: solid 1px gray;
+        background-color: white;
+    }
+
+    #layer2 {
+        left:500px;
+        transition: all 0.3s ease-in-out;
+        transform: scale(0.8, 0.8);
+        opacity:0;
+    }
+
+    #layer2.show {
+        transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform: scale(1, 1);
+        opacity:1;
+    }
+
+    #close-btn {
+        width:60px;
+        height:40px;
+        position: absolute;
+        right:10px;
+        top:10px;
+    } 
+</style>

@@ -1,0 +1,67 @@
+<section id="audio-sample" class="content-wrap">
+
+    <button class="listen-btn" data-button="toggle: true;displayTarget:'#audio1';audioTarget: '#audio1';hideTarget: '*';" title="음성 듣기">음성 듣기</button>
+
+    <div id="audio1" class="audio-control" data-audio-control="src: './media/audio4.mp3';player: true">
+        <div class="audio-player">
+            <div class="player-wrap">
+                <div class="play-btn" data-button></div>
+                <div class="pause-btn" data-button></div>
+                <div class="stop-btn" data-button></div>
+                <div class="progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+                    <div class="line"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="start-time"></div>
+                <div class="end-time"></div>
+            </div>
+        </div>
+    </div>
+    <div data-button="src: './media/audio1.mp3';">제주도에는 </div>
+    
+    
+    
+    <div id="audioAll" data-button="">
+        <div data-button="src: './media/audio1.mp3';">제주도에는 </div>
+        <div data-button="src: './media/audio2.mp3';">한라산이 있고 </div>
+        <div data-button="src: './media/audio3.mp3';">돌도 많고 </div>
+        <div data-button="src: './media/audio4.mp3';">귤도 있다.</div>                
+    </div>
+    <button data-button="groupTarget:'#audioAll';toggle:true;delay:1000;">멀티 듣기</button>
+    
+
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+
+        return {            
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+                
+
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    #audio-sample {
+        width:100%;
+        height:100%;
+    }
+    .audio-control.playing{color:red;}
+</style>

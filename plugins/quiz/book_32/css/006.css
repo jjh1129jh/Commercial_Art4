@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(3) .image,
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(4) .image,
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(5) .image { position: relative; width: 100%; height: 360px; background: url(../img/tc-3-2-9-08.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(3) .text>.icon.icon1 { position: relative; display: inline-block; width: 58px; height: 56px; margin-right: 5px; vertical-align: -6px; background: url(../img/icon-3_2_06_03_01.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(3) .text>.icon.icon2 { position: relative; display: inline-block; width: 42px; height: 40px; margin-right: 5px; vertical-align: 2px; background: url(../img/icon-3_2_06_03_02.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(6) .image,
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(7) .image { position: relative; width: 100%; height: 360px; background: url(../img/tc-3-2-9-09.png) no-repeat center/contain; }

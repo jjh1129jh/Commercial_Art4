@@ -1,0 +1,3 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(10) .formula { margin-bottom: 80px; }

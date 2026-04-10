@@ -1,0 +1,305 @@
+<section id="zoomable-sample" class="content-wrap">
+
+    <!-- 축소 버튼 -->
+    <button id="minus-btn" class="button" data-button>-</button>
+    <!-- 확대 버튼 -->
+    <button id="plus-btn" class="button" data-button>+</button>
+
+    <!-- range 슬라이더 -->
+    <div id="zoomSlider" class="range-slider" data-range-slider="arrow: 'left';min: 100;max: 300;step: 1;" data-value="100">
+        <div class="line"></div>
+        <div class="bar"></div>
+    </div>
+
+    <div id="zoomable1" class="zoomable" data-zoomable="max: 300;step: 40;wheel: true;pinch: true">
+        <div class="zoom-target">
+            <div class="drag-items">
+                <div class="drag-item"><span class="area">1</span></div>
+                <div class="drag-item"><span class="area">2</span></div>
+                <div class="drag-item"><span class="area">3</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="drag1" class="draggable" data-draggable="dragNum: [[1,2,3]];clone: true;multi: true;free: true">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area">1</span></div>
+            <div class="drag-item"><span class="area">2</span></div>
+            <div class="drag-item"><span class="area">3</span></div>
+        </div>
+    </div>
+
+
+    <div class="end-item">
+        <div class="drag-item"><span class="area"></span></div>
+        <div class="drag-item"><span class="area"></span></div>
+        <div class="drag-item"><span class="area"></span></div>
+    </div>
+
+    <button class="reset-btn" button>초기화</button>
+    
+</section>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+
+        var successCount = 0;
+
+        return {
+            beforeStart: function () {
+                
+            },
+
+            start: function () {
+                
+
+                // 축소버튼 클릭
+                $("#minus-btn").on(click, function ( e ) {
+                    $("#zoomable1").zoomable("zoomOut");
+                });
+
+                // 확대버튼 클릭
+                $("#plus-btn").on(click, function ( e ) {
+                    $("#zoomable1").zoomable("zoomIn");
+                });
+
+                // range 슬라이드 체인지 이벤트
+                $("#zoomSlider").on("change", function ( e, value ){
+                    $("#zoomable1").zoomable("zoomTo", value);
+                }); 
+
+                // zoomable 체인지 이벤트
+                $("#zoomable1").on("change", function (e, value) {
+                    $("#zoomSlider").attr("data-value", value);
+                });
+
+                // drag 이동 시작 이벤트
+                $("#drag1").on("start", function (e, idx) {
+                    $("#zoomable1 .drag-item").eq(idx-1).css({opacity:0});
+                });
+
+                // drag 이동 종료 이벤트
+                $("#drag1").on("end", function (e, idx) {
+                    setTimeout(function (){
+                        $("#zoomable1 .drag-item").eq(idx-1).css({opacity:1});
+                    }, 500)
+                });
+
+                // drag 성공 이벤트
+                $("#drag1").on("success", function (e, idx1, idx2) {
+                    $("#drag1 .drag-item").eq(idx2-1).hide().addClass("finish");
+                    $("#drag1 .drag-item.clone").hide();
+                    $("#zoomable1 .drag-item").eq(idx2-1).hide();
+                    $(".end-item .drag-item").eq(successCount).show().find(".area").text($("#drag1 .drag-item").eq(idx2-1).text());
+                    successCount++;
+                });
+
+                // drag 종료 이벤트
+                $("#drag1").on("finish", function (e, idx1, idx2) {
+                    setTimeout(function () {
+                        alert( "드래그 종료");
+                    }, 100);
+                });
+
+                // 초기화
+                $(".reset-btn").on(click, function ( e ) {
+                    successCount = 0;
+                    $("#drag1").draggable("reset");
+                    $("#drag1 .drag-item").show().removeClass("finish");
+                    $("#zoomable1 .drag-item").show();
+                    $(".end-item .drag-item").hide();
+                    $("#zoomable1").zoomable("zoomTo", 100);
+                });
+            },
+
+            update: function () {
+
+                $("#zoomable1 .drag-item").each(function ( i ) {
+                    // 드래그의 위치와 크기를 zoomable안에 있는 아이템 위치와 크기로 맞추고 박스안에 벗어나면 안보이게 처리
+                    var x = $(this).offset().left - $("#zoomable1").offset().left;
+                    var y = $(this).offset().top - $("#zoomable1").offset().top;
+                    $("#drag1 .drag-item").eq(i).data("x", x).data("y", y);
+                    var scale = $("#zoomable1").data("zoomable").zoomValue;
+                    TweenMax.set($("#drag1 .drag-item").eq(i), {x: x, y: y, scaleX: scale, scaleY: scale, transformOrigin: "0 0"});
+                    var w = $("#drag1 .drag-item").eq(i).width() * scale;
+                    var h = $("#drag1 .drag-item").eq(i).height() * scale;
+                    if(x + w < 0 || x > $("#zoomable1").width() || y + h < 0 || y > $("#zoomable1").height()) {
+                        $("#drag1 .drag-item").eq(i).hide();
+                    } else {
+                        if(!$("#drag1 .drag-item").eq(i).is(".clone") || $("#drag1 .drag-item").eq(i).is(".finish")) {
+                            $("#drag1 .drag-item").eq(i).show();
+                        }
+                    }
+                });
+
+            },
+
+            destroy: function () {
+                $("#minus-btn").off(click);
+                $("#plus-btn").off(click);
+                $("#zoomSlider").off("change");
+                $("#zoomable1").off("change");
+                $("#drag1").off("start end success finish");
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    #zoomable-sample{
+        width: 100%;
+        height: 100%;
+    }
+
+
+    #zoomable1 {
+        position: absolute;
+        left: 80px;
+        top: 100px;
+        width:600px;
+        height:400px;
+        border: solid 1px gray;
+    }
+
+    .zoom-target {
+        background: url('./images/zoom_test.jpg') no-repeat;
+        background-size: 100% 100%;
+    }
+
+    #zoomSlider {
+        position: absolute;
+        left: 130px;
+        top: 70px;
+        width: 490px;
+    }
+
+    #minus-btn {
+        position: absolute;
+        left: 90px;
+        top: 65px;
+    }
+
+    #plus-btn {
+        position: absolute;
+        left: 640px;
+        top: 65px;
+    }
+
+
+    #zoomable1 .drag-item .area {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        display: inline-block;
+        width: 80%;
+        height: 80%;
+    }
+
+
+    #drag1 {
+        position: absolute;
+        left: 80px;
+        top: 100px;
+    }
+
+    #drag1 .drag-area {
+        left: 618px;
+        top: 0px;
+        width:258px;
+        height:188px;
+        border: solid 1px gray;
+    }
+
+    .drag-item {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-color: gray;
+    }
+    #drag1 .drag-item {
+        opacity: 0;
+    }
+    #drag1 .drag-item.clone {
+        opacity:1;
+    }
+
+    .drag-item .area {
+        color:#fff;
+        text-align:center;
+        line-height: 40px;
+        font-size: 30px;
+    }
+
+    .drag-item:nth-child(1) {
+        left: 110px;
+        top: 110px;
+    }
+
+    .drag-item:nth-child(2) {
+        left: 350px;
+        top: 190px;
+    }
+
+    .drag-item:nth-child(3) {
+        left:180px;
+        top:300px;
+    }
+
+    .drag-item.down {
+        opacity:0.8;
+    }
+
+    .drag-item.hit {
+        background-color: black;
+    }
+
+    .drag-item.active {
+        background-color: red;
+    }
+
+    
+    .end-item .drag-item{
+        width:80px;
+        height:80px;
+        display: none;
+    }
+    .end-item .drag-item .area {
+        position: absolute;
+        left: 10%;
+        top: 10%;
+        display: inline-block;
+        width: 80%;
+        height: 80%;
+        line-height: 60px;
+    }
+
+    .end-item .drag-item:nth-child(1) {
+        left: 730px;
+        top: 110px;
+    }
+
+    .end-item .drag-item:nth-child(2) {
+        left: 840px;
+        top: 110px;
+    }
+
+    .end-item .drag-item:nth-child(3) {
+        left: 730px;
+        top: 200px;
+    }
+
+    .reset-btn {
+        position: absolute;
+        right: 140px;
+        bottom: 270px;
+    }
+
+
+</style>

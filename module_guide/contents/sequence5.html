@@ -1,0 +1,146 @@
+<section id="sequence-sample" class="content-wrap">
+
+  <div id="sequence1" class="sequence"
+    data-p5play="useRootPath: false; source: './images/sequence';name: 'sequence_';totalFrames: 119;fps: 60;loop: true;autoPlay: false;fileName: 'png';padNum:4">
+  </div>
+
+  <button id="play-btn" class="button" data-button>play</button>
+  <button id="rewind-btn" class="button" data-button>rewind</button>
+  <button id="pause-btn" class="button" data-button>pause</button>
+  <button id="stop-btn" class="button" data-button>stop</button>
+  <input id="frame-num" type="number" value="50">
+  <button id="goto-play-btn" class="button" data-button>gotoAndPlay</button>
+  <button id="goto-stop-btn" class="button" data-button>gotoAndStop</button>
+  loop<input type="checkbox" checked>
+
+  <!-- range 슬라이더 -->
+  <div id="slider" class="range-slider" data-range-slider="arrow: 'left'; min: 0;max: 119; step: 1;" data-value="0">
+    <div class="line"></div>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<script type="text/javascript">
+  var Ui = {
+    now: {
+      std_code: [0,0]
+    }
+  };
+
+  var Std = {
+    Lno: 0
+  };
+
+  FrameWork.regist(function () {
+
+    return {
+      importJS: [
+        "./js/comm/common.js",
+        "./js/comm/common-script.js"
+      ],
+      beforeStart: function () {
+        
+      },
+
+      start: function () {
+        // play 클릭
+        $("#play-btn").on(click, function (e) {
+          $("#sequence1").p5play("setRewind", false);
+          $("#sequence1").p5play("play");
+        });
+
+        // rewind 클릭
+        $("#rewind-btn").on(click, function (e) {
+          $("#sequence1").p5play("setRewind");
+          $("#sequence1").p5play("play");
+        });
+
+        // pause 클릭
+        $("#pause-btn").on(click, function (e) {
+          $("#sequence1").p5play("pause");
+        });
+
+        // stop 클릭
+        $("#stop-btn").on(click, function (e) {
+          $("#sequence1").p5play("stop");
+          $("#slider").attr("data-value", 0);
+        });
+
+        // goto-play 클릭
+        $("#goto-play-btn").on(click, function (e) {
+          var frame = $("input[type='number']").val();
+          $("#sequence1").p5play("gotoAndPlay", frame);
+          $("#slider").attr("data-value", frame);
+        });
+
+        // goto-stop 클릭
+        $("#goto-stop-btn").on(click, function (e) {
+          var frame = $("input[type='number']").val();
+          $("#sequence1").p5play("gotoAndStop", frame);
+          $("#slider").attr("data-value", frame);
+        });
+
+        // slider 체인지
+        $("#slider").on("change", function (e) {
+          $("#sequence1").p5play("gotoAndStop", $(this).attr("data-value"));
+        });
+
+        // loop 체크
+        $("input[type='checkbox']").on("change", function (e) {
+          var p5 = $("#sequence1").data("p5");
+          if ($(this).is(":checked")) {
+            $("#sequence1").p5play("loop", true);
+          } else {
+            $("#sequence1").p5play("loop", false);
+          }
+        });
+
+        // 시퀀스 체인지
+        $("#sequence1").on("update", function (e, current, total) {
+          $("#slider").attr("data-value", current);
+        });
+
+        // slider 종료
+        $("#sequence1").on("finish", function (e) {
+          console.log("시퀀스 종료");
+          console.log("[isLooping]", p5Util.isLooping($("#sequence1")));
+        });
+      },
+
+      update: function () {
+
+      },
+
+      destroy: function () {
+
+      }
+    }
+  });
+</script>
+
+
+<style type="text/css">
+  #sequence-sample {
+    width: 100%;
+    height: 100%;
+  }
+
+  #sequence1 {
+    left: 10px;
+    top: 10px;
+    /*width: 550px;
+    height: 400px;*/
+  }
+
+  button,
+  input {
+    position: relative;
+  }
+
+  #slider {
+    position: absolute;
+    left: 20px;
+    top: 60px;
+    width: 490px;
+  }
+</style>

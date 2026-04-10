@@ -1,0 +1,215 @@
+<section id="drawing-sample" class="content-wrap">
+    
+    <div id="drawing1" class="drawing" data-drawing="strokColor: '#000';strokWidth: 5"></div>
+
+    <button id="pen-btn" class="button" data-button="toggle: true">그리기</button>
+    <button id="eraser-btn" class="button" data-button="toggle: true">지우개</button>
+    <button id="straight-btn" class="button" data-button="toggle: true">직선</button>
+
+    <div id="color-tab" class="tabmenu" data-tabmenu>
+        <div class="button active" data-button></div>
+        <div class="button" data-button></div>
+        <div class="button" data-button></div>
+        <div class="button" data-button></div>
+        <div class="button" data-button></div>
+        <div class="button" data-button></div>
+    </div>
+
+    <div id="line-slider" class="range-slider" data-range-slider="arrow: 'bottom';min: 1;max: 10;" data-value="5">
+        <div class="line"></div>
+        <div class="bar"></div>
+    </div>
+
+    <div id="save-img"></div>
+
+    <button id="reset-btn" class="button" data-button>초기화</button>
+    <button id="save-btn" class="button" data-button>이미지 저장</button>
+
+    
+
+</section>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+        
+        return {
+            beforeStart: function () {
+                
+            },
+
+            start: function () {
+
+                // 그리기 활성
+                $("#pen-btn").on(click, function ( e ) {
+                    $("#drawing1").drawing("enabled", $(this).is(".active"));
+                });
+
+                // 지우개 활성
+                $("#eraser-btn").on(click, function ( e ) {
+                    $("#drawing1").drawing("eraser", $(this).is(".active"));
+                    $("#drawing1").drawing("straight", false);
+                    $("#straight-btn").removeClass("active");
+                });
+
+                // 직선 활성
+                $("#straight-btn").on(click, function ( e ) {
+                    $("#drawing1").drawing("straight", $(this).is(".active"));
+                    $("#drawing1").drawing("eraser", false);
+                    $("#eraser-btn").removeClass("active");
+                });
+
+                // 칼라 탭메뉴 체인지 이벤트
+                $("#color-tab").on("change", function ( e, data) {
+                    var color = $("#color-tab > div").eq(data.idx-1).css("background-color");
+                    $("#drawing1").drawing("strokColor", color);
+                });
+
+                // 선두께 슬라이더 체인지 이벤트
+                $("#line-slider").on("change", function (e, value){
+                    $("#drawing1").drawing("strokWidth", value);
+                });
+
+                // 그리기 초기화 클릭
+                $("#reset-btn").on(click, function ( e ) {
+                    $("#pen-btn").removeClass("active");
+                    $("#eraser-btn").removeClass("active");
+                    $("#straight-btn").removeClass("active");
+                    $("#drawing1").drawing("reset").drawing("enabled", false).drawing("eraser", false).drawing("straight", false);
+                    $("#save-img").empty();
+                });
+
+                // 캔바스 이미지 저장 클릭
+                $("#save-btn").on(click, function ( e ) {
+                    $("#drawing1").drawing("save");
+                });
+
+                // 이미지 저장 이벤트
+                $("#drawing1").on("save", function (e, image) {
+                    $("#save-img").empty().append(image);
+                });
+
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    
+    #drawing-sample {
+        width:100%;
+        height:100%;
+    }
+
+    #drawing1 {
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        width: 600px;
+        height: 400px;
+        border: solid 1px gray;
+    }
+
+    #color-tab {
+        position: absolute;
+        left: 650px;
+        top: 80px;
+    }
+    #color-tab > div {
+        width:30px;
+        height:30px;
+        border: solid 1px #cecece;
+        margin: 5px 0;
+    }
+    #color-tab > div:nth-child(1) {
+        background-color: #000;
+    }
+    #color-tab > div:nth-child(2) {
+        background-color: #ff0000;
+    }
+    #color-tab > div:nth-child(3) {
+        background-color: #ffaa00;
+    }
+    #color-tab > div:nth-child(4) {
+        background-color: #24b36b;
+    }
+    #color-tab > div:nth-child(5) {
+        background-color: #2e6be6;
+    }
+    #color-tab > div:nth-child(6) {
+        background-color: #8a2ee6;
+    }
+    #color-tab > div.active {
+        border-color: gray;
+        border-width: 4px;
+    }
+
+    #pen-btn{
+        position: absolute;
+        left: 650px;
+        top: 40px;
+    }
+
+    #eraser-btn{
+        position: absolute;
+        left: 720px;
+        top: 40px;
+    }
+    #straight-btn{
+        position: absolute;
+        left: 790px;
+        top: 40px;
+    }
+
+    #pen-btn.active,
+    #eraser-btn.active,
+    #straight-btn.active  {
+        opacity: 0.5;
+    }
+
+    #line-slider {
+        position: absolute;
+        left: 660px;
+        top: 320px;
+        height: 100px;
+    }
+
+    #reset-btn {
+        position: absolute;
+        left: 250px;
+        top: 440px;
+    }
+
+    #save-btn {
+        position: absolute;
+        left: 330px;
+        top: 440px;
+    }
+
+    #save-img {
+        position: absolute;
+        left: 730px;
+        top: 450px;
+        width: 200px;
+        height: 120px;
+        border: solid 1px gray;
+    }
+
+    #save-img > img{
+        width: 100%;
+        height: 100%;
+    }
+    
+
+</style>

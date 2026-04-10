@@ -1,0 +1,12 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer .text.left { text-align: left; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(3) .image { position: relative; width: 100%; height: calc(516px * 0.75); background: url(../img/tc-4-1-9-10.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(4) .image { position: relative; width: 100%; height: calc(516px * 0.75); background: url(../img/tc-4-1-9-11.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(5) .image { position: relative; width: 100%; height: 228px; margin-bottom: 50px; background: url(../img/tc-4-1-9-12.png) no-repeat center/contain; }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(6) .image { position: relative; width: 100%; height: calc(515px * 0.75); background: url(../img/tc-4-1-9-13.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(6) .q .text { letter-spacing: -1px; }

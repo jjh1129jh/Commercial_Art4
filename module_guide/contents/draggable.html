@@ -1,0 +1,253 @@
+<section id="draggable-sample" class="content-wrap">
+    
+    <div id="drag1" class="draggable" data-draggable="dragNum: [2,1,3];clone: false;multi: false;free: false;customLength: 0;reDrag: false;userChange: true">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area">1</span></div>
+            <div class="drag-item"><span class="area">2</span></div>
+            <div class="drag-item"><span class="area">3</span></div>
+        </div>
+    </div>
+
+    <div id="drag2" class="draggable" data-draggable="dragNum: [1,1,1];clone: true;">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area"></span></div>
+        </div>
+    </div>
+
+    <div id="drag3" class="draggable" data-draggable="dragNum: [[1,2,3]];multi: true;free: true;">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area">1</span></div>
+            <div class="drag-item"><span class="area">2</span></div>
+            <div class="drag-item"><span class="area">3</span></div>
+        </div>
+    </div>
+
+
+    <div id="drag4" class="draggable" data-draggable="dragNum: [[1,2,3],[1,2,3],[1,2,3]];customLength: 2">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area">1</span></div>
+            <div class="drag-item"><span class="area">2</span></div>
+            <div class="drag-item"><span class="area">3</span></div>
+        </div>
+    </div>
+
+    <div id="drag5" class="draggable" data-draggable="dragNum: [[1,2]];multi: true;free: true;reDrag: true">
+        <div class="drag-areas">
+            <div class="drag-area"><span class="area"></span></div>
+        </div>
+        <div class="drag-items">
+            <div class="drag-item"><span class="area">1</span></div>
+            <div class="drag-item"><span class="area">2</span></div>
+        </div>
+    </div>
+
+    <button class="answer-btn" data-button>정답 보기</button>
+    <button class="reset-btn" data-button>초기화</button>
+    
+
+</section>
+
+
+
+<script type="text/javascript">
+    
+    FrameWork.regist(function () {
+        
+        return {
+            beforeStart: function () {
+                
+            },
+
+            start: function () {
+
+                $(".draggable").on("success", function ( e, idx1, idx2 ) {
+                    $("#drag5 .drag-item").css({"z-index":0});
+                    $("#drag5 .drag-item").eq(idx2-1).css({"z-index":1});
+                    console.log( "드래그 성공", idx1, idx2 ); // 성공 시 이벤트 idx1 : 드래그 영역 인덱스, idx2 : 드래그 아이템 인덱스
+                });
+
+                $(".draggable").on("failed", function ( e, idx1, idx2 ) {
+                    console.log( "드래그 실패", idx1, idx2 ); // 실패 시 이벤트 idx1 : 드래그 영역 인덱스, idx2 : 드래그 아이템 인덱스
+                });
+
+                $(".draggable").on("finish", function ( e ) {
+                    if(!$(this).is("#drag5")) {
+                        $(this).css({"pointer-events":"none"});
+                        setTimeout(function () {
+                            console.log( "드래그 종료");
+                        }, 100);
+                    }
+                    
+                });
+
+                // 정답 보기
+                $(".answer-btn").on(click, function ( e ) {
+                    $("#drag1").draggable("okAnswer",function(bool){
+						console.log("정답",bool);
+					});
+					
+					$("#drag1").draggable("showAnswer").css({"pointer-events":""});
+                });
+
+                // 초기화
+                $(".reset-btn").on(click, function ( e ) {
+                    $(".draggable").draggable("reset").css({"pointer-events":""});
+                });
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    #draggable-sample{
+        width: 100%;
+        height: 100%;
+    }
+
+    #drag1 {
+        position: absolute;
+        left:10px;
+        top:10px;
+    }
+
+    #drag2 {
+        position: absolute;
+        left:320px;
+        top:10px;
+    }
+
+    #drag3 {
+        position: absolute;
+        left:630px;
+        top:10px;
+    }
+
+    #drag4 {
+        position: absolute;
+        left:10px;
+        top:340px;
+    }
+    #drag5 {
+        position: absolute;
+        left: 340px;
+        top: 270px;
+    }
+
+    .drag-area {
+        width: 78px;
+        height: 78px;
+        border: solid 1px gray;
+    }
+
+    .drag-area:nth-child(1) {
+        left:0;
+        top:0px;
+    }
+    .drag-area:nth-child(2) {
+        left:90px;
+        top:0px;
+    }
+    .drag-area:nth-child(3) {
+        left:180px;
+        top:0px;
+    }
+
+    .drag-item {
+        width: 80px;
+        height: 80px;
+        background-color: gray;
+    }
+
+    .drag-item .area {
+        color:#fff;
+        text-align:center;
+        line-height: 60px;
+        font-size: 30px;
+    }
+
+    .drag-item:nth-child(1) {
+        left:0px;
+        top:110px;
+    }
+    .drag-item:nth-child(2) {
+        left:90px;
+        top:110px;
+    }
+    .drag-item:nth-child(3) {
+        left:180px;
+        top:110px;
+    }
+    .drag-item.down {
+        opacity:0.8;
+    }
+    .drag-item.hit {
+        background-color: black;
+    }
+    .drag-item.active {
+        background-color: red;
+    }
+
+    #drag2 .drag-item:nth-child(1){
+        left:90px;
+    }
+
+    #drag3 .drag-area:nth-child(1),
+    #drag5 .drag-area:nth-child(1){
+        width:258px;
+        height:188px;
+    }
+
+    #drag3 .drag-item,
+    #drag5 .drag-item{
+        top:200px;
+    }
+
+    #drag3 .drag-area .area,
+    #drag5 .drag-area .area{
+        left:25%;
+        top:25%;
+        width:50%;
+        height:50%;
+    }
+
+    .answer-btn {
+        position: absolute;
+        left: 103px;
+        top: 230px;
+    }
+
+    .reset-btn {
+        position: absolute;
+        right:50px;
+        bottom:20px;
+    }
+
+</style>

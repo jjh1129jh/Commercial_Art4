@@ -1,0 +1,283 @@
+﻿
+
+#content4 ..btn-zoomin {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    top: 0px;
+    right: 0px;
+    background: url(../img/btn_zoomin_b.png);
+}@charset "UTF-8";
+
+
+/* #content1 .cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 1240px;
+} */
+
+.img-caption{
+    width: 740px;
+}
+
+.exbox-wrap{
+    margin-top: 190px;
+    color: var(--color-quiz-exm);
+}
+.custom .sub-txt.bull-o {
+    font-weight: 600;
+}
+
+.custom .sub-txt.bull-o::before {
+    position: absolute;
+    content: "";
+    width: 24px;
+    height: 24px;
+    left: 10px;
+    top: 36px;
+    border-radius: 50%;
+    background-color: #aaa;
+}
+
+.custom{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.cus1{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.custom2{
+    display: flex;
+    align-items: center;
+}
+
+.art-image-ex{
+    width: 120px;
+    height: 120px;
+    background: url(../img_std/clicking_ex2.png) center center no-repeat;
+    background-size: 100%;
+}
+
+#content1 .inner-img-wrap .art-image {
+    width: 660px;
+    height: 750px;
+    background: url(../img_std/u206_31_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+#content1 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+#content1 .answer p::before {
+    position: absolute;
+    top: -2px;
+    left: -14px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+
+#content1 .flex-row {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#content1 .btn-zoomin {
+    top: 10px !important;
+    right: 0px !important;
+}
+
+#content1 .img-caption{
+    left:20px;
+}
+
+#content1 .sub-title span{
+    background-color: #f069a7;
+}
+
+#content1 .img-caption {
+    margin-top: -40px;
+} 
+
+#content2 .answer p{
+    position: relative;
+    margin-left:100px;
+}
+#content2 .answer p::before {
+    position: absolute;
+    top: -2px;
+    left: -14px;
+    content: "예";
+    width: 65px;
+    height: 65px;
+    margin-top: 10px;
+    margin-left: -80px;
+    font-size: 50px;
+    line-height: 130%;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(143, 24, 0);
+    border-radius: 50%;
+}
+#content2 .custom{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+#content2 .custom2{
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#content2 .picbox{
+    width:100%;
+    border: 8px solid #dedede;
+    border-radius: 150px;
+    height:300px;
+    font-size:57px;
+    font-weight: 600;
+    position: relative;
+    margin-bottom:30px;
+}
+#content2 .pic1::before{
+    position: absolute;
+    content: '';
+    width:284px;
+    height:284px;
+    top:50%;
+    left:0;
+    transform: translateY(-50%);
+    background: url(../img_std/u206_31_2_1.png) center center no-repeat;
+    background-size: 100%;
+    border-radius: 50%;
+}
+#content2 .pic2::before{
+    position: absolute;
+    content: '';
+    width:284px;
+    height:284px;
+    top:50%;
+    left:0;
+    transform: translateY(-50%);
+    background: url(../img_std/u206_31_2_2.png) center center no-repeat;
+    background-size: 100%;
+    border-radius: 50%;
+}
+#content2 .picbox p{
+    float: right;
+    margin: 40px 40px 40px 0;
+}
+#content2 .answer p {
+    font-size:67px;
+    font-weight: 600;
+}
+
+
+#content3 .word-ex{
+    margin-top:129px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+}
+
+#content3 .exbox-wrap.custom{
+    margin: 2px 10px;
+    width: 500px;
+    height: 300px;
+    border-radius: 200px;
+    padding: 40px;
+}
+#content3 .word-ex .exbox-wrap p {
+    color: #000;
+    font-size: 45px;
+    line-height: 130%;
+    text-align: center;
+    height:234px;
+    display: flex;
+    align-items: center;
+}
+#content3 .custom1 p{
+    top: -10px;
+}
+.word-ex .num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    /* border: 3px solid #00baf2; */
+    border-radius: 20px;
+    background-color: #9156af;
+    color:#fff;
+}
+#content3 .textbox{
+    font-size: 67px;
+    position: absolute;
+    top: 180px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    padding: 20px 60px;
+    background: #9156af;
+    color:#fff;
+    border-radius: 100px;
+}
+/* #content3 .custom1 .screen{
+    top: 20px;
+    right: 12px;
+}
+#content3 .custom2 {
+    padding: 100px 60px 60px 66px !important;
+}
+#content3 .custom2 .screen{
+    top: -20px;
+} */
+
+#content4 .exbox-wrap, #content5 .exbox-wrap {
+    margin-top: 0px;
+    color: #000;
+}
+#content4 .cont-wrap, #content5 .cont-wrap {
+    position: relative;
+    margin-top: 70px;
+}
+#content4 .inner-img-wrap .art-image {
+    width: 800px;
+    height: 550px;
+    background: url(../img_std/u206_31_3.jpg) center center no-repeat;
+    background-size: 100%;
+}
+#content5 .inner-img-wrap .art-image {
+    width: 800px;
+    height: 550px;
+    background: url(../img_std/u206_31_4.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+#content1 .video-play-btn {
+    position: absolute;
+    top: 82px;
+    left: 820px;
+}
+
+#content4 .btn-zoomin, #content5 .btn-zoomin {
+    top: -70px !important;
+    right: 0px !important;
+}

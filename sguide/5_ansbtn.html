@@ -1,0 +1,158 @@
+<xmp>
+1. 기본형: qBox 등 .active를 탈부착하는 방식으로 작동하는 모든 요소에 .js-targ를 붙여 한 번에 여닫을 수 있습니다.
+또한 .js-targ가 붙은 요소를 모두 열거나 닫을 경우 버튼 문구가 각각 정답 가리기와 정답 보기 버튼으로 바뀝니다.
+
+[html: 정답 보기 버튼]
+<div class="button answer-btn btn-over btnShowAns" data-button="">
+    <span>정답 보기</span>
+</div>
+
+[html: 토글 요소 예시]
+<div class="button qBox qBox1 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">3</div>
+</div>
+<div class="button qBox qBox2 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">7</div>
+</div>
+<div class="button qBox qBox3 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">9</div>
+</div>
+
+[js] ( setShowAnsEvent()를 start에서 실행합니다. 이때 .js-targ를 포함한 조상 요소[해당 슬라이드나 탭을 쓸 수도 있습니다]를
+첫 번째 인자로, 정답 보기 버튼을 두 번째 인자로 셀렉트 해 넣습니다. )
+
+return {
+    importJS: ['comm/js/common.js'],
+    beforeStart: function () {
+    },
+    start: function () {
+        …
+        setShowAnsEvent($('.slide1'), $('.slide1 .btnShowAns'));
+        …
+    },
+    update: function () {
+    },
+    destroy: function () {
+    }
+}
+
+
+2. 정오답 구분형: 정답 보기/가리기 버튼으로 컨트롤 할 모든 요소에 .js-targ를 붙이고 정답에만 추가로 .ans를 붙여 줍니다.
+정답 보기 버튼을 클릭하면 .ans를 붙인 요소만 열리고, 정답 가리기 버튼을 클릭하면 .js-targ를 붙인 요소가 (열려 있던 상태라면) 모두 닫힙니다.
+
+[html: 정답 보기 버튼]
+<div class="button answer-btn btn-over btnShowAns" data-button="">
+    <span>정답 보기</span>
+</div>
+
+[html: 토글 요소 예시]
+<div class="button qBox qBox1 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">3</div>
+</div>
+<div class="button qBox qBox2 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">7</div>
+</div>
+<div class="button qBox qBox3 btn-over js-targ ans" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">9</div>
+</div>
+
+[js] ( setShowAnsEvent()를 start에서 실행합니다. 이때 .js-targ와 .ans를 포함한 조상 요소[해당 슬라이ㄷ나 탭을 쓸 수도 있습니다]를
+첫 번째 인자로, 정답 보기 버튼을 두 번째 인자로 셀렉트 해 넣습니다. )
+return {
+    importJS: ['comm/js/common.js'],
+    beforeStart: function () {
+    },
+    start: function () {
+        …
+        setShowAnsEvent($('.slide1 .click_area'), $('.slide1 .btnShowAns'));
+        …
+    },
+    update: function () {
+    },
+    destroy: function () {
+    }
+}
+
+
+3.예시 보기 버튼
+[html:]
+
+<div class="button answer-btn btn-over js-ex" title="예시 보기">
+	<span>예시 보기</span>
+</div>
+<div class="example js-targ">예</div>
+<div class="button qBox qBox1 btn-over js-targ" title="확인" data-button="toggle: true;">
+    <div class="qMark">?</div>
+    <div class="qAns">3</div>
+</div>
+[js] 보여줄 요소에 .js-targ, $('.slide2 .js-ex') js-ex class 필수
+FrameWork.regist(function () {
+    return {
+        importJS: ['comm/js/common.js'],
+        beforeStart: function () { },
+        start: function () {
+            setShowAnsEvent($('.slide2'), $('.slide2 .js-ex'));
+            setShowAnsEvent($('.slide3'), $('.slide3 .js-ex'));                        
+        },
+        update: function (e) { },
+        destroy: function () { }
+    }
+});
+
+4.기타 버튼 활용(버튼 이름을 변경할때) ?bcode=mat62&std=108_52_3
+예)연을 클릭하세요, 연 가리기
+[html:]
+
+<div class="button answer-btn btn-over btnShowAns js-etc" data-txt="연을 클릭하세요,연 가리기" data-button="">
+	<span>연을 클릭하세요</span>
+</div>
+[js] 
+FrameWork.regist(function () {
+    return {
+        importJS: ['comm/js/common.js'],
+        beforeStart: function () { },
+        start: function () {
+           setShowAnsEvent($('#content3'), $('#content3 .btnShowAns'));                       
+        },
+        update: function (e) { },
+        destroy: function () { }
+    }
+});
+[css] 버튼의 길이가 변경 될 경우
+#content3 .answer-btn{
+    width:318px;
+    background-size:318px 66px;
+}
+
+
+5. 커스텀: 정답 보기 버튼 클릭 시 벌어질 일을 콜백으로 처리합니다. 1, 2보다 유연한 기능이 필요할 경우 사용하면 됩니다.
+
+[html: 정답 보기 버튼]
+<div class="button answer-btn btn-over btnShowAns" data-button="">
+    <span>정답 보기</span>
+</div>
+
+[js] ( setBtnShowAnsEvent()를 start에서 실행합니다.[1,2와 다른 함수입니다.] )
+return {
+    importJS: ['comm/js/common.js'],
+    beforeStart: function () {
+    },
+    start: function () {
+        …
+        setBtnShowAnsEvent( $('.slide1 .btnShowAns'), function (show) {
+            $('.imgAns').toggleClass('active', show);
+        });
+        …
+    },
+    update: function () {
+    },
+    destroy: function () {
+    }
+}
+</xmp>

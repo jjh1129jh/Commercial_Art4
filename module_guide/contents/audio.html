@@ -1,0 +1,110 @@
+<section id="audio-sample" class="content-wrap">
+
+    <button class="bgm-btn" data-button="toggle: true">bgm 재생</button>
+
+    <button class="all-stop-btn" data-button>전체 정지</button>
+
+    <br />
+
+    <div id="audio1" class="audio-control" data-audio-control="src: './media/audio1.mp3';">
+        <p>오디오1</p>
+        <button class="play-btn" data-button>재생</button>
+        <button class="pause-btn" data-button>일시 정지</button>
+        <button class="stop-btn" data-button>정지</button>
+    </div>
+
+    <div id="audio2" class="audio-control" data-audio-control="src: './media/audio1.mp3';section: '$section1';sectionPause:false;">
+        <p>오디오2</p>
+        <button class="play-btn" data-button>재생</button>
+        <button class="pause-btn" data-button>일시 정지</button>
+        <button class="stop-btn" data-button>정지</button>
+    </div>
+
+    <div id="audio3" class="audio-control" data-audio-control="src: './media/audio3.mp3';autoplay: true; loop: true;"></div>
+
+    <br />
+
+    <div id="audio4" class="audio-control" data-audio-control="src: './media/audio4.mp3';player: true">
+        <div class="audio-player">
+            <div class="player-wrap">
+                <div class="play-btn" data-button></div>
+                <div class="pause-btn" data-button></div>
+                <div class="stop-btn" data-button></div>
+                <div class="progress range-slider" data-range-slider="arrow: 'left';min: 0;max: 1" data-value="0">
+                    <div class="line"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="start-time"></div>
+                <div class="end-time"></div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+
+        return {
+            section1: [
+                '00:00:0.500',
+                '00:00:0.700'
+            ],
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+                $(".audio-control > button").on(click, function ( e ) {
+                    if($(this).is(".play-btn")) {
+                        $(this).parent().audioControl("play");
+                    } else if($(this).is(".pause-btn")) {
+                        $(this).parent().audioControl("pause");
+                    } else if($(this).is(".stop-btn")) {
+                        $(this).parent().audioControl("stop");
+                    }
+                });
+
+                $(".all-stop-btn").on(click, function ( e ) {
+                    $(".audio-control").audioControl("stop");
+                });
+
+                $(".bgm-btn").on(click, function ( e ) {
+                    $("#audio3").audioControl("play");
+                });
+
+
+                $("#audio1").on("update", function ( e, current, total, percent ) {
+                    console.log("onUpdate:", current, total, percent);
+                });
+
+                $("#audio1").on("finish", function ( e ) {
+                    console.log("onFinish");
+                });
+
+                $("#audio2").on("section", function ( e, idx ) {
+                    console.log(idx,"번");                    
+                });
+
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                $(".audio-control > button, .all-stop-btn, .bgm-btn").off("click");
+                $("#audio1").off("onUpdate onFinish");
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    #audio-sample {
+        width:100%;
+        height:100%;
+    }
+</style>

@@ -1,0 +1,57 @@
+﻿@charset "UTF-8";
+
+.inner-img-wrap .art-image.art1 {
+    width: 450px;
+    height: 577px;
+    background: url(../img_std/u202_11_1.jpg) center center no-repeat;
+    background-size: 97.4%;
+}
+.inner-img-wrap .art-image.art2 {
+    width: 450px;
+    height: 577px;
+    background: url(../img_std/u202_11_2.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+.cont-wrap .toggle-box{
+    flex-shrink: 0;
+    width: 900px;
+}
+
+.img-caption{
+    width: 450px;
+}
+
+.video-play-btn{
+    position: absolute;
+    top: 260px;
+    left: 1080px;
+    z-index: 5;
+}
+
+.exbox-wrap{
+    color: #000;
+}
+
+#content1 .btn-zoomin.top {
+    top: -70px;
+}
+
+.flex-row {
+    position: relative;
+    display: flex
+;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-direction: row;
+}
+
+#content2 .border-line {
+    font-size: 64px !important;
+}
+
+#content2 .btn-zoomin.top {
+    top: -54px;
+}
+

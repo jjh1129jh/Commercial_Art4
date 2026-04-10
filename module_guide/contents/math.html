@@ -1,0 +1,83 @@
+
+
+<section id="math-sample" class="content-wrap">
+
+    <p>$ x=\frac{-b+\sqrt{b^{2}-4ac}}{2a} $</p>
+    <p>$$ x=\frac{-b+\sqrt{b^{2}-4□}}{2a} $$</p>
+    <p>$$ x=\frac{-b+\sqrt{b^{2}-4as}}{2a} $$</p>
+    <p>\[\sqrt{2}\]</p>
+    <p style="font-size:24px">$$\frac{1}{2}$$</p>
+    <p>\[ f_n (x) = a_n x^n + b_{n-1} x^{n-1} \]</p>
+    <p style="font-size:40px"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+        <mfrac>
+          <mn>1</mn>
+          <mn>2</mn>
+        </mfrac>
+      </math></p>    
+      <p><mrow>
+        <mo> (</ mo>
+        <mtable>
+          <mtr>
+            <mtd> <mn> 1 </ mn> </ mtd>
+            <mtd> <mn> 0 </ mn> </ mtd>
+            <mtd> <mn> 0 </ mn> </ mtd>
+          </ mtr>
+          <mtr>
+            <mtd> <mn> 0 </ mn> </ mtd>
+            <mtd> <mn> 1 </ mn> </ mtd>
+            <mtd> <mn> 0 </ mn> </ mtd>
+          </ mtr>
+          <mtr>
+            <mtd> <mn> 0 </ mn> </ mtd>
+            <mtd> <mn> 0 </ mn> </ mtd>
+            <mtd> <mn> 1 </ mn> </ mtd>
+          </ mtr>
+        </ mtable>
+        <mo>) </ mo>
+      </ mrow></p>
+
+
+</section>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+        
+
+        return {
+            beforeStart: function () {
+                MathJax = {
+                    load: ["input/tex", "output/svg"],
+                    tex: {
+                        inlineMath: [['$', '$'], ['\\(', '\\)']]
+                    },svg: {
+                        fontCache: 'global'
+                    }
+                };
+            },
+
+            start: function () {
+                
+               
+                
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    
+
+</style>

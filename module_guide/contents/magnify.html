@@ -1,0 +1,62 @@
+<section id="mgnify-sample" class="content-wrap">
+
+    <div id="magnify1" class="magnify" data-magnify="scale: 300;hover: true">
+        <div class="magnify-target"></div>
+        <div class="glass"></div>
+    </div>
+
+</section>
+
+
+
+<script type="text/javascript">
+    FrameWork.regist(function () {
+
+        var successCount = 0;
+
+        return {
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+
+            }
+        }
+    });
+</script>
+
+
+
+<style type="text/css">
+    #magnify-sample{
+        width: 100%;
+        height: 100%;
+    }
+
+
+    #magnify1 {
+        position: absolute;
+        left: 200px;
+        top: 100px;
+        width:600px;
+        height:400px;
+        background: url('./images/zoom_test.jpg') no-repeat;
+        background-size: 100% 100%;
+    }
+
+    .magnify-target {
+        background: url('./images/zoom_test.jpg') no-repeat;
+        background-size: 100% 100%;
+        border: solid 1px gray;
+    }
+
+</style>

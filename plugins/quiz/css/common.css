@@ -1,0 +1,277 @@
+﻿html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font-family: "nq", serif;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+  content: '';
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+body,
+select,
+input,
+textarea {
+  color: #222;
+  font-family: "nq", serif;
+  font-size: 18px;
+  line-height: normal;
+  font-weight: 400;
+}
+
+/*button reset*/
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+button {
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: normal;
+  overflow: visible;
+  padding: 0;
+  -webkit-appearance: button;
+  /* for input */
+  -webkit-user-select: none;
+  /* for button */
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+input::-moz-focus-inner,
+button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+input[type=text]::-ms-clear {
+  display: none;
+}
+
+div,
+span {
+  will-change: auto;
+}
+
+/*ebook 핸드폰 모바일 페이지 넘김 예외처리*/
+#page_ebook div {
+  will-change: auto;
+}
+
+#toolbar.fullscreen {
+  display: none !important;
+}
+
+/* Make `a` like a button */
+[role="button"] {
+  color: inherit;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  white-space: pre;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+}
+
+
+
+/*글씨*/
+@font-face {
+  font-family: 'nq';
+  src: url('../../../css/NanumSquareRoundR.woff') format('woff');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'nseb';
+  src: url('../../../css/NanumSquareEB.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'bmjua';
+  src: url('../../../css/BMJUA.woff') format('woff');
+}
+
+/*배민주아체*/
+
+.displayNone {
+  display: none;
+}
+
+.clearBoth {
+  background: #000 !important;
+}
+
+.clearBoth::after {
+  display: block;
+  content: " ";
+  clear: both;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+select {
+  padding: .8em .5em;
+  /* 여백으로 높이 설정 */
+  font-family: inherit;
+  /* 폰트 상속 */
+  background: url(./img/ico_selectdrop.png) no-repeat 95% 50%;
+  /* 네이티브 화살표 대체 */
+  border: 1px solid #e5e5e5;
+  border-radius: 0px;
+  /* iOS 둥근모서리 제거 */
+  -webkit-appearance: none;
+  /* 네이티브 외형 감추기 */
+  -moz-appearance: none;
+  appearance: none;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+em {
+  font-style: normal;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body {
+    margin: 1.6cm;
+  }
+}

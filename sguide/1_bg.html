@@ -1,0 +1,28 @@
+<xmp>
+1. 탭(#content1, #content2 …) 내에 슬라이드(.slide1, .slide2 …)가 있거나
+   탭 없이 슬라이드만 있는 경우, 슬라이드에 bg를 걸어 줍니다.
+
+[html]
+<div class="swiper-wrapper">
+    <div class="swiper-slide slide1">
+        …
+    <div class="swiper-slide slide2">
+        …
+
+[css]
+.slide1 { background-image: url('../img_bg/u101_51_1.png'); }
+.slide2 { background-image: url('../img_bg/u101_51_2.png'); }
+
+
+2. 슬라이드 없이 탭만 있는 경우, 탭에 bg를 걸어 줍니다.
+
+[html]
+<div id="content1" class="flex-center show display-target"></div>
+    …
+<div id="content2" class="flex-center show display-target"></div>
+    …
+
+[css]
+#content1 { background-image: url('../img_bg/u101_51_1.png'); }
+#content2 { background-image: url('../img_bg/u101_51_2.png'); }
+</xmp>

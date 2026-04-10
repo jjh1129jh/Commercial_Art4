@@ -1,0 +1,634 @@
+<div class="popcon"><!-- 콘텐츠 팝업 -->
+	<header><h4>용어설명</h4><button class="close"><!-- 닫기 --></button></header>
+	<section>
+	<!-- content -->
+	</section>
+</div>
+
+<div class="pop_doumi">
+
+	<header><h4>활동 도우미</h4><button class="close"><!-- 닫기 --></button></header>
+	
+	<section class="tool_timer"><!-- 타이머/스톱워치 -->
+	
+		<ul class="tab">
+			<li class="on">타이머</li>
+			<li>스톱워치</li>
+		</ul>
+		
+		<div class="body_timer on">
+
+			<button class="option sound on"></button>
+				
+			<div id="timer">
+			
+				<button class="start"><!--시작--></button>
+				<button class="reset dimmed">처음으로</button>	
+				
+				<span class="btn_min">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<div><!-- 분박스 배경 사각 (좌우 슬라이딩이 가능하게 코딩할것) -->
+					<div>
+						<input type="number" min="0" max="30" value="0" />
+						<em>분</em>
+					</div>
+				</div>
+				
+				<div><!-- 초박스 배경 원형-->
+					
+					<div>
+						<!-- 초당 회전 : 초침 애니 표시 영역 -->
+						<ul class="clockline">
+							<li></li>
+						</ul>
+						<div>
+							<input type="number" min="0" max="60" value="0" />
+							<em>초</em>
+						</div>	
+					</div>
+					
+					
+				</div>				
+				
+				<span class="btn_sec">
+					<button class="plus" value="10">+</button>
+					<button class="minus" value="-10">-</button>
+				</span>
+				
+			</div>
+			
+		</div>
+		
+		<div class="body_stopwatch">
+			<button class="reset"><!--처음으로--></button>
+			<button class="start"><!--시작--></button>
+			<button class="option sound on"></button>
+			
+			<div id="watchcode"><!-- 타임뷰 박스(본체) 배경 -->
+				<ul class="shadow">
+					<li class="min">
+						<span>8</span>
+						<span>8</span>
+					</li>
+					<li class="dot">
+						<span></span>
+					</li>
+					<li class="sec">
+						<span>8</span>
+						<span>8</span>
+					</li>
+				</ul>
+				<ul class="digit-clock">
+					<li class="min">
+						<span>0</span>
+						<span>0</span>
+					</li>
+					<li class="dot">
+						<span></span>
+					</li>
+					<li class="sec">
+						<span>0</span>
+						<span>0</span>
+					</li>
+				</ul>
+				<ul class="flip-clock">
+					<li> <!-- Deg -->
+						<div><!-- on -->
+							<span>0</span>
+						</div>
+					</li>
+					<li> <!-- Sec -->
+						<div> <!-- on -->
+							<span class="next" data-digit="0"></span>
+							<span class="current" data-digit="0"></span>
+						</div>
+						<div>
+							<span class="next" data-digit="0"></span>
+							<span class="current" data-digit="0"></span>
+						</div>
+					</li>
+					<li> <!-- Min-->
+						<div>
+							<span class="next" data-digit="0"></span>
+							<span class="current" data-digit="0"></span>
+						</div>
+						<div>
+							<span class="next" data-digit="0"></span>
+							<span class="current" data-digit="0"></span>
+						</div>
+					</li>
+				</ul>
+			</div>
+			
+			<div>
+				<ol>
+				</ol>	
+				<div class="add">
+					<button>+</button>
+					<em>기록하기</em>
+				</div>
+			</div>
+			
+		</div>
+
+	</section><!-- //tool_timer -->
+
+	<section class="tool_acter">
+	
+		<ul class="tab">
+			<li class="on">등록하기</li>
+			<li>발표자 정하기</li>
+			<li>모둠 만들기</li>
+		</ul>
+	
+		<div class="body_listup on">
+				<ul>
+					<li class="scription">등록된 학생 <em>0</em>명</li>
+					<li class="option">
+						<button class="load_ex"></button>
+						<button class="save_ex"></button>
+						<button class="del_all"></button>
+					</li>
+					<li class="selection">
+						<input type="text" placeholder="이름이나 번호를 입력하세요" value="" maxlength="5" />
+						<button>등록</button>
+					</li>
+				</ul>
+				
+				<div>
+					<ol>
+						<!--li><span>홍길동</span><button>x</button></li-->							
+					</ol>
+					
+					<p style="display: none; text-align:center; color: #ccc; ">이름을 등록하시면 여기에 표시됩니다. <em>(외부저장/불러오기 가능)</em></p>
+					
+				</div>
+				
+				
+		</div><!-- //body_listup -->
+		
+		<div class="body_choice">
+
+			<ul class="sub_tab">
+				<li class="on">학생이름으로 정하기</li>
+				<li>지정 번호로 정하기</li>
+
+			</ul>
+
+			<div class="slide on">
+				
+				
+				<button value="1">1명씩</button>
+				<button value="2">2명씩</button>
+				<button value="3">3명씩</button>
+				
+				<span class="btn_nums">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<button class="add"  value="4">4 명씩</button>
+			</div>	
+			
+			<div class="slide">
+
+				<span class="btn_startN">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<input class="start" type="number" min="1" max="100" value="1" />
+				<em>~</em>
+				<input class="end" type="number" min="1" max="100" value="20" />	
+				
+				<span class="btn_endN">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<i class="line"></i>
+				
+				<span class="btn_nums">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<button class="add"  value="4">4 명씩</button>
+
+			</div>	
+			
+			<div class="result">
+			
+				<ol>
+					<li class="scription">발표자 정하기 (<em>1</em>명씩) <span> > </span></li>
+					<li class="selection">
+						<button class="continue">계속 정하기(이어서)</button>
+						<button class="rechoice">다시 정하기</button>
+						<button class="quit">끝내기</button>
+					</li>
+				</ol>
+			
+				<div><p><span>강민희</span></p></div>
+				
+				<dl>
+					<dt>남은 학생 수</dd>
+					<dd><span>16<em>명</em></span><i>/</i>20<em>명</em></dd>
+				</dl>
+				
+				<ul>
+					<!--li><span>홍길동</span><button>x</button></li-->				
+				</ul>
+
+			</div>	
+			
+		</div><!-- //body_choice -->
+			
+		<div class="body_modum">
+
+			<ul class="sub_tab">
+				<li class="on">모둠원 수</li>
+				<li>모둠 수</li>
+
+			</ul>
+
+			<div class="slide on">
+				<button value="1">1 명씩</button>
+				<button value="2">2 명씩</button>
+				<button value="3">3 명씩</button>
+				
+				<span class="btn_nums">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<button class="add"  value="4">4 명씩</button>
+			</div>	
+			
+			<div class="slide">
+
+				<span class="btn_startN">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<input class="start" type="number" min="1" max="100" value="1" />
+				<em>~</em>
+				<input class="end" type="number" min="1" max="100" value="20" />	
+				
+				<span class="btn_endN">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<i class="line"></i>
+				
+				<span class="btn_nums">
+					<button class="plus" value="1">+</button>
+					<button class="minus" value="-1">-</button>
+				</span>
+				
+				<button class="add"  value="4">4 모둠</button>
+
+			</div>	
+			
+			<div class="result">
+			
+				<ol>
+					<li class="scription">모둠 만들기 (<em>4</em>개 모둠) <span> > </span></li>
+					<li class="selection">
+						<button class="remake">다시 만들기</button>
+						<button class="quit">끝내기</button>
+					</li>
+				</ol>
+
+				<div>
+					<h6>1 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>2 모둠</h6>
+					<ul></ul>
+				</div>				
+				<div>
+					<h6>3 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>4 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>5 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>6 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>7 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>8 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>9 모둠</h6>
+					<ul></ul>
+				</div>
+				<div>
+					<h6>10 모둠</h6>
+					<ul></ul>
+				</div>
+			</div>	
+
+		</div><!-- //body_modum -->
+
+	</section><!-- //tool_acter -->
+	
+</div>
+
+<div class="doumi_darker"><!-- 깜깜이 -->
+
+	<header><button class="close"><!-- 닫기 --></button></header>
+	<div class="powerContainer">
+	  <div class="fancy-bulb">
+	  	<div class="left-streaks streaks"></div>
+		<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+			 viewBox="0 0 275.3 413.3" enable-background="new 0 0 275.3 413.3" xml:space="preserve">
+		<g id="off">
+			<path fill="#E2ECF1" d="M137.7,13.7C67.2,13.7,10,70.9,10,141.4c0,58.3,72.8,118.2,79.9,162.3h47.8h47.8
+				c7.1-44,79.9-103.9,79.9-162.3C265.3,70.9,208.2,13.7,137.7,13.7z"/>
+		</g>
+		  <g id="on">
+			<path fill="#FFDB55" d="M137.7,13.7C67.2,13.7,10,70.9,10,141.4c0,58.3,72.8,118.2,79.9,162.3h47.8h47.8
+				c7.1-44,79.9-103.9,79.9-162.3C265.3,70.9,208.2,13.7,137.7,13.7z"/>
+		</g>
+		<g id="outline">
+			<path fill="#F1F2F2" stroke="#38434A" stroke-width="19.1022" stroke-miterlimit="10" d="M168.5,375.5h-61.7c-8.9,0-16-7.2-16-16
+				v-55.8h93.8v55.8C184.6,368.3,177.4,375.5,168.5,375.5z"/>
+			<path fill="#F1F2F2" stroke="#38434A" stroke-width="19.1022" stroke-miterlimit="10" d="M151.2,401.5h-27.1c-3.9,0-7-3.2-7-7v-19
+				h41.1v19C158.2,398.4,155.1,401.5,151.2,401.5z"/>
+			<line fill="none" stroke="#38434A" stroke-width="19.1022" stroke-miterlimit="10" x1="184.6" y1="339.6" x2="90.8" y2="339.6"/>
+			<path fill="none" stroke="#38434A" stroke-width="19.1022" stroke-miterlimit="10" d="M137.7,13.7C67.2,13.7,10,70.9,10,141.4
+				c0,58.3,72.8,118.2,79.9,162.3h47.8h47.8c7.1-44,79.9-103.9,79.9-162.3C265.3,70.9,208.2,13.7,137.7,13.7z"/>
+		</g>
+		<g id="highlight">
+			<path fill="#FFDB55" stroke="#FFFFFF" stroke-width="21.0124" stroke-linecap="round" stroke-miterlimit="10" d="M207.1,89.5
+				c-12.3-16.1-28.4-29.1-46.9-37.8"/>
+			<path fill="#FFDB55" stroke="#FFFFFF" stroke-width="21.0124" stroke-linecap="round" stroke-miterlimit="10" d="M225,121.4
+				c-0.8-2.2-1.8-4.4-2.7-6.5"/>
+		</g>
+		</svg>
+		<div class="right-streaks streaks"></div>
+	</div>
+	<div class="power">
+	  Power
+	</div>
+
+	</div>
+	<script>
+		 $(".power").click(function(){
+		    $(".doumi_darker").toggleClass("active");
+		  });
+	</script>
+	
+	<div>
+		<!--
+		<h4>주목하세요!</h4> 
+		-->
+		<p>지금은 선생님께 시선을 집중하세요.
+	</div>
+	
+</div>
+
+<div class="pop_search">
+
+	<header><h4>본문 검색</h4><button class="close"><!-- 닫기 --></button></header>	
+	
+	<section>
+	
+		<div>
+			<input type="text" value="" placeholder="본문 내용을 검색하세요." />
+			<button>검색</button>
+		</div>
+		
+		<h5>"<em>성공</em>"의 검색결과 총<em>5</em>건.</h5>
+		
+		<div><!-- Auto scroll -->
+		
+			<ul>	<!-- 검색결과  --></ul>
+		
+			<p>검색 결과가 없습니다.</p><!-- 배경이미지 깔리고.. 검색내용 없을때 노출  -->
+
+		</div>
+		
+	</section>
+	<footer></footer>		
+</div>	
+
+<div class="popmap"><!-- 지도 팝업 -->
+	<header><button class="close"><!-- 닫기 --></button></header>
+	<section id="map_box" ondragstart='return false' class="my-pinch-zoom"><!-- 지도 배경 이미지 -->
+	
+		<!--지도 네비게이션 미사용.
+		<div><div></div></div>
+		-->
+	</section>
+	<footer>
+		<button id="btn_zoomin">확대</button>
+		
+		
+		<div id="zoom_controller"><!-- BG -->
+			<button><p>200%</p></button>
+			<span><!-- 트랙 --></span>
+		</div>
+		<button id="btn_zoomout" class="dimmed">축소</button>
+	</footer>
+</div>	
+
+<div class="std_menu"><!-- 스마트수업 목차메뉴 -->
+	<footer>
+		<button class="close">X<!-- 닫기 --></button>
+	</footer>
+	<header>
+		<!-- 수학만 차시메뉴 있음 -->
+	</header>
+	<section>
+	
+		<ol><!--단원별 목록 (자바스트립트로 생성)-->
+			<!--li><button value="100">1. 덧셈</button></li-->
+		</ol>
+		
+		<ul><!--단원별 차시목록 (자바스트립트로 생성)-->
+			<!---li>
+				<button value="801">1차시</button>
+				<h5>시각과 시간을 알아볼까요</h5>
+				<span>
+					<button class="go_ebook">ebook</button>
+					<button class="go_std">스마트수업</button>
+				</span>
+			</li-->
+		</ul>
+	
+	</section>
+</div>
+
+
+<!--계산기-->
+<!--
+<div class="pop_calc">
+
+	<header><h4>계산기</h4><button class="close"></button></header>	
+	
+	<section>
+	
+		<div id=calcView>
+			<div id="calcViewCover">
+				<span id="sig1">123</span><span id="sig2">+</span><span id="sig3">456</span><br><span id="neun">=</span><span id="calcSum">333333</span>
+			</div>
+		</div>
+		<div id=calcBtn>
+			<table>					
+				<tbody>
+					<tr>
+						<td><button value="7" title="7">7</button></td>
+						<td><button value="8" title="8">8</button></td>
+						<td><button value="9" title="9">9</button></td>
+						<td class="fontUp"><button value="+" title="&#43;">&#43;</button></td>		
+					</tr>
+					<tr>
+						<td><button value="4" title="4">4</button></td>
+						<td><button value="5" title="5">5</button></td>
+						<td><button value="6" title="6">6</button></td>
+						<td class="fontUp"><button value="-" title="&#45;">&#45;</button></td>
+					</tr>
+					<tr>
+						<td><button value="1" title="1">1</button></td>
+						<td><button value="2" title="2">2</button></td>
+						<td><button value="3" title="3">3</button></td>
+						<td class="fontUp"><button value="*" title="&#215;">&#215;</button></td>				
+					</tr>
+					<tr>
+						<td class="fontUp"><button value="D" title="&#8592;">&#8592;</button></td>
+						<td><button value="0" title="0">0</button></td>
+						<td class="fontUp"><button value="." title=".">.</button></td>
+						<td class="fontUp"><button value="/" title="&#247;">&#247;</button></td>
+					</tr>					
+					<tr>
+						<td class="col" colspan="2"><button value="C" title="다시 하기">다시 하기</button></td>
+						<td class="fontUp col" colspan="2"><button value="=" title="&#61;">&#61;</button></td>
+					</tr>
+				</tbody>	
+			</table>
+		</div>		
+		
+	</section>
+	<footer></footer>		
+</div>
+-->
+<!--도형-->
+<!--
+<div class="pop_shape">	
+	<button title="닫기"></button>	
+	<div><canvas id="shape-canvas" width="1920" height="968"></canvas></div>
+</div>
+-->
+<!--수 모형-->
+<!--
+<div class="pop_model">
+	<button title="닫기"></button>
+	<div><canvas id="model-canvas" width="1920" height="968"></canvas></div>
+</div>
+-->
+<!--입체 도형-->
+<!--
+<div class="pop_solid">
+	<button title="닫기"></button>
+	<div>
+		<canvas id="solid-canvas" width="1920" height="968"></canvas>
+		
+	</div>
+	<p><button title="전개도 보기">전개도 보기</button></p>
+</div>
+-->
+<!--전개도 팝업-->
+<!--
+<div class="pop_planar">
+	<header><h4>전개도 보기</h4>
+	<button title="닫기"></button>
+	</header>
+	<section>		
+		
+	</section>
+	<footer><span>1</span>&nbsp;/<span>1</span></footer>
+</div>
+-->
+
+
+<!-- 진도 보기 -->
+<div class="pop_jindo">
+	<header>
+		<h4>진도 보기</h4><button class="close"><!-- 닫기 --></button>
+	</header><!-- header -->
+	
+	<section>
+		<div><!-- ment area --></div>
+		<span>
+			<button class="btn-add" title="저장">저장</button>
+			<button class="btn-remove" title="선택 삭제">선택 삭제</button>
+		</span>
+	</section>
+</div>
+
+<div class="dialogue"><!-- 다이얼로그 -->
+
+	<header>
+		<h4>용어설명</h4><button class="close"><!-- 닫기 --></button>
+	</header><!-- header -->
+	
+	<section>
+		<div><!-- ment area --></div>
+		<span>
+			<button>확인</button>
+			<button>취소</button>
+		</span>
+	</section>
+	
+
+	
+</div>
+<div class="dialogue_memo"><!-- 다이얼로그_new -->
+
+	<header>
+		<h4>용어설명</h4><button class="close"><!-- 닫기 --></button>
+	</header><!-- header -->
+	
+	<section>
+		<div><!-- ment area --></div>
+		<span>
+			<button>저장</button>
+			<button>삭제</button>
+			<button>취소</button>
+		</span>
+	</section>
+</div>
+<div class="dialogue_link"><!-- 다이얼로그_new -->
+
+	<header>
+		<h4>자료 링크 편집</h4><button class="close"><!-- 닫기 --></button>
+	</header><!-- header -->
+	
+	<section>
+		<div><!-- ment area --></div>
+		<span>
+			<button>저장</button>
+			<button>삭제</button>
+			<button>취소</button>
+		</span>
+	</section>
+</div>

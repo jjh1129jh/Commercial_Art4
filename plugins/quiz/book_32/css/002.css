@@ -1,0 +1,7 @@
+@charset "UTF-8";
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(7) .image { position: relative; width: 535px; height: 535px; background: url(../img/tc-3-2-9-02.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(7) .text { width: calc(100% - 40px - 535px); }
+
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(9) .image { position: relative; width: 540px; height: 540px; background: url(../img/tc-3-2-9-03.png) no-repeat center/contain; }
+#game .jsmun ul.levelLayer>li.quizLayer:nth-child(9) .text { width: calc(100% - 40px - 540px); }

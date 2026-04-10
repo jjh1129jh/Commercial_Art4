@@ -1,0 +1,59 @@
+<section id="three-sample" class="content-wrap">
+
+    <div class="three-viewer" data-three-viewer="src: './glb/Chojijin.glb'"></div>
+
+    <select>
+        <option value="Chojijin.glb">Chojijin</option>
+        <option value="Copper_sword.glb">Copper_sword</option>
+        <option value="miruk1.glb">miruk1</option>
+        <option value="SeoggaTower.glb">SeoggaTower</option>
+        <option value="Stone_Knife.glb">Stone_Knife</option>
+        <option value="Um_house.glb">Um_house</option>
+    </select>
+    
+</section>
+
+<script type="text/javascript">
+
+    FrameWork.regist(function () {
+        
+        return {
+            beforeStart: function () {
+
+            },
+
+            start: function () {
+                $("select").on("change", function ( e ) {
+                    var src = './glb/'+ $(this).val();
+                    $(".three-viewer").threeViewer("changeModel", src);
+                })
+            },
+
+            update: function () {
+
+            },
+
+            destroy: function () {
+                
+            }
+        }
+    });
+</script>
+
+
+<style type="text/css">
+    
+    .three-viewer {
+        position: absolute;
+        left:10px;
+        top:10px;
+        width:800px;
+        height:550px;
+        border: solid 1px gray;
+    }
+    select{
+        position: absolute;
+        left:20px;
+        top:20px;
+    }
+</style>

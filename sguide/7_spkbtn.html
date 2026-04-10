@@ -1,0 +1,127 @@
+<xmp>
+한 화면에 여러개 audio 버튼 있는 경우
+[html]
+<div id="content1" class="flex-center">
+    <div id="sequence1" class="sequence swoman" data-p5play="loop: true; autoPlay: false; area: [189, 200]; fileList: '$aniList'"></div>
+    <div id="text1">
+        <div class="sentenceB">
+            <em>(몇십)×(몇)의 계산 원리를 이해할 수 있습니다.</em>
+        </div>				
+        <div class="sentenceB">
+            <em>받아올림이 없는 (몇십몇)×(몇)의 계산 원리를 이해할 <br/>수 있습니다.</em>
+        </div>
+        <div class="sentenceB">
+            <em>받아올림이 있는 (몇십몇)×(몇)의 계산 원리를 이해할 <br/>수 있습니다.</em>
+        </div>
+    </div>
+    <div id="audio1" class="audio-control" data-audio-control="src: 'L4/pds_data/media/mp3/u402_21_01.mp3';"></div>
+    <div id="audio2" class="audio-control" data-audio-control="src: 'L4/pds_data/media/mp3/u402_21_02.mp3';"></div>
+    <div id="audio3" class="audio-control" data-audio-control="src: 'L4/pds_data/media/mp3/u402_21_03.mp3';"></div>
+    <div id="spk1" class="button spk btn-over" data-button="toggle: true;"></div>
+    <div id="spk2" class="button spk btn-over" data-button="toggle: true;"></div>
+    <div id="spk3" class="button spk btn-over" data-button="toggle: true;"></div>
+</div>			
+[js]
+
+return {        
+    importJS: ['comm/js/common.js'],
+    aniList: [['comm/sequence/woman', '0001.png', 40, 'woman']],		
+    beforeStart: function () {            
+    },
+
+    start: function () {
+        var letAudio = setSeqAudioEvents([
+            { spk: $('#content1 #spk1'), audio: $('#audio1'), seq: [ $('#sequence1') ] },
+            { spk: $('#content1 #spk2'), audio: $('#audio2'), seq: [ $('#sequence1') ] },
+            { spk: $('#content1 #spk3'), audio: $('#audio3'), seq: [ $('#sequence1') ] }
+        ]);
+        
+        //연속재생
+        mediaSubControl.relay([
+             { btn: $('#content1 #spk1'), media: $('#audio1') },
+             { btn: $('#content1 #spk2'), media: $('#audio2') },
+             { btn: $('#content1 #spk3'), media: $('#audio3') }
+        ])
+        
+        $('.spk').on(click, function (e) {
+            var this_id = $(this).attr("id");
+            letAudio.forEach(function (elem, index) {
+                //console.log(idx[0],elem.spk[0]);
+                if(this_id != elem.spk.attr("id")){                        
+                    elem.spk.removeClass("active");
+                    elem.audio.audioControl('stop');
+                }
+            });
+        });            
+    },
+
+    update: function () {            
+    },
+
+    destroy: function () {
+        $("#sequence1, #spk1, #spk2, #spk3").off("click");
+    }
+}
+
+
+
+한 화면에 한개 audio 버튼 있는 경우
+[html]
+<div id="audio1" class="audio-control audio1" data-audio-control="src: 'L1/pds_data/media/mp3/u102_21_1_01.mp3';"></div>
+<div id="spk1" class="button spk btn-over" data-button=""></div>
+
+
+[js]
+return {
+    importJS: ['comm/js/common.js'],
+    beforeStart: function () { },
+    start: function () {		
+        var letAudio = setSeqAudioEvents([
+            { spk: $('#spk1'), audio: $('#audio1') }
+        ]);
+    },    
+    update: function () { },
+    destroy: function () {        
+    }
+}
+
+
+[css]
+.spk {
+    position: absolute;
+    …
+}
+
+[mp3 time 구간 설정] [예  ?bcode=mat61&std=102_41]
+주의사항 target element 들을 div로 감싸줘야함. 인덱스 체크
+
+<div id="audio1" class="audio-control" data-audio-control="src: 'L1/pds_data/media/mp3/u102_21-1.mp3'; section: '$section1';"></div>
+<div id="audio2" class="audio-control" data-audio-control="src: 'L1/pds_data/media/mp3/u102_21-2.mp3'; section: '$section2';"></div>
+
+FrameWork.regist(function () {
+
+    return {
+        importJS: ["comm/js/common.js"],
+        section1: [
+            '00:00:0.900'
+        ],
+        section2: [
+            '00:00:0.100'
+        ],
+        beforeStart: function () { },
+        start: function () {
+            setHeadingText.init();
+            var retAni = setAnimationEvents([
+				{ btn: $(‘#spk1'), mp3: $('#audio1'), target: [$('.타겟1')]},
+				{ btn: $(‘#spk2'), mp3: $('#audio2'), target: [$('.타겟2')]}
+			]);
+			setAnimationResetEvents(retAni);
+
+        },
+        update: function (e) { },
+        destroy: function () { }
+    }
+});
+
+
+</xmp>

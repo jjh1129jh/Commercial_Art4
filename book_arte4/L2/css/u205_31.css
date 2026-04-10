@@ -1,0 +1,214 @@
+﻿@charset "UTF-8";
+
+.sub-title span{
+    background-color: #f26b6b;
+}
+
+#content2 .border-none {
+    position: absolute;
+    top: 96px;
+    left: 639px;
+    width: 510px;
+    padding: 40px;
+    font-size: 42px;
+    line-height: 130%;
+    z-index: 3;
+}
+#content4 .border-none {
+    position: absolute;
+    top: 96px;
+    left: 584px;
+    width: 510px;
+    padding: 40px;
+    font-size: 42px;
+    line-height: 130%;
+    z-index: 3;
+}
+#content3 .border-line, #content4 .border-line {
+    width: 420px;
+}
+
+#content2 .img-caption {
+    margin-left: 590px;
+}
+#content4 .img-caption {
+    margin-left: 820px;
+}
+.cont-wrap{
+    margin-top:0px;
+}
+
+.flex-wrap{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 30px;
+    align-items: stretch;
+}
+
+.inner-img-wrap {
+    margin: 90px 0 0 190px;
+}
+
+.inner-img-wrap .art-image{
+    width: 1250px;
+    height: 603px;
+}
+
+#content1 .art1 {
+    width:508px;
+    height:484px;
+    position: absolute;
+    top:196px;
+    left:100px;
+    background: url(../img_std/u205_31_1.png) center center no-repeat;
+    background-size: 100%;
+}
+#content3 .art1 {
+    width:508px;
+    height:484px;
+    position: absolute;
+    top:196px;
+    left:100px;
+    background: url(../img_std/u205_31_3.png) center center no-repeat;
+    background-size: 100%;
+}
+#content1 .art2, #content3 .art2 {
+    width: 200px;
+    height: 240px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background: url(../img_std/u201_41_2.png) center center no-repeat;
+    background-size: 100%;
+}
+
+#content1 .textbox{
+    border: 12px solid #d9d9d9;
+    border-radius: 150px;
+    padding: 20px 40px;
+    position: absolute;
+    top: 640px;
+    left: 156px;
+    color: #000;
+    background: #fff;
+    font-size: 67px;
+}
+#content3 .textbox{
+    border: 12px solid #d9d9d9;
+    border-radius: 150px;
+    padding: 20px 40px;
+    position: absolute;
+    top: 640px;
+    left: 136px;
+    color: #000;
+    background: #fff;
+    font-size: 67px;
+}
+#content1 .custom, #content3 .custom {
+    position: absolute;
+    right: 130px;
+    top: 190px;
+    width: 1150px;
+    height: 650px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+#content1 .border-line, #content3 .border-line{
+    width:49%;
+    height:43%;
+    font-size: 45px;
+    display: flex;
+    align-items: center;
+}
+
+#content1 .border-line::before, #content3 .border-line::before {
+    position: absolute;
+    top: -30px;
+    left: 10px;
+    width: 70px;
+    height: 50px;
+    font-size: 40px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 44px;
+    border: 3px solid #00baf2;
+    border-radius: 20px;
+    background-color: #fff;
+    line-height: 46px;
+}
+
+#content1 .no1::before, #content3 .no1::before{
+    content:'1';
+}
+#content1 .no2::before, #content3 .no2::before{
+    content:'2';
+}
+#content1 .no3::before, #content3 .no3::before{
+    content:'3';
+}
+#content1 .no4::before, #content3 .no4::before{
+    content:'4';
+}
+
+#content2 .inner-img-wrap .art-image{
+    background: url(../img_std/u205_31_2.png) center center no-repeat;
+    background-size: 100%;
+}
+#content3 .inner-img-wrap .art-image {
+    background: url(../img_std/u205_31_3.png) center center no-repeat;
+    background-size: 100%;
+}
+#content4 .inner-img-wrap .art-image {
+    background: url(../img_std/u205_31_4.png) center center no-repeat;
+    background-size: 100%;
+}
+
+#content2 .border-line, #content4 .border-line {
+    position: absolute;
+    top: 40px;
+    left: 0px;
+    width: 420px;
+    text-align: center;
+    z-index: 3;
+}
+
+.sub-txt.bull-box{
+    padding-left: 200px;
+}
+
+.sub-txt .num-box{
+    position: relative;
+    display: inline-block;
+    font-size: 50px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 140%;
+    border-radius: 20px;
+    vertical-align: baseline;
+    top: -5px;
+    margin-left: -200px;
+    width: 180px;
+    background-color: #f48e91;
+}
+
+.sub-txt .num-box span{
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 52px;
+    font-size: 50px;
+    font-weight: 700;
+    color: #f48e91;
+    text-align: center;
+    line-height: 104%;
+    border-radius: 50%;
+    vertical-align: middle;
+    top: -5px;
+    background-color: #fff;
+}

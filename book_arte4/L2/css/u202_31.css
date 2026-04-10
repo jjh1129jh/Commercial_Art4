@@ -1,0 +1,343 @@
+﻿@charset "UTF-8";
+
+.flex-wrap {
+    position: relative;
+    display: flex
+;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    align-items: stretch;
+    gap: 40px;
+    margin-top: 0px;
+}
+
+#content1 .inner-img-wrap .art-image.c {
+    width: 1650px;
+    height: 520px;
+    background: url(../img_std/u201_31_1_1.png) center center no-repeat;
+    background-size: 96%;
+}
+
+.flex-wrap.center{
+    align-items: center;
+}
+
+.ans-circle{
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 5px solid #ff0000;
+    border-radius: 50%;
+    display: none;
+}
+.ans-circle.show{
+    display: block;
+}
+.ans-circle.a {
+    width: 50px;
+    height: 50px;
+    top: 162px;
+    right: 160px;
+}
+.ans-circle.b{
+    width: 50px;
+    height: 50px;
+    top: 244px;
+    right: 274px;
+}
+
+.custom{
+    margin-top: 30px;
+    width: 1650px;
+    height: 278px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.custom .leftbox{
+    width:700px;
+    height:100%;
+}
+
+.custom .rightbox{
+    width:740px;
+    height:100%;
+}
+
+.custom .bull-o{
+    margin-top: 0px;
+    color: #111111;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 130%;
+}
+
+.custom .sub-txt.bull-o::before{
+    position: absolute;
+    content: "";
+    width: 22px;
+    height: 22px;
+    left: 16px;
+    top: 22px;
+    border-radius: 50%;
+    background-color: #f26b6b;
+}
+
+#content1 .btn-zoomin {
+    position: absolute;
+    width: 214px;
+    height: 121px;
+    top: 540px !important;
+    right: 50px !important;
+    background: url(../img_std/clicking_ans.png) center no-repeat;
+}
+.center_text{
+    color: #111111;
+    font-size: 73px;
+    font-weight: 800;
+    line-height: 130%;
+    font-family: "pret", serif;
+    vertical-align: baseline;
+    position: absolute;
+    top:240px;
+    left:50%;
+    transform: translateX(-50%);
+}
+
+.sub-title span{
+    background-color: #00b2eb;
+}
+
+#content1 .art-image {
+    position: absolute;
+    top: 380px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1300px;
+    height: 340px;
+    background: url(../img_std/u201_31_1_1.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+
+#content2 .making-wrap.grid-row {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+#content2 .sub-txt::after {
+    position: absolute;
+    top: 12px;
+    left: 760px;
+    content: '활동지 78, 79쪽';
+    background-color: #c5e0b4;
+    font-size: 30px;
+    line-height: 130%;
+    padding: 8px 30px;
+    border-radius: 30px;
+}
+
+/* 만드는 방법 */
+#content2 .making-wrap .making-img{
+    width: 530px;
+    height: 530px;
+    border-radius: 20px;
+    border: 2px solid #cececf;
+}
+#content2 .making-wrap .making-img.a{
+    background: url(../img_std/u201_31_2.jpg) center no-repeat;
+    background-size: cover;
+}
+#content2 .making-wrap .making-img.b{
+    background: url(../img_std/u201_31_3.jpg) center no-repeat;
+    background-size: cover;
+}
+#content2 .making-wrap .making-img.c{
+    background: url(../img_std/u201_31_4.jpg) center no-repeat;
+    background-size: cover;
+}
+#content3 .making-wrap.grid-row {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+#content2 .cbtn {
+    position: absolute;
+    width: 331px;
+    height: 120px;
+    right: 113px;
+    top: 3px;
+    background: url(../img_std/explanation.png) no-repeat center / contain;
+    z-index: 5;
+    cursor: pointer;
+}
+
+#content2 .boxarea{
+    position: absolute;
+    display: none;
+    width: 1920px;
+    height: calc(100% - 60px);
+    left: calc(50% - 1920px / 2);
+    top: 0px;
+    overflow: hidden;
+    background: #fff;
+    z-index: 100;
+    will-change: auto;
+    z-index: 99;
+}
+#content2 .area{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+#content2 .area h3 {
+    position: absolute;
+    top: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: 700;
+    text-align: center;
+}
+#content2 .area p {
+    position: absolute;
+    bottom: 330px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 67px;
+    font-weight: 600;
+    text-align: center;
+    padding: 100px 50px;
+    border: 8px solid #dedede;
+    border-radius: 40px;
+    width: 1660px;
+}
+
+#content2 .making-wrap .txt {
+    width:94%;
+}
+
+#content2 .ebtn {
+    cursor: pointer;
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    right: 0px;
+    top: 20px;
+    background: url(../img_std/btn_close.png) no-repeat center / contain;
+    z-index: 100;
+}
+
+#content3 .video-play-btn {
+    position: absolute;
+    top: 0px;
+    left: 1360px;
+    z-index: 5;
+}
+
+
+
+#content3 .textbox{
+    z-index: 3;
+    position: absolute;
+    font-size:44px;
+
+    border-radius: 20px;
+
+}
+#content3 .t1{
+    top: 120px;
+    left: 264px;
+    border: 2px solid #cececf;
+    padding:20px 20px 20px 60px;
+}
+#content3 .t2 {
+    bottom: 40px;
+    left: 544px;
+    background-color: #e7e6e6;
+    padding: 10px 30px;
+    text-align: center;
+}
+#content3 .textbox span{
+    position: relative;
+    width:100%;
+    height:100%;
+}
+
+#content3 .making-wrap {
+    position: relative;
+    margin-top: 150px;
+    padding: 20px 0px;
+}
+
+#content3 .textbox .span1::before{
+    font-size: 50px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: -200px;
+    content:'준비물';
+    z-index: 10;
+    padding: 20px 30px;
+    background: #9156af;
+    border-radius: 100px;
+    color:#fff;
+}
+
+#content3 .textbox .span2::before {
+    width: 108px;
+    height: 90px;
+    position: absolute;
+    top: 19%;
+    transform: translateY(-50%);
+    left: -170px;
+    content: '';
+    background: url(../img_std/u201_31_8_2.png) center no-repeat;
+}
+
+
+
+/* 만드는 방법 */
+#content3 .making-wrap .making-img{
+    width: 400px;
+    height: 300px;
+    background: url(../img_std/u104_31_4_1.jpg) center no-repeat;
+    background-size: cover;
+    border: 2px solid #cececf;
+    border-radius: 20px;
+}
+#content3 .making-wrap .making-img.a{
+    background: url(../img_std/u201_31_5.jpg) center no-repeat;
+    background-size: cover;
+}
+#content3 .making-wrap .making-img.b{
+    background: url(../img_std/u201_31_6.jpg) center no-repeat;
+    background-size: cover;
+}
+#content3 .making-wrap .making-img.c{
+    background: url(../img_std/u201_31_7.jpg) center no-repeat;
+    background-size: cover;
+}
+#content3 .making-wrap .making-img.d{
+    background: url(../img_std/u201_31_8.jpg) center no-repeat;
+    background-size: cover;
+}
+
+#content4 .inner-img-wrap .art-image {
+    width: 850px;
+    height: 583px;
+    background: url(../img_std/u201_31_9.jpg) center center no-repeat;
+    background-size: 100%;
+}
+
+#content5 .inner-img-wrap .art-image {
+    width: 730px;
+    height: 723px;
+    background: url(../img_std/u201_31_10.jpg) center center no-repeat;
+    background-size: 100%;
+}

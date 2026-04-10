@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko" data-whatinput="keyboard" data-whatintent="mouse" class="whatinput-types-initial fa-events-icons-ready whatinput-types-keyboard">
+<head>
+	<title>교사용 전자저작물</title>
+	<meta charset="UTF-8">	
+	<meta name="description" content="교사용 전자저작물">
+	<meta name="keywords" content="2022개정, 교사용, 전자저작물">
+	<!-- metas -->
+	<meta name="autocomplete" content="off">
+	<meta name="format-detection" content="telephone=no">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+	<!-- favicon -->
+     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon"> 
+	<link rel="stylesheet" href="./css/common.css?v=0506001">
+	<link rel="stylesheet" href="./css/Viewer15.css?v=0506002">
+	<link rel="stylesheet" href="./css/common-ui/plugin.css">
+	<link rel="stylesheet" href="./css/common-ui/common-ui.css">
+
+	<script type="text/javascript" src="./js/jquery_3.3.1.min.js"></script>
+	<script type="text/JavaScript" src="./js/jquery-ui.1.12.1.js"></script>
+	<script type="text/JavaScript" src="./js/print.min.js"></script>
+	<script type="text/JavaScript" src="./js/jquery-animate-css-rotate-scale.js"></script>
+	<script type="text/JavaScript" src="./js/jquery.ajax-cross-origin.min.js"></script>
+	<script type="text/javascript" src="./js/TweenMax.js" ></script>
+	<script type="text/javascript" src="./js/bluebird.js" ></script>
+	<script type="text/javascript" src="./js/fabric.js" ></script>
+
+	<script type="text/javascript" src="./js/pinch-zoom.umd.js"></script>
+
+	<script type="text/javascript" src="./js/lodash.js"></script>
+
+	<script type="text/javascript" src="./js/common-ui/plugin.js"></script>
+	<script type="text/javascript" src="./js/common-ui/common-ui.js"></script>
+
+	<script type="text/javascript" src="./js/jquery.placeholder.js"></script>
+
+	<script src="./js/jquery.marquee.js"></script>
+
+	<!-- MiniColors -->
+	<script type="text/javascript" src="./js/ColorPickerMiniColors/jquery.minicolors.js"></script>
+	<link rel="stylesheet" href="./js/ColorPickerMiniColors/jquery.minicolors.css?v=0506002">
+
+	<!-- 판서 -->
+	<script type="text/javascript" src="./js/bookDrawing.js"></script>
+	
+
+	<!-- 전자저작물 전용 자바스크립트 -->	
+	<script id="Viewer" type="text/javascript"></script>	
+</head>
+<body oncontextmenu='return true' onselectstart='return false'>
+
+<div id="scale_layer" style="width:100%;height:100%;overflow:hidden;">
+	<div id="wrap">
+
+		<div id="page_home"></div><!--- // #page_home 홈화면 끝-->
+		<div id="page_ebook"  ondragstart='return false'></div><!--- // #page_ebook  이북 끝-->
+		<div id="page_std"></div><!--- // #page_elearn end. 스마트수업 끝 -->
+		<div id="page_pds"></div><!--- // #page_pds 자료실 끝-->
+		<div id="page_game"></div><!--- // #page_game 게임 페이지 끝-->
+		<div id="page_special"></div><!--- // #page_special 특화자료 페이지 끝-->
+		<div id="page_guide"></div><!--- // #page_guide 이용안내 페이지  끝-->
+		<div id="page_book_guide"></div><!--- // #page_bookguide 이책의 구성과 특징 페이지  끝-->
+		<div id="page_iframe"><div class="iframe_bg"></div><iframe id="iframe" src=""></iframe></div>
+		<div id="page_mp4"></div><!--// mp4단독 실행 페이지-->
+
+		<div id="canvas_frame">			
+			<div><!-- 판서 외곽 프레임 --></div>
+			<button title="판서 가리기"></button>
+		</div>
+
+		<!-- 차시 표시 -->
+		<div id="sectbar"><div class="bar"></div><div class="bubble"></div></div>
+
+		<div id="toolbar" class="ebook active">
+			<ul><!-- 신규 추가 -->
+				<li><button class="tool_home" data-tooltip="홈" title="홈"></button></li>
+				<li class="only_ebook"><button class="tool_menu" data-tooltip="차례" title="차례"></button></li>
+				<li><button class="tool_pds" data-tooltip="자료실" title="자료실"></button></li>
+				<li class="only_ebook"><button class="tool_bookmark" data-tooltip="북마크" title="북마크"></button></li>
+				<li><button class="tool_help" data-tooltip="사용 안내" title="사용 안내"></button></li>
+			
+				<li><div class="dash"></div></li>
+				
+				<li class="only_ebook"><button class="tool_search" data-tooltip="본문 검색" title="본문 검색"></button></li><!-- 풀모드 클래스명 full 추가되고 아이콘 변경됨. -->
+				<li><button class="tool_memo_new" data-tooltip="메모장" title="메모장"></button></li>
+				<li class="only_ebook"><button class="tool_fullpage" data-tooltip="단면/양면" title="단면/양면"></button></li>
+				<li><button class="tool_pen" data-tooltip="펜 쓰기" title="펜 쓰기"></button>
+
+					<ul id="palette_pen">
+						<li class="draw">
+							<button class="on" title="쓰기 모드" ></button>
+						</li>
+						<li class="del">
+							<button title="지우개"></button>
+							<em>되돌리기</em>
+							<em>전체삭제</em>
+							<!--ol>
+								<li><button value="left"></button></li>
+								<li><button value="right"></button></li>
+								<li><button value="both"></button></li>
+								<li><button value="clear"></button></li>
+							</ol-->
+						</li>
+						<li class="width">
+							<!-- <button value="1" title="펜 두께"></button> -->
+							<ol>
+								<li><input type="range" min="0" max="100" step="1" value="100" /></li>
+							</ol>
+							<!-- <ol>
+								<li><button value="20"></button></li>
+								<li><button value="15"></button></li>
+								<li><button value="10"></button></li>
+								<li><button value="5"></button></li>
+								<li><button value="1"></button></li>
+							</ol> -->
+						</li>
+						<li class="color">
+							<button value="#000" title="펜 컬러"></button>
+							<ol>
+								<li><button value="#000000"></button></li>
+								<li><button value="#fd0012"></button></li>
+								<li><button value="#fea82b"></button></li>
+								<li><button value="#ffe239"></button></li>
+								<li><button value="#3f9d22"></button></li>
+								<li><button value="#1399d6"></button></li>
+								<li><button value="#1534b0"></button></li>
+								<!--li class="selected"><button value="#000"></button></li>
+								<li class="add">
+									<button value=""></button>
+									<input type="text" class="form-control colorPicker" name="bgColor" style="display: block;" />
+								</li-->
+							</ol>
+						</li>
+						<!-- <li class="opacity">
+							<button title="불투명도">100%</button>
+							<ol>
+								<li><input type="range" min="0" max="100" step="1" value="100" /></li>
+							</ol>
+						</li>
+						<li class="visible_continue">
+							<button title="판서 계속보기"></button>
+						</li> -->
+					</ul>
+
+				</li>
+				<li><button class="tool_board" data-tooltip="칠판" title="칠판"></button></li><!-- 신규 추가 -->
+				<li><button class="tool_jindo" data-tooltip="진도 저장" title="진도 저장"></button></li>
+				<li><button class="tool_link_new" data-tooltip="자료 링크" title="자료 링크"></button></li>
+				
+				<!-- <li class="only_ebook"><button class="tool_print" title="인쇄"></button></li>
+				<li>
+					<button class="tool_doumi" title="활동 도우미"></button>
+
+					<ul id="palette_doumi">
+						<li><button class="timer" title="타이머">타이머</button></li>
+						<li><button class="acter" title="발표자">발표자</button></li>
+						<li><button class="darker" title="깜깜이">깜깜이</button></li>
+					</ul>
+
+				</li> -->
+			
+				<li><div class="dash"></div></li>
+				
+				<!-- 신규 추가 -->
+				<!-- <li><button class="tool_group" data-tooltip="모둠 설정" title="모둠 설정"></button></li>
+				<li><button class="tool_acter" data-tooltip="활동 시킴이" title="활동 시킴이"></button></li>
+				<li><button class="tool_timer" data-tooltip="타이머" title="타이머"></button></li>
+				<li><button class="tool_stopwatch" data-tooltip="스톱워치" title="스톱워치"></button></li> -->
+				<li><button class="tool_darker" data-tooltip="깜깜이" title="깜깜이"></button></li>
+
+				<li><button id="move_toolbar" data-tooltip="툴바 이동" title="툴바 이동">툴바 이동</button></li>
+			</ul>
+			
+			<button id="show_toolbar" data-tooltip="수업 도우미" title="수업 도우미">수업 도우미</button>
+
+			
+
+		</div>		
+		
+		<div id="popup"></div><!--//#popup 팝업모음 끝-->
+		<canvas id="canvasPrint" width="807" height="1000"></canvas>
+		<p id="print"></p>
+	</div><!-- // #wrap -->
+</div><!-- // #scale_layer -->
+<script>
+	//리사이징 추가부분
+	var scale, real_height;	
+	var Book = { "src": "abc202250", "code":"arte4", "sampleDan":"", "isZeroDan":false, "isMidDan":false, "isSbook":false, "isChasiNextAlert":false, "debug":false, "sguide":true,"scorm":false,"student":false,"mp4":"","isBtnDrag": false};
+	var srcname = "./js/abc202250Viewer.min.js";
+	if(Book.debug)  srcname = "./js/abc202250Viewer.js";
+	document.getElementById("Viewer").src = srcname;
+	
+
+
+	/*샘플진입*/
+	let setGohome = function(){
+		this.Lno = Math.floor(Ui.now.mcode/1000);
+		$("#page_home>section>div>ol>li:nth-child("+this.Lno+") button").trigger(click);
+	}
+	$("#page_home").on("gohome", function(){
+		setGohome();
+	});
+	
+	
+
+</script>
+</body>
+</html>

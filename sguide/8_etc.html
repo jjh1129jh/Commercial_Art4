@@ -1,0 +1,530 @@
+<xmp>
+****차시코드 규칙****
+탭 or 슬라이드 101_11_1, 101_11_2
+탭 + 슬라이드 101_11_1_1, 101_11_1_2
+
+****유의사항 sub-page1,sub-page2 class 를 붙일때 꼭 확인****
+ 
+ <div id="swiper1" class="swiper sub-page1" data-swiper="speed: 600;navigation: {'nextEl': '#swiper1 .swiper-button-next', 'prevEl': '#swiper1 .swiper-button-prev'};pagination: {'el': '#swiper1 .swiper-pagination'};">
+    <div class="swiper-content">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide slide1">
+                <div id="tab1" class="tabmenu sub-page2" data-tabmenu="">{내용}</div>
+            </div>
+            <div class="swiper-slide slide2">
+                <!-- 슬라이드2 -->
+            </div>       
+        </div>
+    </div>				
+    <div class="swiperBtn swiper-pagination ball2"></div>
+</div>
+
+1) 슬라이드 + 탭   슬라이드(sub-page1) 탭(sub-page2) 
+2) 탭(sub-page1)
+3) 슬라이드(sub-page1)
+4) 서브탭은 제외(class 적용 안함.)
+
+****파일명 규칙****
+탭 or 슬라이드 + 서브탭 101_11_1-1.mp4, 101_11_1-2.mp4, 101_11_1-3.mp4
+탭 or 슬라이드 + mp3 or mp4 여러개 101_11_1_1_01.mp3, 101_11_1_1_02.mp3
+
+****특수기호****
+＋ － × ÷ ＝ ＜ ＞ →  · ●
+
+****상단 지시문****
+<div class="mainQuestion type1">
+    <div class="ico-activity"><span class="text">1</span></div>
+    { 문구 }
+</div>
+- 위 예시는 활동 1 지시문. 숫자는 span.text 안의 문구를 수정해 사용.
+- 확인은 위 예시에서 .ico-activity 를 .ico-check 로 수정해 사용.
+
+<div class="mainQuestion subheading">
+    <span class="number">357</span>과 <span class="number">514</span>는 각각 몇백몇십쯤일지 말해 보세요.
+</div>
+- 상단 지시문 아래 불릿 달린 지시문은 위 예시와 같이 .mainQuestion에 .subheading 을 붙여 사용.
+- 위와 같이 지시문 내 숫자, 수학 기호(특수문자)는 span.number 로 감싸줄 것.
+
+****정답/다시 하기****
+<div class="button btn-over btnShowAns answer-btn" data-button="">
+    <span>정답</span>
+</div>
+
+setShowAnsEvent($container, $btnShowAns);
+
+- 정답 버튼으로 컨트롤 할 요소에 .js-targ 를 붙여 사용. 정답 버튼으로 .js-targ 를 붙인 요소에 .active 를 토글.
+- 이 외 기능이 필요한 경우 setBtnShowAnsEvent($btnShowAns, callback) 로 대체해 사용하거나 직접 구현.
+
+****예시 박스****
+<div class="button exPurpleBox exBox1" title="예시" data-button="toggle: true;">
+    <div class="exHead">
+        <div class="exIcon" title="예시버튼">예시</div>
+    </div>
+    <div class="exContent">
+        <div class="exAnswer">
+            <div class="mark-ex_blue"></div>
+            { 문구 삽입 }
+        </div>
+    </div>
+</div>
+
+****우상단 버튼 + 팝업 ****
+<div class="button btn-modal btn-illust btn-over" title="삽화" data-target="{ 고유한 팝업 선택자 }" data-button=""></div>
+
+<div class="modal modal-1">
+    <div class="modal-wrap">
+        <div class="modal-content">
+            { 내용 }
+        </div>
+        <div class="button btn-close" data-button=""></div>
+    </div>
+</div>
+
+- 위 예시는 삽화 버튼과 팝업. 종류에 따라 바튼 선택자를 다음과 같이 바꾸어 사용: 표 버튼(.btn-table), 개념 버튼(.btn-concept), 삽화 버튼(.btn-illust), 그림 버튼(.btn-draw), 도형 버튼(.btn-figure)
+- 버튼과 팝업 마크업은 연달아 배치하는 게 관리에 용이하나, 꼭 그렇게 해야만 작동하는 건 아님.
+- 렌더링 순서에 따라 쌓이도록 가급적 컨테이너 마지막 쪽에 붙이는 게 유리함.
+
+※ 계산기는 위와 달리 팝업 html 없이 아래 버튼만으로 사용.
+<div id="calc" class="button btn-calc btn-over" data-button="" title="계산기">계산기</div>
+
+****순차 애니메이션 기능****
+var eventItemsArr = [
+    {
+        btnAns: $('.slide1 .btnShowAns'),
+        btn:    $('.slide1 .qBox__act-1'),
+        imgs:   [ $('.slide1 .figure-1'), $('.slide1 .figure-2'), $('.slide1 .figure-3'), $('.slide1 .qBox__act-1') ],
+        t:      2000
+    },
+    {
+        btnAns: $('.slide2 .btnShowAns'),
+        btn:    $('.slide2 .qBox__act-1'),
+        imgs:   [ $('.slide2 .figure-1'), $('.slide2 .figure-2'), $('.slide2 .figure-3'), $('.slide2 .qBox__act-1') ],
+        t:      [ 0, 2000, 2000, 2000 ]
+    }
+];
+var retAni = setAnimationEvents( eventItemsArr );
+setAnimationResetEvents(retAni);
+
+- 위 예시와 같이 setAnimationEvents 에 필요 객체를 배열에 담아 넘긴다: 정답 버튼(btnAns), 애니메이션 시작 버튼(btn), 순차적으로 .active 를 붙일 요소 배열(imgs), 각 요소에 .active 가 붙기 까지의 지연 시간 배열(t)
+- t 배열 길이는 배열이 아닌 단일 값이거나, imgs 배열 길이와 같은 배열이어야 함. (imgs 배열의 각 jQuery 객체 길이와는 관계 없음)
+- 애니메이션을 즉시 실행 하려면 t 를 배열로 넘기되 첫 번째 값을 0으로 넘겨야 함.
+- setAnimationEvents 의 리턴 값을 setAnimationResetEvents 에 넘겨야 활성화 된 컨테이너가 바뀌었을 때 애니메이션이 초기화 됨.
+
+****단위**** 숫자와 단위는 반드시 띄어쓰기
+<span class="dan">m</span>
+<span class="dan">㎡</span>
+<span class="dan">㎥</span>
+<span class="dan">L</span>
+<span class="dan">g</span>
+<span class="dan">kg</span>
+<span class="dan">cm</span>
+<span class="dan">c㎡</span>
+<span class="dan">c㎥</span>
+
+<span class="dan">‘</span><span class="dan">’</span>
+<span class="dan">“</span><span class="dan">”</span>
+사각박스 <span class="BOX"></span>
+동그라미 <span class="text-o"></span>
+엑스<span class="text-x"></span>
+동그라미 <span class="CIRCLE"></span>
+
+
+원문자그린 가<span class="ico_won_green1"></span>
+원문자그린 나<span class="ico_won_green2"></span>
+<span class="ico_won_purple1"></span>
+<span class="ico_won_purple2"></span>
+<span class="ico_won_pink2"></span>
+<span class="ico_won_orang1"></span>
+<span class="ico_won_orang2"></span>
+<span class="ico_won_orangw2"></span>
+<span class="ico_won_blue1"></span>
+<span class="ico_won_blue2"></span>
+<span class="ico_won_blue3"></span>
+<span class="ico_won_sky1"></span>
+<span class="ico_won_yellow1"></span>
+<span class="ico_won_yellow2"></span>
+
+오른쪽 화살표
+<span class="beigeArrowR"></span>
+<span class="greenArrowR"></span>
+<span class="pinkArrowR"></span>
+<span class="purpleArrowR"></span>
+<span class="orangArrowR"></span>
+<span class="skyblueArrowR"></span>
+
+아이콘
+<div class="ico_reason"></div> /*이유*/
+<div class="mark-sig"></div> /*식*/
+<div class="mark-ans"></div> /*답*/
+<div class="mark-cond"></div> /*조건*/
+<div class="mark-ex"></div> /*보기 주황*/
+<div class="mark-ex_purple"></div> /*보기 보라색*/
+<div class="mark-exp"></div> /*풀이*/
+<div class="mark-prob "></div> /*문제*/
+
+
+자주쓰는 태그 본문 감쌀때 사용( formula-wrap에 position 적용 되어있음.
+예)  ?bcode=mat61&std=103_51_1
+<div class="formula-wrap formula-wrap1"></div>
+<div class="formula-wrap formula-wrap2"></div>
+박스 그림자  css
+box-shadow: 3px 3px 3px 3px rgb(0 0 0 / 15%);
+
+.mainQuestion 내 숫자를 범위로 넣어야 하는 경우.
+<div class="mainQuestion  type__range">
+    <div class="num__range">
+        <span class="num1">1</span>~<span class="num3">3</span>
+    </div>
+    지민이가 네잎클로버를 만들고 있습니다. 물음에 답해 보세요.
+</div>
+
+1. 분수
+[html: ]
+<div class="fraction">
+    <div class="numBox top">5</div>
+    <div class="line"></div>
+    <div class="numBox bottom">4</div>
+</div>
+
+분수+BOX
+<div class="fraction fraction__BOX-wrap">
+    <div class="numBox top"><span class="BOX"></span></div>
+    <div class="line"></div>
+    <div class="numBox bottom">4</div>
+</div>
+
+취소선
+<span class="cancelLine">8</span>
+[css: ]
+span.cancelLine:after{
+    left: calc(50% - ( 30px / 2 ));
+	content:"4";
+}
+
+분수 취소선
+<div class="fraction">
+    <div class="numBox top cancelLine">7</div>
+    <div class="line"></div>
+    <div class="numBox bottom cancelLine">12</div>
+</div>
+[css: ]
+.popSolve2 .solveTxt .fraction:nth-of-type(1) .numBox.top.cancelLine:after{
+    content:"1";
+}
+.popSolve2 .solveTxt .fraction:nth-of-type(1) .numBox.bottom.cancelLine:after{
+    content:"4";
+}
+
+
+2. 분수+qBox
+[html: ]
+<div class="fraction  fraction__qBox-wrap">
+    <div class="numBox top">
+        <div class="qBox qBox1 button btn-over down" data-button="toggle:true;">
+            <div class="qMark">?</div>
+            <div class="qAns">1</div>
+        </div>
+    </div>
+    <div class="line"></div>
+    <div class="numBox bottom">
+        <div class="qBox qBox2 button btn-over" data-button="toggle:true;">
+            <div class="qMark">?</div>
+            <div class="qAns">4</div>
+        </div>
+    </div>
+</div>
+
+qBox 내 뷴수
+<div class="qBox qBox1 qBox__fraction-wrap button btn-over" data-button="toggle:true;">
+	<div class="qMark">?</div>
+	<div class="qAns">
+		<div class="fraction">
+			<div class="numBox top">5</div>
+			<div class="line"></div>
+			<div class="numBox bottom">8</div>
+		</div>
+	</div>
+</div>
+
+3. 그레이박스
+[html: ]
+<div class="grey-box">
+    <div class="inner-wrap"></div>
+</div>
+[css: ]
+#content1 .grey-box {
+    width: 1650px;
+    position: absolute;
+    left: 140px;
+    top: 210px;
+}
+
+4. 분수 대괄호()
+[html: ]
+<div class="bracket__fraction  bracket__fraction-1">(</div>
+<div class="fraction">
+    <div class="numBox top">1</div>
+    <div class="line"></div>
+    <div class="numBox bottom">2</div>
+</div>
+<div class="bracket__fraction  bracket__fraction-2">)</div>
+[css: ]
+.bracket__fraction-1 {
+    margin-right: -20px;
+}
+.bracket__fraction{font-family: 'BarunGL';}
+
+5. 아이콘 
+-박스 <span class="BOX"></span>
+-동그라미 <span class="CIRCLE"></span>
+-칸을 클릭하세요.<div class="balloon-direction left-bottom">칸을 클릭하세요.</div>
+-보기 <div class="mark-ex"></div>
+-예<div class="example">예</div>
+
+
+[css: ]
+#content1 .balloon-direction {
+    position: absolute;
+    top: -70px;
+    left: 0;
+}
+6. 말풍선
+[html: ]
+<div id="balloon1" class="balloon">
+    <div class="script button" data-button="" style="opacity: 0; visibility: hidden;">
+        식을 세워 3명이 마신 <br>우유의 양을 먼저 알아보자.
+    </div>
+    <div class="btn-wrap">
+        <div class="button spk spk1 btn-over" data-button="" style="opacity: 1; visibility: visible;"></div>
+    </div>
+</div>
+[css: ]
+.script {
+    font-family: "bmjua";
+    font-size: 55px;
+    line-height: 66px;
+    text-align: center;
+    padding: 46px 46px 36px;
+    letter-spacing: -1px;
+    visibility: hidden;
+}
+#balloon1 {
+    left: 94px;
+    top: 384px;
+}
+.balloon {
+    position: absolute;
+    text-align: center;
+    border: 6px solid #959fd1;
+    border-radius: 30px;
+    background-color: #fff;
+    box-shadow: -6px 6px 1px rgb(0 0 0 / 10%);
+}
+#balloon1:before {
+    content: '';
+    position: absolute;
+    bottom: -62px;
+    left: 455px;
+    width: 68px;
+    height: 63px;
+    background-image: url(../../comm/img/bg_bubble_tail_right.png);
+    background-image: url(../../comm/img/bg_bubble_tail_left.png);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-position: 0 0;
+    transform: rotate(0deg);
+}
+
+7.슬라이드 규격
+<div id="swiper1" class="swiper sub-page1" data-swiper="speed: 600;navigation: {'nextEl': '#swiper1 .swiper-button-next', 'prevEl': '#swiper1 .swiper-button-prev'};pagination: {'el': '#swiper1 .swiper-pagination'};">
+	<div class="swiper-content">
+		<div class="swiper-wrapper">
+			<div class="swiper-slide slide1">
+				<div class="mainQuestion type1"><span class="pinkSquare"></span>일 모형끼리 더하면 일 모형은 몇 개인가요?</div>
+			</div>
+			<div class="swiper-slide slide2">
+				<div class="mainQuestion type1"><span class="pinkSquare"></span>십 모형끼리 더하면 십 모형은 몇 개인가요?</div>				
+			</div>
+			<div class="swiper-slide slide3">
+				<div class="mainQuestion type1"><span class="pinkSquare"></span>백 모형끼리 더하면 백 모형은 몇 개인가요?</div>
+			</div>                            
+		</div>
+	</div>	
+	<div class="swiperBtn swiper-pagination ball3"></div>
+</div>
+
+8. 선긋기 샘플 ?bcode=mat61&std=204_92_2
+[html]
+<div class="button answer-btn btn-over btnShowAns" data-button="">
+	<span>정답 보기</span>
+</div>
+<div class="balloon-direction left-bottom">선을 이어보세요.</div>
+<div id="drawline1" class="drawline" data-drawline="answer: [3,1,2]; strokColor:'#000';strokWidth: 3;userChange: false;">
+	<div class="line-start">
+		<div class="line-item"></div>
+		<div class="line-item"></div>
+		<div class="line-item"></div>
+	</div>
+	<div class="line-end">
+		<div class="line-item"></div>
+		<div class="line-item"></div>
+		<div class="line-item"></div>
+	</div>
+</div>
+[css]
+#content2 .btnShowAns {
+    right: 470px;
+    top: 30px;
+}
+#content2 .balloon-direction {
+    position: absolute;
+    left: 200px;
+    top: 150px;
+}
+#content2 .drawline {
+    width: 530px;
+    height: 600px;
+    /* background-color: rgba(200, 20, 20, .3); */
+    left: 640px;
+    top: 210px;
+}
+#content2 .drawline .line-start {
+    width: 30px;
+    height: auto;
+    position: absolute;
+    left: 50px;
+    top: 30px;
+}
+#content2 .drawline .line-end {
+    width: 30px;
+    height: auto;
+    position: absolute;
+    right: 50px;
+    top: 30px;
+}
+#content2 .drawline .line-item {
+    margin-bottom: 200px;
+    position: initial;
+}
+#content2 .line-start .line-item:last-of-type,
+#content2 .line-end .line-item:last-of-type {
+    margin-bottom: initial;
+}
+
+
+[js]
+FrameWork.regist(function () {
+
+    function setDrawLineEvents( drwaline, btnShowAns ) {
+        drwaline.on('success', function ( e, idx1, idx2 ) {
+            console.log( '선긋기 성공', idx1, idx2 ); // 성공 시 이벤트 idx1 : start 번호, idx2 : end 번호
+
+            var line = drwaline.find('svg path');
+            var answer = drwaline.data('drawline')['options']['answer'];
+            if ( line.length === answer.length ) {
+                btnShowAns.click();
+            }
+        });
+
+        drwaline.on('failed', function ( e, idx1, idx2 ) {
+            console.log( '선긋기 실패', idx1, idx2 ); // 성공 시 이벤트 idx1 : start 번호, idx2 : end 번호
+        });
+
+        drwaline.on('finish', function ( e ) {
+            console.log('선긋기 종료');
+            $(this).css({'pointer-events':'none'});
+        });
+
+        setBtnShowAnsEvent( btnShowAns, function (show) {
+            if ( show ) {
+                btnShowAns.drawline('okAnswer', function(bool){
+                    console.log('정답', bool);
+                });
+                drwaline.drawline('showAnswer').css({'pointer-events': 'none'});
+            } else {
+                drwaline.drawline('reset').css({'pointer-events': 'initial'});
+            }
+        });
+    }
+
+    return {
+        importJS: ['comm/js/common.js'],
+        beforeStart: function () {
+        },
+
+        start: function () {
+            setDrawLineEvents( $('#content2 .drawline'), $('#content2 .btnShowAns') );
+        },
+        update: function (e) {            
+        },
+        destroy: function () {            
+        }
+    }
+});
+
+9.펜쓰기
+[html]
+<div class="drawing" data-drawing=""></div>
+<div class="btnDrawWrap">
+	<button id="pen-btn" class="button btnDraw btn-over" data-button="toggle:true;"></button>
+	<button id="eraser-btn" class="button btnErase btn-over" data-button="toggle:true;"></button>
+	<button id="reset-btn" class="button btnDrawReset btn-over" data-button=""></button>
+</div>
+[css]
+.slide2 .btnDrawWrap{top:113px;right:356px;}
+.slide2 .drawing {
+    position: absolute;
+    left:100px;
+    top:190px;
+    width: 983px;
+    height: 642px;
+}
+[js]
+setBtnDrawWrapEvents($('.slide2 .btnDrawWrap'), $('.slide2 .drawing'));
+
+10. 미디어 자동 실행 / 연속 실행 (용례: ?bcode=mat51&std=602_61)
+[js]
+// 화면이 로딩된 후 그리고 content, slide, tab-cover 내 js-cont가 바뀌었을 때 지정한 버튼을 자동 클릭합니다.
+// 기존 setAnimationEvents 함수 등과 함께 사용해야 합니다.
+mediaSubControl.autoplay([
+    { container: $('.slide1'), btn: $('#spk1') },
+]);
+
+// mp3나 mp4를 순차 재생합니다.
+// 기존 setAnimationEvents 함수 등과 함께 사용해야 합니다.
+mediaSubControl.relay([
+    { btn: $('#spk1'), media: $('#audio1') },
+    { btn: $('#spk2'), media: $('#audio2') },
+]);
+
+10. 시퀀스
+[html]
+<div id="sequence1" class="sequence swoman" data-p5play="loop: true; autoPlay: false; area: [189, 200]; fileList: '$aniList'"></div>
+<div id="btn1">
+    <span class="sentenceB sentenceCharacter">
+        <em>짝과 번갈아 가며 곱셈구구를 말해요.</em>
+    </span>
+</div>
+<div id="audio1" class="audio-control" data-audio-control="src: 'L4/pds_data/media/mp3/u401_11.mp3';"></div>
+<div id="spk1" class="button spk btn-over" data-button="toggle: true;"></div>
+[js]
+FrameWork.regist(function () {
+    return {        
+        importJS: ['comm/js/common.js'],
+        aniList: [['comm/sequence/woman', '0001.png', 40, 'woman']],		
+		beforeStart: function () {            
+        },
+        start: function () {
+            setSeqAudioEvents([
+                { spk: $('#content1 .spk'), audio: $('#audio1'), seq: [ $('#sequence1') ] }
+            ]);
+        },
+        update: function () {            
+        },
+        destroy: function () {
+            $("#sequence1, #spk1").off("click");
+        }
+    }
+});
+
+</xmp>

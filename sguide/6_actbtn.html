@@ -1,0 +1,133 @@
+<xmp>
+[html] ( 아래 예시는 비디오 컨트롤(mp4)입니다. 다른 동작이 필요한 경우에는 아래 버튼 요소만 갖다 쓰면 됩니다. )
+<div id="video1" class="video-control video1" data-video-control="src: 'L2/pds_data/media/mp4/u204_31_1.mp4';poster: 'L2/pds_data/media/mp4/u204_31_1.png';title: '';autoplay: false; loop: false; muted: false;lastStop:true;beforeStop:'*';section: ''">
+    <div class="poster"></div>
+</div>
+
+
+<!--타임값 제어-->
+<div id="video1" class="video-control video1" data-video-control="src: 'L2/pds_data/media/mp4/u204_31_1.mp4';poster: 'L2/pds_data/media/mp4/u204_31_1.png';title: '';autoplay: false; loop: false; muted: false;lastStop:true;beforeStop:'*';section: '$section1';sectionPause:false;">
+    <div class="poster"></div>
+</div>
+
+<div id="btn1" class="button btn btn1 btn-over btnAct" title="동작" data-button=""></div>
+<div class="area_list"></div>
+	<div class="area1">
+		<div class="button qBox qBox1 btn-over" title="확인" data-button="toggle: true;">
+			<div class="qMark">?</div>
+			<div class="qAns">8</div>
+		</div>
+	</div>
+	<div class="area2">
+		<div class="button qBox qBox2 btn-over" title="확인" data-button="toggle: true;">
+			<div class="qMark">?</div>
+			<div class="qAns">8</div>
+		</div>
+	</div>
+</div>
+
+[js] ( 아래 예시는 비디오 컨트롤(mp4) )
+return {
+    importJS: ["comm/js/common.js"],
+    beforeStart: function () {},
+    start: function () {
+        // mp4
+        var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp4: $('.video1') },
+        ]);
+        //mp4 area 1초 간격 실행
+		
+		//1초씩 진행
+		var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp4: $('.video1'), imgs: [$('.area1'),$('.area2')],t:1000},
+        ]);
+
+		//1초, 5초 진행 배열값
+		var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp4: $('.video1'), imgs: [$('.area1'),$('.area2')],t:[1000,5000]},
+        ]);
+		
+		
+		// reset mp4
+        setAnimationResetEvents(retAni);
+    },
+    update: function () {},
+    destroy: function () {}
+}
+-----------------------------------------------------
+[mp4 time 구간 설정] [예  ?bcode=mat61&std=301_51]
+
+function autoplay(){
+	
+    $('#spk1').trigger("click");
+    
+	/*spk 종료 후 video 실행 예제 ?bcode=mat62&std=106_41_1 */
+	$('#audio1').on("finish",function(){
+        $('.btn1').trigger("click");
+	});
+	/*spk 클릭 video 초기화 */
+	$('#spk1').on("click",function(){
+		if($('.btn1').hasClass("btnReset")) {
+			$('.btn1').trigger("click");
+		}    
+	});       
+}
+
+function autoplay(){	
+     setTimeout(function(){
+            $('.slide1 .btn1').trigger("click");                       
+        },0); 
+    
+	/*비디오 자동 실행시 video 실행 예제 ?bcode=mat62&std=107_41_1 */
+	       
+}
+
+return {
+    importJS: ["comm/js/common.js"],
+    section1: [
+            '00:00:0.900',
+			'00:00:1.900'
+    ],
+	beforeStart: function () {},
+    start: function () {
+        // mp4
+        var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp4: $('.video1') },
+        ]);
+        		
+		
+		//mp4 area time 구간 실행
+		var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp4: $('.video1'), target: [$('.area1'),$('.area2')]},
+        ]);
+				
+		//mp3 타겟 time 구간 실행
+		var retAni = setAnimationEvents([
+            { btn: $('.btn1'), mp3: $('#audio1'), target: [$('.타겟1'),$('.타겟2'),$('.타겟3')]},
+        ]);
+
+
+		autoplay();
+
+		// reset mp4
+        setAnimationResetEvents(retAni);
+    },
+    update: function () {},
+    destroy: function () {}
+}
+
+[css]
+.video1 {
+    width: 1586px;
+    height: 516px;
+    position: absolute;
+    top: 1130px;
+    left: 260px;
+}
+
+.btn1 {
+    position: absolute;
+    top: 130px;
+    left: 60px;
+}
+</xmp>

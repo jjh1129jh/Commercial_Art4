@@ -1,0 +1,19 @@
+﻿@charset "UTF-8";
+
+.toggle-box.inline{
+    display: inline-block;
+    width: auto;
+    height: auto;
+    border-radius: 30px;
+    background-color: #f7f0e1;
+}
+.toggle-box.inline,
+.toggle-box.inline .screen,
+.toggle-box.inline .answer.ans{
+    padding: 5px 15px;
+    margin: 0px;
+    line-height: 100%;
+    vertical-align: baseline;
+}
+
+
